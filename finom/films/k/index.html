@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html>
+<head><script>window.__ez=function(d,a,b,x0,x1,u,n){x0=x0||0;x1=(x1==null?100:x1);u=u||'%';n=n||32;var s=[];for(var i=0;i<=n;i++){var t=i/n,e=t*t*t*(t*(t*6-15)+10);s.push('color-mix(in srgb, '+b+' '+(e*100).toFixed(2)+'%, '+a+') '+(x0+(x1-x0)*t).toFixed(2)+u);}return 'linear-gradient('+d+','+s.join(',')+')';};
+window.__ezMask=function(d,a,b,len,n){n=n||24;var s=[],f=function(t){return t*t*t*(t*(t*6-15)+10)};if(a>0)for(var i=0;i<=n;i++){var t=i/n;s.push('rgba(0,0,0,'+f(t).toFixed(4)+') '+(a*t).toFixed(1)+'px');}else s.push('#000 0px');if(b<len)for(var j=0;j<=n;j++){var t2=j/n;s.push('rgba(0,0,0,'+(1-f(t2)).toFixed(4)+') '+(b+(len-b)*t2).toFixed(1)+'px');}else s.push('#000 '+len+'px');return 'linear-gradient('+d+','+s.join(',')+')';};</script><script>(function(){var q=new URLSearchParams((location.search||'')+'&'+location.hash.slice(1)),m=q.get('mode');if(!m)return;
+var C={"plate":["#cam"],"off":["#cam"]};window.__labMode=m;
+if(location.protocol==='file:'){Object.defineProperty(HTMLImageElement.prototype,'crossOrigin',{set:function(){},get:function(){return null},configurable:true});Object.defineProperty(HTMLMediaElement.prototype,'crossOrigin',{set:function(){},get:function(){return null},configurable:true});var sa=Element.prototype.setAttribute;Element.prototype.setAttribute=function(n,v){if(String(n).toLowerCase()==='crossorigin')return;return sa.call(this,n,v)};var unc=function(){[].forEach.call(document.querySelectorAll('[crossorigin]'),function(e){e.removeAttribute('crossorigin')})};document.addEventListener('DOMContentLoaded',unc);new MutationObserver(unc).observe(document.documentElement,{childList:true,subtree:true});}var st=document.createElement('style');
+st.textContent='.lab-off{opacity:0!important}'+(m==='layer'?'html,body,#stage,#frame{background:transparent!important}':'');document.head.appendChild(st);
+function isPlate(el){return C.plate.some(function(s){return el.matches(s)})}
+function mark(){if(m==='plate'){var p=document.querySelector(C.plate[0]);if(!p)return;var par=p.parentElement;
+  [].forEach.call(par.children,function(ch){if(!isPlate(ch)&&ch.tagName!=='SCRIPT'&&ch.tagName!=='STYLE')ch.classList.add('lab-off')});
+  (C.plateOff||[]).forEach(function(s){[].forEach.call(document.querySelectorAll(s),function(e){e.classList.add('lab-off')})});}
+ else{C.off.forEach(function(s){[].forEach.call(document.querySelectorAll(s),function(e){e.classList.add('lab-off')})});}}
+document.addEventListener('DOMContentLoaded',function(){mark();new MutationObserver(mark).observe(document.body,{childList:true,subtree:true});
+ if(m==='layer'){var t=setInterval(function(){if(window.FORMA){window.FORMA.syncVideo=function(v){if(v&&!v.paused)v.pause()};}},50);setTimeout(function(){clearInterval(t)},20000);
+  var d=Object.getOwnPropertyDescriptor(HTMLMediaElement.prototype,'play');HTMLMediaElement.prototype.play=function(){return Promise.resolve()};}});})();</script><script>try{Object.defineProperty(window,'devicePixelRatio',{get:()=>1,configurable:true})}catch(e){}</script><script>(function(){try{var q=new URLSearchParams((location.search||'')+'&'+location.hash.slice(1));var pr=Number(q.get('pr'))||1;var tier=pr<=.6?'.half':pr<.95?'.m':'';var LAYER=/(^|[&#?])mode=layer/.test(location.search+'&'+location.hash);
+var B=null;try{B=parent.__labBlobs||null}catch(e){}
+var fix=function(u){if(LAYER&&typeof u==='string'&&/\.mp4($|[?#])/.test(u))return new URL('../../blank.mp4',location.href).href;if(typeof u!=='string'||!/\.mp4($|[?#])/.test(u)||/\.(half|m)\.mp4/.test(u)||/^blob:/.test(u))return u;var t=u.replace(/\.mp4/,tier+'.mp4');if(B){var abs=new URL(t,location.href).href;if(B[abs])return B[abs];}return t};
+var d=Object.getOwnPropertyDescriptor(HTMLMediaElement.prototype,'src');Object.defineProperty(HTMLMediaElement.prototype,'src',{get:function(){return d.get.call(this)},set:function(u){d.set.call(this,fix(u))},configurable:true});
+var sa=Element.prototype.setAttribute;Element.prototype.setAttribute=function(n,v){if(n==='src'&&(this.tagName==='VIDEO'||this.tagName==='SOURCE'))v=fix(v);return sa.call(this,n,v)};
+new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.tagName==='VIDEO'||n.tagName==='SOURCE'){var a=n.getAttribute('src');if(a&&fix(a)!==a)sa.call(n,'src',fix(a));}})})}).observe(document.documentElement,{childList:true,subtree:true});}catch(e){}})();</script><script>(function(){var h=location.hash.slice(1);if(h){try{history.replaceState(null,'',location.pathname+'?'+h)}catch(e){}}})();</script><script>(function runtimeV2(resolveFn, data) {
+  const params = new URLSearchParams(location.search);
+  const state = resolveFn(params, data);
+  const short = state.short, long = state.long, safe = state.safe;
+  const root = document.documentElement;
+  root.lang = state.lang;
+  root.dir = state.dir;
+  root.dataset.format = state.format;
+  root.dataset.orientation = state.orientation;
+  root.dataset.kind = state.kind;
+  root.dataset.stage = state.stage;
+  root.dataset.lang = state.lang;
+  const vars = {
+    '--w': state.width + 'px',
+    '--h': state.height + 'px',
+    '--s': short / 100 + 'px',
+    '--l': long / 100 + 'px',
+    '--safe-top': safe.top + 'px',
+    '--safe-bottom': safe.bottom + 'px',
+    '--safe-left': safe.left + 'px',
+    '--safe-right': safe.right + 'px',
+  };
+  for (const [k, v] of Object.entries(vars)) root.style.setProperty(k, v);
+  // The page runs in an opaque sandbox origin: a picture or clip loaded without CORS taints any canvas or WebGL that
+  // reads it (empty 3D, green keying). Everything the creative makes in code asks for CORS; the server allows it.
+  const NativeImage = window.Image;
+  if (typeof NativeImage === 'function') {
+    window.Image = function Image(w, h) { const img = new NativeImage(w, h); img.crossOrigin = 'anonymous'; return img; };
+    window.Image.prototype = NativeImage.prototype;
+  }
+  if (typeof Document !== 'undefined' && Document.prototype?.createElement) {
+    const createElement = Document.prototype.createElement;
+    Document.prototype.createElement = function (name, options) {
+      const el = createElement.call(this, name, options);
+      if (/^(img|video|audio)$/i.test(String(name))) el.crossOrigin = 'anonymous';
+      return el;
+    };
+  }
+  // Pixel density for WebGL and canvas: ?pr= when Forma asks; otherwise 2 on a real GPU (smooth edges), 1 on the
+  // software renderer of headless review (four times fewer pixels), and never past 4096 px on the long side.
+  let pixelRatio = null;
+  const findPixelRatio = () => {
+    const asked = Number(params.get('pr'));
+    let pr = asked > 0 ? asked : 2;
+    if (!(asked > 0)) {
+      try {
+        const gl = document.createElement('canvas').getContext('webgl');
+        const info = gl && gl.getExtension('WEBGL_debug_renderer_info');
+        const name = info ? String(gl.getParameter(info.UNMASKED_RENDERER_WEBGL)) : '';
+        if (!gl || /swiftshader|llvmpipe|software/i.test(name)) pr = 1;
+        gl?.getExtension('WEBGL_lose_context')?.loseContext();
+      } catch { pr = 1; }
+    }
+    return Math.max(1, Math.min(pr, 4096 / Math.max(state.width, state.height)));
+  };
+  const setups = [];
+  const pendingScreens = [];
+  // ---- screens in clips: FORMA.screen(video, ui, {offset}) ----
+  // Normal: the clip baked with this interface for this language plays instead (assets/screens/<rev>.json lists them).
+  // No bake: the interface is pinned live to the track (<clip>.track.json), without occlusion, and the console says so.
+  // ?bake=<clip>: Forma's bake renders only that interface, flat, frame by frame (FORMA._bakeFrame). ?bake=list lists them.
+  // ?debug=track: the track's corners are drawn over the clip.
+  const bakeParam = params.get('bake'), debugTrack = params.get('debug') === 'track';
+  const clipKey = src => String(src || '').split(/[?#]/)[0].replace(/^\.\//, '').replace(/^.*\/p\/[^/]+\//, '');
+  const revName = (String(location.pathname || '').split('/').pop() || '').replace(/\.html$/, '');
+  let manifest = null;
+  const loadManifest = () => manifest || (manifest = fetch('assets/screens/' + encodeURIComponent(revName) + '.json', {cache: 'no-store'})
+    .then(r => (r.ok ? r.json() : {})).catch(() => ({})));
+  const screens = [];
+  const screenOf = new Map();   // video → screen
+  // Maps a point in a picture's own pixels to CSS px in its offsetParent, honouring object-fit and object-position.
+  const mapper = (el, nw, nh) => {
+    const bw = el.clientWidth, bh = el.clientHeight, cs = getComputedStyle(el), fit = cs.objectFit;
+    let sx = bw / nw, sy = bh / nh;
+    if (fit === 'cover') sx = sy = Math.max(bw / nw, bh / nh);
+    else if (fit === 'contain' || fit === 'scale-down') sx = sy = Math.min(bw / nw, bh / nh);
+    else if (fit === 'none') sx = sy = 1;
+    const pos = cs.objectPosition.split(' ');
+    const frac = (v, free) => v.endsWith('%') ? parseFloat(v) / 100 * free : v.endsWith('px') ? parseFloat(v) : free / 2;
+    const ox = frac(pos[0] || '50%', bw - nw * sx), oy = frac(pos[1] || pos[0] || '50%', bh - nh * sy);
+    return ([x, y]) => [el.offsetLeft + ox + x * sx, el.offsetTop + oy + y * sy];
+  };
+  const quadAt = (track, t) => {
+    const f = track.frames, x = Math.max(0, Math.min(f.length - 1, t * track.source.fps)), i = Math.floor(x), j = Math.min(f.length - 1, i + 1), k = x - i;
+    const a = f[i], b = f[j];
+    if (!a.q && !b.q) return null;
+    if (!a.q || !b.q) { const c = a.q ? a : b; return {q: c.q, v: c.v}; }
+    return {q: a.q.map((p, n) => [p[0] + (b.q[n][0] - p[0]) * k, p[1] + (b.q[n][1] - p[1]) * k]), v: a.v + (b.v - a.v) * k};
+  };
+  const drawScreen = (sc, clipTime) => {
+    if (!sc.track) return;
+    const at = quadAt(sc.track, clipTime);
+    const map = mapper(sc.video, sc.track.source.width, sc.track.source.height);
+    if (sc.mode === 'live') {
+      if (!at || at.v <= 0.01) { sc.ui.style.opacity = '0'; }
+      else {
+        const [tl, tr, br, bl] = at.q.map(map);
+        window.FORMA.pin(sc.ui, {tl, tr, br, bl});
+        sc.ui.style.opacity = String(at.v);
+      }
+    }
+    if (sc.overlay) {
+      const poly = sc.overlay.firstChild;
+      poly.setAttribute('points', at ? at.q.map(map).map(p => p.join(',')).join(' ') : '');
+      poly.setAttribute('stroke', at && at.v > 0.5 ? '#ff00d4' : '#ffb000');
+    }
+  };
+  window.FORMA = {
+    ...state,
+    get pixelRatio() { if (pixelRatio === null) pixelRatio = findPixelRatio(); return pixelRatio; },
+    get screens() { return screens.map(sc => ({clip: sc.clip, size: sc.size, offset: sc.offset, mode: sc.mode, surface: sc.surface})); },
+    // Puts an interface on the green screen inside a clip. Call it in FORMA.setup with the <video> and the element
+    // that holds the interface (data-forma-screen, data-size="1440x900": the screen's own pixels). offset: when the
+    // clip starts on the timeline, as in FORMA.syncVideo. Keep calling FORMA.syncVideo(video, t, offset) every frame.
+    // surface: 'screen' (a display: lit, the clear parts dark) or 'print' (paper, a sign, packaging, an imprint: the
+    // clear parts take the material around it and the interface lands as ink).
+    screen(video, ui, {offset = 0, surface = 'screen'} = {}) {
+      if (!video || !ui) { console.error('FORMA.screen: needs the <video> and the interface element'); return Promise.resolve(null); }
+      const clip = clipKey(video.getAttribute('src') || video.currentSrc);
+      const [w, h] = String(ui.dataset.size || '1280x800').split('x').map(Number);
+      const sc = {video, ui, clip, offset: Number(offset) || 0, size: [w > 0 ? w : 1280, h > 0 ? h : 800], surface: surface === 'print' ? 'print' : 'screen', mode: 'pending', track: null, overlay: null};
+      screens.push(sc);
+      screenOf.set(video, sc);
+      ui.dataset.formaScreen = ui.dataset.formaScreen || clip;
+      if (bakeParam) {
+        sc.mode = 'bake';
+        if (bakeParam === clip) {
+          ui.setAttribute('data-forma-baking', '');
+          document.documentElement.classList.add('forma-bake');
+          const css = document.createElement('style');
+          css.textContent = 'html.forma-bake,html.forma-bake body{background:transparent!important}html.forma-bake body *{visibility:hidden!important;animation-play-state:paused!important}'
+            + 'html.forma-bake [data-forma-baking],html.forma-bake [data-forma-baking] *{visibility:visible!important}'
+            // a parent that fades, moves or clips the interface on the timeline must not do it to the flat bake
+            + 'html.forma-bake body *:has([data-forma-baking]){opacity:1!important;transform:none!important;filter:none!important;clip-path:none!important;mask:none!important;contain:none!important;will-change:auto!important;perspective:none!important;backdrop-filter:none!important}'
+            + 'html.forma-bake [data-forma-baking]{position:fixed!important;left:0!important;top:0!important;width:' + sc.size[0] + 'px!important;height:' + sc.size[1] + 'px!important;transform:none!important;opacity:1!important;display:block!important;margin:0!important;z-index:2147483647!important}';
+          document.head.append(css);
+        }
+        return Promise.resolve(sc);
+      }
+      const ready = (async () => {
+        const list = await loadManifest();
+        const baked = list?.clips?.[clip]?.[state.lang];
+        if (baked) {
+          sc.mode = 'baked';
+          ui.style.display = 'none';
+          video.crossOrigin = 'anonymous';
+          video.src = baked;
+          video.load();
+          await new Promise(r => { if (video.readyState >= 1) r(); else { video.addEventListener('loadedmetadata', r, {once: true}); video.addEventListener('error', r, {once: true}); setTimeout(r, 20000); } });
+        }
+        if (sc.mode !== 'baked' || debugTrack) {
+          try {
+            const r = await fetch(clip.replace(/\.[a-z0-9]+$/i, '') + '.track.json', {cache: 'no-store'});
+            if (r.ok) sc.track = await r.json();
+          } catch {}
+        }
+        if (sc.mode !== 'baked') {
+          if (sc.track?.found) {
+            sc.mode = 'live';
+            const box = video.offsetParent || document.body;
+            if (ui.parentElement !== box) box.append(ui);
+            ui.style.width = sc.size[0] + 'px'; ui.style.height = sc.size[1] + 'px';
+            ui.style.zIndex = ui.style.zIndex || '1';
+            console.warn('FORMA.screen: no baked clip for ' + clip + ' (' + state.lang + '): the interface is pinned live, without occlusion.');
+          } else {
+            sc.mode = 'missing';
+            ui.style.display = 'none';
+            console.error('FORMA.screen: ' + clip + ' has no screen track (' + clip.replace(/\.[a-z0-9]+$/i, '') + '.track.json). Track it with the track_screen tool.');
+          }
+        }
+        if (debugTrack && sc.track) {
+          const box = video.offsetParent || document.body;
+          const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+          svg.setAttribute('style', 'position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:2147483646;overflow:visible');
+          const poly = document.createElementNS('http://www.w3.org/2000/svg', 'polygon');
+          poly.setAttribute('fill', 'none'); poly.setAttribute('stroke-width', '3');
+          svg.append(poly);
+          box.append(svg);
+          sc.overlay = svg;
+        }
+        return sc;
+      })();
+      pendingScreens.push(ready);
+      return ready;
+    },
+    // The bake: one flat frame of the interface at clip time tau (renderFrame at offset + tau).
+    _bakeFrame(tau) {
+      const sc = screens.find(x => x.clip === bakeParam);
+      window.FORMA.playing = false;
+      try { window.renderFrame?.((sc?.offset || 0) + tau); } catch (e) { console.error(e); }
+      return Boolean(sc);
+    },
+    _screensReady: () => Promise.all(pendingScreens),
+    playing: false,
+    setup(fn) { setups.push(fn); },
+    _setups: setups,
+    fit(el, {max = short * .2, min = short * .03, step = 1} = {}) {
+      if (!el) return 0;
+      const fits = () => el.scrollWidth <= el.clientWidth + 1 && el.scrollHeight <= el.clientHeight + 1;
+      let lo = min, hi = max, best = min;
+      el.style.fontSize = hi + 'px';
+      if (fits()) return hi;
+      while (hi - lo > step) {
+        const mid = (lo + hi) / 2;
+        el.style.fontSize = mid + 'px';
+        if (fits()) { best = mid; lo = mid; } else hi = mid;
+      }
+      el.style.fontSize = best + 'px';
+      return best;
+    },
+    fitGroup(elements, {max = short * .2, min = short * .03, step = 1} = {}) {
+      const list = Array.from(elements || []).filter(Boolean);
+      if (!list.length) return 0;
+      const fitsAll = size => {
+        for (const el of list) el.style.fontSize = size + 'px';
+        return list.every(el => el.scrollWidth <= el.clientWidth + 1 && el.scrollHeight <= el.clientHeight + 1);
+      };
+      let lo = min, hi = max, best = min;
+      if (fitsAll(hi)) return hi;
+      while (hi - lo > step) {
+        const mid = (lo + hi) / 2;
+        if (fitsAll(mid)) { best = mid; lo = mid; } else hi = mid;
+      }
+      for (const el of list) el.style.fontSize = best + 'px';
+      return best;
+    },
+    // Splits an element's text into spans for letter or word animation: {letters, words}. Letters are whole graphemes
+    // (Intl.Segmenter: an umlaut, an accent, an emoji with its marks stay one letter); each word is an unbreakable inline-block, so a
+    // line never breaks inside a word. Scripts whose letters join or combine (Arabic, Hebrew, Indic, Thai) are split
+    // by words only: letters then are the words. Runs once per element (a second call returns the same spans).
+    // Hide letters not yet shown with opacity: accents and umlauts reach above the line, past a parent's overflow clip.
+    letters(el) {
+      if (!el) return {letters: [], words: []};
+      if (el._formaLetters) return el._formaLetters;
+      const text = el.textContent || '';
+      const joined = /[\u0590-\u08FF\u0900-\u0DFF\u0E00-\u0EFF\u1000-\u109F\uFB1D-\uFDFF\uFE70-\uFEFF]/.test(text);
+      let seg = null;
+      try { seg = new Intl.Segmenter(state.lang || undefined, {granularity: 'grapheme'}); } catch { try { seg = new Intl.Segmenter(undefined, {granularity: 'grapheme'}); } catch {} }
+      const graphemes = s => seg ? Array.from(seg.segment(s), x => x.segment) : Array.from(s);
+      const letters = [], words = [];
+      el.textContent = '';
+      for (const part of text.split(/(\s+)/)) {
+        if (!part) continue;
+        if (/^\s+$/.test(part)) { el.append(document.createTextNode(part)); continue; }
+        const word = document.createElement('span');
+        word.className = 'forma-word';
+        word.style.cssText = 'display:inline-block;white-space:nowrap';
+        if (joined) { word.textContent = part; letters.push(word); }
+        else for (const g of graphemes(part)) {
+          const l = document.createElement('span');
+          l.className = 'forma-letter';
+          l.style.display = 'inline-block';
+          l.textContent = g;
+          word.append(l);
+          letters.push(l);
+        }
+        el.append(word);
+        words.push(word);
+      }
+      el.setAttribute('aria-label', text.trim());
+      return (el._formaLetters = {letters, words});
+    },
+    syncVideo(video, t, offset = 0) {
+      if (!video) return;
+      video.muted = true; video.playsInline = true;
+      const end = (video.duration || Infinity) - .05;
+      const target = Math.max(0, Math.min(end, t - offset));
+      // Past its end a clip holds its last frame. play() on an ended clip restarts it from 0, the next frame seeks it
+      // back to the end, and a scene longer than its clip flickers between the two (round 9). Paused there too.
+      if (window.FORMA.playing && t >= offset && t - offset < end) {
+        // Lab polish (like the KITE engine on concepts.toggle.studio): a clip plays by itself. Its speed is measured over the
+        // first frames of a scene and then fixed for the whole scene; a held frame pauses at once; a seek happens only on a
+        // real jump (a scene start, replay or switch). Nothing nudges the clip frame by frame, so nothing can shake.
+        const st = video._lab || (video._lab = {now: null, target: null, rate: 0, lock: 0, n: 0, held: false});
+        const now = performance.now() / 1000, dt = st.now === null ? 1 : now - st.now;
+        if (dt > .3) { st.n = 0; st.lock = 0; st.rate = 0; st.held = false; st.now = now; st.target = target; }
+        else if (dt > .008) {
+          const r = (target - st.target) / dt;
+          if (Math.abs(r) > 6) { st.n = 0; st.lock = 0; st.held = false; }                    // a jump: new scene
+          else { st.held = Math.abs(r) < .01; if (!st.held) { st.rate = st.n ? st.rate + (r - st.rate) * .4 : r; st.n++; } }
+          st.now = now; st.target = target;
+        }
+        const drift = target - video.currentTime;
+        if (st.held || video.readyState < 2 || st.n < 1) {
+          st.lock = 0;
+          if (!video.paused) video.pause();
+          if (Math.abs(drift) > .04 && !video.seeking) video.currentTime = target;   // never re-seek a clip still seeking/loading
+        } else {
+          // first 8 frames of a scene: play at the running estimate (and keep the frame exact); then fix the speed
+          const clampR = r => Math.max(.0625, Math.min(4, r));
+          if (!st.lock && st.n >= 8) st.lock = clampR(Math.round(st.rate * 50) / 50);
+          const rate = st.lock || clampR(st.rate);
+          if (Math.abs(drift) > (st.lock ? .35 : .06) && !video.seeking) video.currentTime = target;
+          if (Math.abs(video.playbackRate - rate) > .001) video.playbackRate = rate;
+          if (video.paused) video.play().catch(() => {});
+        }
+      } else {
+        // Paused (seeking, frame-by-frame review and export): every frame asks for its own moment of the clip.
+        // A coarser threshold skips every other video frame at 30 fps and makes exported clips stutter.
+        if (!video.paused) video.pause();
+        if (Math.abs(video.currentTime - target) > (window.FORMA.playing ? .04 : .001) && !(window.FORMA.playing && video.seeking)) video.currentTime = target;
+      }
+      const sc = screenOf.get(video);
+      if (sc && (sc.mode === 'live' || sc.overlay)) drawScreen(sc, target);
+    },
+    // Pins an element to four points, e.g. the corners of a screen in a picture, with a perspective transform.
+    // The element is absolutely positioned at left:0; top:0 of the same container the points are measured in (CSS px).
+    // quad: {tl:[x,y], tr:[x,y], br:[x,y], bl:[x,y]}. Call it again whenever the points move (it is cheap).
+    pin(el, quad) {
+      if (!el || !quad) return;
+      const w = el.offsetWidth || 1, h = el.offsetHeight || 1;
+      const adj = m => [m[4]*m[8]-m[5]*m[7], m[2]*m[7]-m[1]*m[8], m[1]*m[5]-m[2]*m[4], m[5]*m[6]-m[3]*m[8], m[0]*m[8]-m[2]*m[6], m[2]*m[3]-m[0]*m[5], m[3]*m[7]-m[4]*m[6], m[1]*m[6]-m[0]*m[7], m[0]*m[4]-m[1]*m[3]];
+      const mul = (a, b) => { const c = [0,0,0,0,0,0,0,0,0]; for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) for (let k = 0; k < 3; k++) c[3*i+j] += a[3*i+k] * b[3*k+j]; return c; };
+      const mulv = (m, v) => [m[0]*v[0]+m[1]*v[1]+m[2]*v[2], m[3]*v[0]+m[4]*v[1]+m[5]*v[2], m[6]*v[0]+m[7]*v[1]+m[8]*v[2]];
+      const basis = p => { const m = [p[0][0], p[1][0], p[2][0], p[0][1], p[1][1], p[2][1], 1, 1, 1]; const v = mulv(adj(m), [p[3][0], p[3][1], 1]); return mul(m, [v[0],0,0, 0,v[1],0, 0,0,v[2]]); };
+      const t = mul(basis([quad.tl, quad.tr, quad.bl, quad.br]), adj(basis([[0,0], [w,0], [0,h], [w,h]])));
+      const n = t.map(x => x / t[8]);
+      el.style.position = 'absolute'; el.style.left = '0px'; el.style.top = '0px';
+      el.style.transformOrigin = '0 0';
+      el.style.transform = 'matrix3d(' + [n[0], n[3], 0, n[6], n[1], n[4], 0, n[7], 0, 0, 1, 0, n[2], n[5], 0, n[8]].join(',') + ')';
+    },
+    // Finds the four corners of a flat key-coloured surface (pure green by default) in a loaded <img> — a screen,
+    // a sign or a sheet the image model was asked to leave in #00FF00 — and returns them as a quad in the CSS px
+    // of the img's offsetParent, ready for FORMA.pin. Honours object-fit (cover, contain, fill) and object-position.
+    // Returns null when no such surface is found. Call it inside FORMA.setup, after the layout of the format is set.
+    findSurface(img, {grow = 1.5} = {}) {
+      if (!img || !img.naturalWidth) return null;
+      const nw = img.naturalWidth, nh = img.naturalHeight;
+      const k = Math.min(1, 900 / Math.max(nw, nh));
+      const cw = Math.max(1, Math.round(nw * k)), ch = Math.max(1, Math.round(nh * k));
+      let d;
+      try {
+        const c = document.createElement('canvas'); c.width = cw; c.height = ch;
+        const x = c.getContext('2d', {willReadFrequently: true}); x.drawImage(img, 0, 0, cw, ch);
+        d = x.getImageData(0, 0, cw, ch).data;
+      } catch (e) { console.error('FORMA.findSurface: cannot read the image', e); return null; }
+      let tl = null, tr = null, br = null, bl = null, count = 0;
+      for (let y = 0; y < ch; y++) for (let x = 0; x < cw; x++) {
+        const i = (y * cw + x) * 4, r = d[i], g = d[i + 1], b = d[i + 2];
+        if (g < 120 || g - Math.max(r, b) < 70) continue;
+        count++;
+        if (!tl || x + y < tl[0] + tl[1]) tl = [x, y];
+        if (!br || x + y > br[0] + br[1]) br = [x, y];
+        if (!tr || x - y > tr[0] - tr[1]) tr = [x, y];
+        if (!bl || x - y < bl[0] - bl[1]) bl = [x, y];
+      }
+      if (count < cw * ch * 0.002) return null;
+      const bw = img.clientWidth, bh = img.clientHeight;
+      const fit = getComputedStyle(img).objectFit;
+      let sx = bw / nw, sy = bh / nh;
+      if (fit === 'cover') sx = sy = Math.max(bw / nw, bh / nh);
+      else if (fit === 'contain' || fit === 'scale-down') sx = sy = Math.min(bw / nw, bh / nh);
+      const pos = getComputedStyle(img).objectPosition.split(' ');
+      const frac = (v, free) => v.endsWith('%') ? parseFloat(v) / 100 * free : v.endsWith('px') ? parseFloat(v) : free / 2;
+      const ox = frac(pos[0] || '50%', bw - nw * sx), oy = frac(pos[1] || pos[0] || '50%', bh - nh * sy);
+      const map = p => [img.offsetLeft + ox + (p[0] + 0.5) / k * sx, img.offsetTop + oy + (p[1] + 0.5) / k * sy];
+      const q = {tl: map(tl), tr: map(tr), br: map(br), bl: map(bl)};
+      const cx = (q.tl[0] + q.tr[0] + q.br[0] + q.bl[0]) / 4, cy = (q.tl[1] + q.tr[1] + q.br[1] + q.bl[1]) / 4;
+      for (const key of ['tl', 'tr', 'br', 'bl']) {
+        const [px, py] = q[key], len = Math.hypot(px - cx, py - cy) || 1;
+        q[key] = [px + (px - cx) / len * grow, py + (py - cy) / len * grow];
+      }
+      return q;
+    },
+    random(seed = 1) {
+      let s = seed >>> 0 || 1;
+      return () => ((s = Math.imul(s ^ s >>> 15, 1 | s), s ^= s + Math.imul(s ^ s >>> 7, 61 | s), (s ^ s >>> 14) >>> 0) / 4294967296);
+    },
+  };
+})(function resolveRuntime(params, data = {}) {
+  const q = typeof params === 'string'
+    ? new URLSearchParams(params)
+    : params && typeof params.get === 'function'
+      ? params
+      : {get: k => (params && Object.prototype.hasOwnProperty.call(params, k) ? String(params[k]) : null)};
+
+  const fallbackFormats = {
+    '1x1':   {id:'1x1',   label:'1:1',    name:'Post',            w:1080, h:1080, safe:{top:.05,  bottom:.05,  left:.05, right:.05}},
+    '4x5':   {id:'4x5',   label:'4:5',    name:'Feed',            w:1080, h:1350, safe:{top:.05,  bottom:.06,  left:.05, right:.05}},
+    '9x16':  {id:'9x16',  label:'9:16',   name:'Reels / Stories', w:1080, h:1920, safe:{top:.13,  bottom:.20,  left:.06, right:.12}},
+    '16x9':  {id:'16x9',  label:'16:9',   name:'Pre-roll / YouTube', w:1920, h:1080, safe:{top:.06, bottom:.10, left:.05, right:.05}},
+    '5x4':   {id:'5x4',   label:'5:4',    name:'Landscape post',  w:1350, h:1080, safe:{top:.05,  bottom:.05,  left:.05, right:.05}},
+    '191x1': {id:'191x1', label:'1.91:1', name:'Link / Display',  w:1200, h:628,  safe:{top:.06,  bottom:.06,  left:.04, right:.04}},
+  };
+
+  const rawFormats = Array.isArray(data.formats) && data.formats.length ? data.formats : [fallbackFormats['1x1']];
+  const list = rawFormats.map(f => (typeof f === 'string' ? fallbackFormats[f] || fallbackFormats['1x1'] : f));
+  const reqF = q.get('f');
+  const fmt = list.find(f => f.id === reqF) || list[0];
+  const short = Math.min(fmt.w, fmt.h), long = Math.max(fmt.w, fmt.h);
+  const ratio = fmt.w / fmt.h;
+  const orientation = ratio > 1.05 ? 'landscape' : ratio < .95 ? 'portrait' : 'square';
+  const safe = {
+    top: Math.round(fmt.safe.top * fmt.h),
+    bottom: Math.round(fmt.safe.bottom * fmt.h),
+    left: Math.round(fmt.safe.left * fmt.w),
+    right: Math.round(fmt.safe.right * fmt.w),
+  };
+
+  const sc = data.scenario || null;
+  const stage = data.stage || 'final';
+  const kind = data.kind || sc?.kind || 'multi';
+
+  const rawLangs = Array.isArray(data.langs) && data.langs.length
+    ? data.langs
+    : Array.isArray(sc?.languages) && sc.languages.length
+      ? sc.languages
+      : ['en'];
+  const langs = rawLangs.map(l => (typeof l === 'string' ? l : l.code));
+  const reqL = q.get('l');
+  const lang = langs.includes(reqL) ? reqL : langs[0];
+  const dir = /^(ar|he|fa|ur)(-|$)/i.test(lang) ? 'rtl' : 'ltr';
+
+  const rawLines = sc?.lines || {};
+  const neverHide = {hook: true, offer: true, cta: true};
+  const isHidden = key => {
+    const ln = rawLines[key];
+    if (!ln) return true;
+    if (neverHide[ln.role]) return false;
+    return Array.isArray(ln.hideIn) && ln.hideIn.includes(fmt.id);
+  };
+
+  const copy = {};
+  const lines = {};
+  for (const [key, ln] of Object.entries(rawLines)) {
+    lines[key] = {role: ln.role, scene: ln.scene};
+    if (!isHidden(key)) {
+      copy[key] = ln.text?.[lang] ?? ln.text?.[langs[0]] ?? '';
+    }
+  }
+
+  const scenes = (sc?.scenes || []).map(s => ({
+    id: s.id,
+    beat: s.beat,
+    lines: (s.lines || []).filter(k => !isHidden(k)),
+  }));
+
+  let scene = null;
+  if (stage === 'preview') {
+    const reqScene = q.get('scene');
+    scene = scenes.some(s => s.id === reqScene) ? reqScene : (scenes[0]?.id || null);
+  } else {
+    const reqScene = q.get('scene');
+    if (reqScene && scenes.some(s => s.id === reqScene)) scene = reqScene;
+  }
+
+  const cutKeys = sc?.cuts ? Object.keys(sc.cuts).map(Number).filter(n => !Number.isNaN(n)) : [];
+  const lengths = (Array.isArray(data.lengths) && data.lengths.length ? data.lengths : cutKeys).map(Number);
+
+  let length = 0;
+  let cut = null;
+  let loop = null;
+
+  if (stage !== 'preview' && kind !== 'poster') {
+    const availLengths = lengths.length ? lengths : [Number(data.duration) || (kind === 'single' ? 6 : 8)];
+    const reqD = Number(q.get('d'));
+    length = availLengths.includes(reqD) ? reqD : availLengths[0];
+
+    if (kind === 'single') {
+      const repeats = Math.max(1, Math.round(length / 4));
+      const period = length / repeats;
+      loop = {period, repeats};
+    } else if (kind === 'multi') {
+      const rawCut = sc?.cuts?.[String(length)] || sc?.cuts?.[String(availLengths[0])] || null;
+      if (rawCut && Array.isArray(rawCut.scenes)) {
+        cut = {
+          length,
+          scenes: rawCut.scenes.map(w => ({
+            id: w.id,
+            start: w.start,
+            end: w.end,
+            lines: (w.lines || []).filter(k => !isHidden(k)),
+          })),
+        };
+      }
+    }
+  }
+
+  return {
+    format: fmt.id,
+    label: fmt.label,
+    width: fmt.w,
+    height: fmt.h,
+    short,
+    long,
+    ratio,
+    orientation,
+    safe,
+    formats: list.map(f => f.id),
+    kind,
+    stage,
+    lang,
+    langs,
+    dir,
+    copy,
+    lines,
+    scenes,
+    cut,
+    loop,
+    length,
+    duration: length,
+    scene,
+  };
+},{"stage":"final","kind":"multi","formats":[{"id":"9x16","label":"9:16","name":"Reels / Stories","w":1080,"h":1920,"safe":{"top":0.13,"bottom":0.2,"left":0.06,"right":0.12}},{"id":"4x5","label":"4:5","name":"Feed","w":1080,"h":1350,"safe":{"top":0.05,"bottom":0.06,"left":0.05,"right":0.05}},{"id":"1x1","label":"1:1","name":"Post","w":1080,"h":1080,"safe":{"top":0.05,"bottom":0.05,"left":0.05,"right":0.05}},{"id":"16x9","label":"16:9","name":"Pre-roll / YouTube","w":1920,"h":1080,"safe":{"top":0.06,"bottom":0.1,"left":0.05,"right":0.05}},{"id":"5x4","label":"5:4","name":"Landscape post","w":1350,"h":1080,"safe":{"top":0.05,"bottom":0.05,"left":0.05,"right":0.05}},{"id":"191x1","label":"1.91:1","name":"Link / Display","w":1200,"h":628,"safe":{"top":0.06,"bottom":0.06,"left":0.04,"right":0.04}}],"langs":["en","de","fr","it","es"],"lengths":[12,6],"scenario":{"cuts":{"6":{"note":"One change, and it is the turn: “Too many apps?” then “One’s enough.” with the CTA on the closing picture. All the proofs and the full answer are dropped because they do not read in 6 s. Needs: 2.15 / 3.59 s.","scenes":[{"id":"s1","end":2.3,"lines":["h1"],"start":0},{"id":"s5","end":6,"lines":["a1s","cta"],"start":2.3}]},"12":{"note":"Hook, then two proofs in quick rhythm (payments, Finom AI), then the answer and the CTA, with the s5 picture still carrying the safeguarding beat. Cashback (s3) is dropped because the claim and its plan disclaimer need about 4.7 s to read, which would leave room for only one proof. The p4 line is dropped because the closing window cannot read it together with the answer and the CTA. Needs in the slowest language: 2.15 / 2.54 / 2.54 / 4.36 s.","scenes":[{"id":"s1","end":2.2,"lines":["h1"],"start":0},{"id":"s2","end":4.8,"lines":["p1"],"start":2.2},{"id":"s4","end":7.4,"lines":["p3"],"start":4.8},{"id":"s5","end":12,"lines":["a1","cta"],"start":7.4}]}},"idea":"A small business runs on too many separate apps: one for payments, one for cards and cashback, one for paperwork, one to keep the money safe. Finom puts all of it in one app.","kind":"multi","lines":{"a1":{"role":"answer","text":{"de":"Alles in einer App.","en":"All in one app.","es":"Todo en una app.","fr":"Tout dans une app.","it":"Tutto in un’unica app."},"scene":"s5","hideIn":[],"maxChars":24},"h1":{"role":"hook","text":{"de":"Zu viele Apps?","en":"Too many apps?","es":"¿Demasiadas apps?","fr":"Trop d’apps ?","it":"Troppe app?"},"scene":"s1","hideIn":[],"maxChars":18},"l2":{"role":"legal","text":{"de":"Je nach Tarif.","en":"Depending on your plan.","es":"Según tu plan.","fr":"Selon votre offre.","it":"In base al piano."},"scene":"s3","hideIn":[],"maxChars":24},"p1":{"role":"proof","text":{"de":"Zahlungen in 150+ Länder","en":"Payments to 150+ countries","es":"Pagos a 150+ países","fr":"Paiements vers 150+ pays","it":"Pagamenti in 150+ paesi"},"scene":"s2","hideIn":[],"maxChars":26},"p2":{"role":"proof","text":{"de":"Bis zu 3 % Cashback","en":"Up to 3% cashback","es":"Hasta un 3 % de cashback","fr":"Jusqu’à 3 % de cashback","it":"Fino al 3% di cashback"},"scene":"s3","hideIn":[],"maxChars":24},"p3":{"role":"proof","text":{"de":"Papierkram? Finom AI.","en":"Paperwork? Finom AI.","es":"¿Papeleo? Finom AI.","fr":"Paperasse ? Finom AI.","it":"Burocrazia? Finom AI."},"scene":"s4","hideIn":[],"maxChars":22},"p4":{"role":"proof","text":{"de":"Gesichert bei BNP Paribas","en":"Safeguarded with BNP Paribas","es":"Protegidos en BNP Paribas","fr":"Protégés chez BNP Paribas","it":"Tutelati presso BNP Paribas"},"scene":"s5","hideIn":[],"maxChars":28},"a1s":{"role":"answer","text":{"de":"Eine reicht.","en":"One’s enough.","es":"Basta una.","fr":"Une suffit.","it":"Basta una."},"scene":"s5","hideIn":[],"maxChars":14},"cta":{"role":"cta","text":{"de":"Starte jetzt","en":"Get started","es":"Empieza ya","fr":"Commencer maintenant","it":"Inizia ora"},"scene":"s5","hideIn":[],"maxChars":20}},"notes":"The four glass icons (globe, percent, documents, shield) are the four jobs that would each need a separate app. The film answers the hook by putting all of them in one place. There is no offer line because the brief left it open and the brand files supply no offer, so none was invented. Cashback always appears together with its plan disclaimer (l2). Finom is never called a bank. Only facts from brand-guide.md are used: 150+ countries, up to 3% cashback depending on plan, Finom AI, safeguarded with BNP Paribas. The full five-beat story (all four proofs) needs about 18 s. At 12 s it keeps two spoken proofs plus the shield picture. In French, use a narrow no-break space before ? and keep the non-breaking space inside “3 %”. The three hooks go from safe to bold: ALT HOOKS[0] (safe) → h1 “Too many apps?” (the film’s hook) → ALT HOOKS[1] (bold). All of them are ≤18 characters and at most 3 words, so they fit the same cut timings and lead into the same answer “All in one app.” / “One’s enough.” ALT CTAs are at most 2 words in every language and ≤20 characters, so they fit the same closing windows.\nALT HOOKS: [{\"en\":\"Business, sorted.\",\"de\":\"Alles geregelt.\",\"fr\":\"Tout est réglé.\",\"it\":\"Tutto in ordine.\",\"es\":\"Todo en orden.\"},{\"en\":\"Delete your apps.\",\"de\":\"Lösch deine Apps.\",\"fr\":\"Virez vos apps.\",\"it\":\"Cancella le app.\",\"es\":\"Borra tus apps.\"}]\nALT CTAS: [{\"en\":\"Start today\",\"de\":\"Starte heute\",\"fr\":\"Démarrez aujourd’hui\",\"it\":\"Inizia oggi\",\"es\":\"Empieza hoy\"},{\"en\":\"Try Finom\",\"de\":\"Teste Finom\",\"fr\":\"Essayez Finom\",\"it\":\"Prova Finom\",\"es\":\"Prueba Finom\"}]","theme":"Everything a small business needs, in one app.","scenes":[{"id":"s1","beat":"HOOK","lines":["h1"],"story":"The viewer recognises the daily juggle of separate apps and logins that a small business runs on. A small sigh of recognition. The product is not here yet: the scattered tools are the problem."},{"id":"s2","beat":"PROOF 1 · PAY ANYWHERE","lines":["p1"],"story":"The viewer learns that paying clients and suppliers in 150+ countries is already covered. Quick confidence. The product is the tool, the first thing that no longer needs its own app."},{"id":"s3","beat":"PROOF 2 · CASHBACK","lines":["p2","l2"],"story":"The viewer learns that card spending gives up to 3% back, depending on the plan. A small pleasant surprise. The product is the reward, a second job taken in."},{"id":"s4","beat":"PROOF 3 · PAPERWORK","lines":["p3"],"story":"The viewer asks who does the invoices and the paperwork and gets the answer: Finom AI. Relief. The product is the helper, a third job taken in."},{"id":"s5","beat":"PROOF 4 + ANSWER + CTA","lines":["p4","a1","a1s","cta"],"story":"The viewer learns that the money is safeguarded with BNP Paribas, then hears the answer to the hook: every job they just saw lives in one app. Calm certainty and a clear next step. The product is the single place for all of it."}],"version":2,"languages":["en","de","fr","it","es"]}})</script><script>(function(){var F=window.FORMA;if(!F||!F.syncVideo||F._labArb)return;var o=F.syncVideo;F._labArb=1;
+F.syncVideo=function(v,t,off){if(!v)return;off=off||0;var q=v._labQ||(v._labQ=[]);q.push([t,off]);if(q.length>1)return;
+queueMicrotask(function(){var c=v._labQ;v._labQ=[];var p=v._labP||(v._labP={}),pick=c[c.length-1];
+if(c.length>1)for(var i=0;i<c.length;i++){var k=c[i][1].toFixed(3),g=c[i][0]-c[i][1];if(p[k]!==undefined&&Math.abs(p[k]-g)>1e-6)pick=c[i];}
+for(var j=0;j<c.length;j++)p[c[j][1].toFixed(3)]=c[j][0]-c[j][1];o.call(F,v,pick[0],pick[1]);});};})();</script><script type="importmap">{"imports":{"three":"../lib/three/build/three.module.js","three/addons/":"../lib/three/examples/jsm/"}}</script><script src="../lib/gsap.js"></script><script src="../lib/lottie.js"></script>
+<meta charset="utf-8">
+<style>
+@font-face{font-family:"GravityX";src:url("assets/fonts/GravityXCompressed-900.woff2") format("woff2");font-weight:900;font-display:block}
+@font-face{font-family:"Poppins";src:url("assets/fonts/Poppins-400.woff2") format("woff2");font-weight:400;font-display:block}
+@font-face{font-family:"Poppins";src:url("assets/fonts/Poppins-500.woff2") format("woff2");font-weight:500;font-display:block}
+@font-face{font-family:"Poppins";src:url("assets/fonts/Poppins-600.woff2") format("woff2");font-weight:600;font-display:block}
+@font-face{font-family:"Inter";src:url("assets/fonts/Inter-variable.woff2") format("woff2");font-weight:100 900;font-display:block}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100vw;height:100vh;overflow:hidden;background:#A88BA2}
+#stage{position:relative;width:100vw;height:100vh;overflow:hidden;background:#A88BA2}
+#cam{position:absolute;inset:0;overflow:hidden;z-index:1}
+#cam video{position:absolute;left:0;top:0;display:block;object-fit:cover;visibility:hidden;will-change:transform}
+#logo{position:absolute;top:0;height:calc(var(--s)*5.4);width:auto;z-index:5}
+.grp{position:absolute;inset:0;z-index:4;visibility:hidden;pointer-events:none}
+.head{position:absolute;font-family:"GravityX",sans-serif;font-weight:900;text-transform:uppercase;color:#000;line-height:.95;letter-spacing:0;word-spacing:.03em;text-align:start;hyphens:none;overflow-wrap:normal;word-break:normal;text-wrap:balance}
+.lw{display:block;overflow:hidden;padding-block:.2em;margin-block:-.2em;padding-inline:.06em;margin-inline:-.06em;white-space:nowrap}
+.li{display:block;white-space:nowrap}
+.bubble{position:absolute;display:inline-flex;align-items:center;height:calc(var(--s)*6.4);padding:0 1.1em;border-radius:999px;background:#FE42B4;color:#fff;font-family:"Poppins",sans-serif;font-weight:600;font-size:calc(var(--s)*2.9);letter-spacing:0;word-spacing:.03em;white-space:nowrap;line-height:1}
+.bubble.legal{font-weight:500;background:#000;color:#fff;font-size:calc(var(--s)*2.5);height:calc(var(--s)*5.4)}
+.bubble span{display:block}
+.cta{position:absolute;display:inline-flex;align-items:center;gap:calc(var(--s)*1.8);height:calc(var(--s)*10);padding:0 calc(var(--s)*4.6);border-radius:999px;background:#000;color:#fff;font-family:"Poppins",sans-serif;font-weight:600;font-size:calc(var(--s)*3.6);white-space:nowrap;line-height:1}
+.cta i{display:block;flex:none;width:calc(var(--s)*1.5);height:calc(var(--s)*1.5);border-radius:50%;background:#FE42B4}
+#end{position:absolute;inset:0;background:#000;z-index:7;visibility:hidden}
+#endmark{position:absolute;left:0;top:0;height:calc(var(--s)*7.5);width:auto}
+#end .cta{background:#fff;color:#000}
+#wipe{position:absolute;inset:0;background:#FE42B4;z-index:9;visibility:hidden}
+#meas{position:absolute;left:-99999px;top:0;visibility:hidden;white-space:pre}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="cam"></div>
+  <img crossorigin="anonymous" id="logo" src="assets/finom-wordmark.svg" alt="finom">
+  <div id="groups"></div>
+  <div id="end"><img crossorigin="anonymous" id="endmark" src="assets/finom-wordmark-pink.svg" alt="finom"></div>
+  <div id="wipe"></div>
+  <span id="meas"></span>
+</div>
+
+<script type="application/json" id="forma-motion">
+{"scenes":{
+"s1":{"in":"Frame 0 is already the hook: headline set, percent clip turning. The picture is hard cut every ~0.5 s through the clean studio clips (percent → globe → shield → docs), so the overload is felt as a rhythm of separate tools.","hold":"Headline static; only the picture changes under it.","out":"Headline lines lift out through their masks, hard cut."},
+"s2":{"in":"Hard cut to the globe clip turning at its own speed. Headline lines rise through masks, staggered.","hold":"Globe turns slowly with a gentle push.","out":"Full-bleed #FE42B4 wipe."},
+"s3":{"in":"Percent clip; headline rises; black legal bubble draws in from the inline start.","hold":"Claim and disclaimer hold together.","out":"Full-bleed #FE42B4 wipe."},
+"s4":{"in":"Documents clip; 'PAPERWORK?' lands first, the answer line 0.3 s later.","hold":"Documents turn slowly.","out":"Full-bleed #FE42B4 wipe."},
+"s5":{"in":"Shield clip; answer lines rise in stagger; black CTA pill slides up 30 px at +0.4 s, its pink dot blinks once.","hold":"Shield turns, CTA holds.","out":"In long cuts: full-bleed #FE42B4 wipe, then the end card: pink wordmark centred on pure black with the CTA, still for over 1 s."}},
+"recurring":"The calm dusty-rose studio and one turning Finom glass icon per beat; black Gravity statements top-left; black wordmark top-left; pink #FE42B4 only in bubbles, the CTA dot and the full-bleed cut."}
+</script>
+
+<script>
+(function(){
+  const F = window.FORMA;
+  window.renderFrame = function(){};
+  const C = F.copy || {};
+  const LINES = F.lines || {};
+  const has = k => typeof C[k] === "string" && C[k].trim().length > 0;
+  const W = F.width, H = F.height, S = Math.min(W, H);
+  const fmt = F.format;
+  const land = W / H > 1.05;
+  const rtl = F.dir === "rtl";
+  const sgn = rtl ? -1 : 1;
+  const sf = F.safe || {top:0,bottom:0,left:0,right:0};
+  const LANGS = ["en","de","fr","it","es"];
+
+  // measurement-only copy of every language (displayed text always comes from FORMA.copy)
+  const MEASURE = {
+    h1:{en:"Too many apps?",de:"Zu viele Apps?",fr:"Trop d’apps ?",it:"Troppe app?",es:"¿Demasiadas apps?"},
+    p1:{en:"Payments to 150+ countries",de:"Zahlungen in 150+ Länder",fr:"Paiements vers 150+ pays",it:"Pagamenti in 150+ paesi",es:"Pagos a 150+ países"},
+    p2:{en:"Up to 3% cashback",de:"Bis zu 3 % Cashback",fr:"Jusqu’à 3 % de cashback",it:"Fino al 3% di cashback",es:"Hasta un 3 % de cashback"},
+    p3:{en:"Paperwork? Finom AI.",de:"Papierkram? Finom AI.",fr:"Paperasse ? Finom AI.",it:"Burocrazia? Finom AI.",es:"¿Papeleo? Finom AI."},
+    p4:{en:"Safeguarded with BNP Paribas",de:"Gesichert bei BNP Paribas",fr:"Protégés chez BNP Paribas",it:"Tutelati presso BNP Paribas",es:"Protegidos en BNP Paribas"},
+    a1:{en:"All in one app.",de:"Alles in einer App.",fr:"Tout dans une app.",it:"Tutto in un’unica app.",es:"Todo en una app."},
+    a1s:{en:"One’s enough.",de:"Eine reicht.",fr:"Une suffit.",it:"Basta una.",es:"Basta una."},
+    cta:{en:"Get started",de:"Starte jetzt",fr:"Commencer maintenant",it:"Inizia ora",es:"Empieza ya"},
+    l2:{en:"Depending on your plan.",de:"Je nach Tarif.",fr:"Selon votre offre.",it:"In base al piano.",es:"Según tu plan."}
+  };
+
+  // 4:5 and 1:1: the 16x9 clip, scaled so the whole icon and its contact shadow sit on the floor below the type;
+  // the studio wall above the clip continues as its own sampled colour, feathered into the clip
+  const BAND = !land && fmt !== "9x16" && W / H > 0.65;
+  const wideSrc = land || BAND;
+  const variant = wideSrc ? "16x9" : "9x16";
+  const SRC = wideSrc ? [1920,1080] : [1080,1920];
+  // icon bounds in the source clips (x0,y0,x1,y1), with margin for the turn
+  const BOX = wideSrc ? {
+    globe:[1050,200,1750,905], percent:[1095,165,1715,865], docs:[1115,245,1765,895], shield:[1080,190,1630,920]
+  } : {
+    globe:[150,705,945,1525], docs:[195,895,925,1565], percent:[235,830,885,1505], shield:[295,890,800,1545]
+  };
+  const CLIP = {s1:"percent", s2:"globe", s3:"percent", s4:"docs", s5:"shield"};
+  const FLOOR = {
+    "9x16":{s1:.43,s2:.36,s3:.43,s4:.46,s5:.52},
+    "4x5":{s1:.44,s2:.44,s3:.44,s4:.44,s5:.48},
+    "1x1":{s1:.45,s2:.45,s3:.45,s4:.45,s5:.49}
+  };
+
+  function cutPlan(){
+    if (F.cut && F.cut.scenes && F.cut.scenes.length) return F.cut;
+    const sc = F.scenes || [];
+    const len = F.length || 12;
+    return {length:len, scenes: sc.map((s,i)=>({id:s.id, start:len*i/sc.length, end:len*(i+1)/sc.length, lines:s.lines}))};
+  }
+
+  function tokenize(str){
+    const s = String(str).trim().replace(/\s+/g," ")
+      .replace(/ ([?!:;»%])/g,"\u00A0$1").replace(/([«¿¡]) /g,"$1\u00A0");
+    const out = []; let pend = false;
+    s.split(" ").forEach(w => {
+      if (pend && out.length) out[out.length-1] += "\u00A0" + w; else out.push(w);
+      pend = /^\d+\+?$/.test(w) || /^(finom|bnp)$/i.test(w);
+    });
+    return out;
+  }
+
+  F.setup(async () => {
+    await Promise.all(["900 100px GravityX","400 20px Poppins","500 20px Poppins","600 20px Poppins","400 20px Inter"].map(f => document.fonts.load(f)));
+    await document.fonts.ready;
+    const imgs = [document.getElementById("logo"), document.getElementById("endmark")];
+    await Promise.all(imgs.map(im => im.decode().catch(e => console.error("image decode failed", im.src, e))));
+
+    const cut = cutPlan();
+    const wins = cut.scenes.map((w,i) => Object.assign({}, w, {idx:i, lines:(w.lines||[]).filter(k => has(k))}));
+    const N = wins.length;
+
+    // ---------- grid ----------
+    const M = Math.round(Math.max(rtl ? sf.right : sf.left, S*0.0667));
+    const Mend = Math.round(Math.max(rtl ? sf.left : sf.right, S*0.0667));
+    const logoTop = fmt === "9x16" ? sf.top + S*0.052 : sf.top + S*0.018;
+    const logoH = S*0.054;
+    const headTop = Math.round(logoTop + logoH + S*(fmt === "9x16" ? 0.075 : 0.05));
+    const ctaH = S*0.10;
+    const ctaBottom = Math.round(fmt === "9x16" ? sf.bottom + S*0.0833 : sf.bottom + S*0.035);
+    const ctaTop = H - ctaBottom - ctaH;
+    const gap = S*0.025;
+    const maxFs = S*0.2/0.74;
+
+    const logo = document.getElementById("logo");
+    logo.style.top = Math.round(logoTop) + "px";
+    logo.style.insetInlineStart = M + "px";
+
+    // ---------- camera framing ----------
+    const k = BAND ? 1 : (land ? Math.max(W/1920, H/1080) : Math.max(W/1080, H/1920)) * 1.012;
+    const vw = SRC[0]*k, vh = SRC[1]*k, maxOx = vw - W, maxOy = vh - H, mm = 4*k;
+    const clampO = (v, max) => Math.min(Math.max(v, Math.min(mm, max/2)), Math.max(max - mm, max/2));
+    let maxW, landFrame = null;
+    if (land) {
+      const u = Object.values(BOX).reduce((a,b)=>[Math.min(a[0],b[0]),Math.min(a[1],b[1]),Math.max(a[2],b[2]),Math.max(a[3],b[3])]);
+      const ox = clampO(u[2]*k - W*0.955, maxOx), oy = maxOy/2;
+      const iconLeft = u[0]*k - ox;
+      const colRight = Math.min(W*0.47, iconLeft - gap*1.5);
+      maxW = Math.floor(colRight - M);
+      landFrame = {ox, oy};
+    } else {
+      maxW = Math.floor(W - M - Mend);
+    }
+    // tall formats: headline cap height >= 9.5% of the frame width; CTA sits under the headline, clear of the icon
+    const TALL = !land && (fmt === "9x16" || fmt === "4x5" || (!FLOOR[fmt] && W/H <= 0.9));
+    const minFsTall = TALL ? Math.ceil(W*0.095/0.74) : 0;
+    const FLOOR_OVR = {};
+    const floorFor = id => land ? (ctaTop - S*0.05) : Math.max(FLOOR_OVR[id] || 0, H * (((FLOOR[fmt] || FLOOR[W/H > 0.9 ? "1x1" : (W/H > 0.7 ? "4x5" : "9x16")])[id]) || 0.44));
+    function frameFor(clip, sceneId){
+      const b = BOX[clip];
+      if (land) {
+        return {ox:landFrame.ox, oy:landFrame.oy, z:1, ax:((b[0]+b[2])/2)*k - landFrame.ox, ay:((b[1]+b[3])/2)*k - landFrame.oy};
+      }
+      if (BAND) {
+        const bx0 = b[0], by0 = b[1], bx1 = b[2], by1 = b[3] + 25; // + contact shadow
+        const ccx = (bx0 + bx1)/2, ccy = (by0 + by1)/2;
+        const zoneTop = floorFor(sceneId) + gap;
+        const zoneBot = H - sf.bottom - S*0.025;
+        const sCover = (W + 6) / 1920;
+        let s = Math.max(sCover, Math.min(1.0, (zoneBot - zoneTop) / (by1 - by0)));
+        let cy = (zoneTop + zoneBot) / 2;
+        const lowEdge = cy + (1080 - ccy)*s;
+        if (lowEdge < H + 4) cy += H + 4 - lowEdge;       // clip always reaches the bottom edge
+        const pref = W * (fmt === "1x1" ? 0.66 : 0.58);    // icon in the right half
+        const cxMin = W - (1920 - ccx)*s + 3, cxMax = ccx*s - 3;
+        const cx = Math.min(Math.max(pref, cxMin), cxMax);
+        return {ox: ccx - cx, oy: ccy - cy, z: s, ax: cx, ay: cy, s, cx, ccx};
+      }
+      const target = floorFor(sceneId) + gap;
+      const iconTop = b[1]*k;
+      const ox = maxOx/2;
+      const oy = clampO(iconTop - target, maxOy);
+      const top2 = iconTop - oy;
+      const z = top2 < target ? Math.min(1.22, target/top2) : 1;
+      return {ox, oy, z, ax:W/2, ay:0};
+    }
+
+    async function buildVideo(){
+    // ---------- video segments ----------
+    const SEGS = [];
+    wins.forEach((w,i) => {
+      if (w.id === "s1") {
+        const len = w.end - w.start;
+        let order = ["percent","globe","shield","docs"];
+        const nextClip = wins[i+1] ? CLIP[wins[i+1].id] : null;
+        if (order[3] === nextClip) order = ["percent","globe","docs","shield"];
+        const n = len < 1.2 ? 1 : 4;
+        order = order.slice(0, n);
+        const first = n === 1 ? len : len*0.32, rest = n === 1 ? 0 : (len-first)/(n-1);
+        order.forEach((clip, j) => {
+          const st = w.start + (j === 0 ? 0 : first + (j-1)*rest);
+          SEGS.push({clip, start:st, offset: j === 0 ? 0 : 1.0, ws:w.start, we:w.end, fr:frameFor(clip, w.id)});
+        });
+      } else {
+        const clip = CLIP[w.id] || "shield";
+        SEGS.push({clip, start:w.start, offset:0.3, ws:w.start, we:w.end, fr:frameFor(clip, w.id)});
+      }
+    });
+    const cam = document.getElementById("cam");
+    const VIDS = new Map();
+    const loads = [];
+    [...new Set(SEGS.map(s => s.clip))].forEach(clip => {
+      const v = document.createElement("video");
+      v.muted = true; v.setAttribute("muted",""); v.playsInline = true; v.setAttribute("playsinline","");
+      v.preload = "auto";
+      v.poster = "assets/clean-" + clip + "-" + variant + ".jpg";
+      v.src = "assets/clean-" + clip + "-" + variant + ".mp4";
+      v.style.width = vw + "px"; v.style.height = vh + "px";
+      if (BAND) { const mk = __ez('to bottom','rgba(0,0,0,0)','#000',1,26); v.style.webkitMaskImage = mk; v.style.maskImage = mk; }
+      cam.appendChild(v);
+      VIDS.set(clip, v);
+      loads.push(new Promise(res => {
+        if (v.readyState >= 2) return res();
+        v.addEventListener("loadeddata", () => res(), {once:true});
+        v.addEventListener("error", () => { console.error("video failed to load", v.src); res(); }, {once:true});
+      }));
+    });
+    await Promise.all(loads);
+    if (BAND) {
+      // continue the studio wall above the clip in its own colour (sampled from the clip's first frame)
+      const SAMP = new Map();
+      await Promise.all([...VIDS.keys()].map(async clip => {
+        const im = new Image();
+        im.src = "assets/clean-" + clip + "-16x9.jpg";
+        try { await im.decode(); } catch (e) { console.error("poster decode failed", im.src, e); return; }
+        const cv = document.createElement("canvas"); cv.width = 480; cv.height = 270;
+        const cx2 = cv.getContext("2d"); cx2.drawImage(im, 0, 0, 480, 270);
+        SAMP.set(clip, cx2.getImageData(0, 10, 480, 16).data);
+      }));
+      const colAt = (d, px) => {
+        let r = 0, g = 0, bl = 0, n = 0;
+        for (let yy = 0; yy < 16; yy++) for (let xx = Math.max(0, px-3); xx <= Math.min(479, px+3); xx++) {
+          const o = (yy*480 + xx)*4; r += d[o]; g += d[o+1]; bl += d[o+2]; n++;
+        }
+        return "rgb(" + Math.round(r/n) + "," + Math.round(g/n) + "," + Math.round(bl/n) + ")";
+      };
+      SEGS.forEach(sg => {
+        const d = SAMP.get(sg.clip), fr = sg.fr; if (!d) return;
+        const left = fr.cx - fr.ccx*fr.s, stops = [];
+        for (let j = 0; j <= 12; j++) {
+          const x = W*j/12, srcX = Math.min(1919, Math.max(0, (x - left)/fr.s));
+          stops.push(colAt(d, Math.round(srcX/4)) + " " + (j*100/12).toFixed(2) + "%");
+        }
+        fr.bg = "linear-gradient(90deg," + stops.join(",") + ")";
+      });
+    }
+    return {SEGS, VIDS};
+    }
+
+    // ---------- type measurement ----------
+    const meas = document.getElementById("meas");
+    meas.style.cssText += ";font:900 100px GravityX;letter-spacing:0;word-spacing:.03em;text-transform:uppercase";
+    const wCache = {};
+    const wOf = t => { if (wCache[t] == null) { meas.textContent = t; wCache[t] = meas.getBoundingClientRect().width/100 + 0.02; } return wCache[t]; };
+    if (!document.fonts.check('100px "GravityX"', Object.keys(C).map(k=>C[k]).join(" "))) console.warn("GravityX may not cover all glyphs of this language");
+
+    function optionsFor(texts){
+      const segs = [];
+      texts.forEach(tx => {
+        const tk = tokenize(tx); let cur = [];
+        tk.forEach((w,i) => { cur.push(w); if (/[?？]$/.test(w) && i < tk.length-1) { segs.push(cur); cur = []; } });
+        if (cur.length) segs.push(cur);
+      });
+      const per = segs.map((tk, si) => {
+        const n = tk.length, res = [];
+        for (let mask = 0; mask < (1 << (n-1)); mask++) {
+          const lines = []; let cur = [tk[0]];
+          for (let i = 1; i < n; i++) { if (mask & (1 << (i-1))) { lines.push(cur.join(" ")); cur = [tk[i]]; } else cur.push(tk[i]); }
+          lines.push(cur.join(" "));
+          res.push(lines.map(t => ({t, seg:si})));
+        }
+        return res;
+      });
+      let combos = [[]];
+      per.forEach(list => { const nx = []; combos.forEach(c => list.forEach(l => { if (c.length + l.length <= 5) nx.push(c.concat(l)); })); combos = nx; });
+      return combos.map(lines => ({lines, k:lines.length, widest:Math.max(...lines.map(l => wOf(l.t)))}));
+    }
+    const fsOf = (o, box) => Math.min(maxFs, box.maxW/o.widest, box.maxH/(o.k*0.95 + 0.05));
+
+    const isBubble = k => k === "p4" || (LINES[k] && LINES[k].role === "legal");
+    const isCta = k => k === "cta" || (LINES[k] && LINES[k].role === "cta");
+    const isStatement = k => !isBubble(k) && !isCta(k);
+
+    const ctaGapTall = S*0.045;
+    const reserveFor = w => w.lines.filter(isBubble).reduce((a,k) => a + (k === "p4" ? S*0.09 : S*0.08), 0)
+      + ((TALL || BAND) && w.lines.some(isCta) ? ctaH + ctaGapTall + S*0.01 : 0);
+    // tall formats: grow the headline box downward (the clip reframes below it) until every language fits at the minimum size
+    if (TALL) {
+      wins.forEach(w => {
+        const keys = w.lines.filter(isStatement);
+        if (!keys.length) return;
+        const sets = LANGS.map(L => keys.map(k => (MEASURE[k] && MEASURE[k][L]) || C[k]));
+        sets.push(keys.map(k => C[k]));
+        let need = 0;
+        sets.forEach(texts => {
+          const fits = optionsFor(texts).filter(o => o.widest*minFsTall <= maxW).map(o => (o.k*0.95 + 0.05)*minFsTall);
+          if (fits.length) need = Math.max(need, Math.min(...fits));
+        });
+        const fl = headTop + need + reserveFor(w) + 2;
+        FLOOR_OVR[w.id] = Math.max(FLOOR_OVR[w.id] || 0, fl);
+      });
+    }
+
+    // per scene boxes and role sizes (identical across languages)
+    const roleFs = {};
+    const sceneInfo = wins.map(w => {
+      const keys = w.lines.filter(isStatement);
+      const bubbles = w.lines.filter(isBubble);
+      const reserve = reserveFor(w);
+      const box = {maxW, maxH: floorFor(w.id) - headTop - reserve};
+      const role = keys.length ? ((LINES[keys[0]] && LINES[keys[0]].role) || keys[0]) : null;
+      if (keys.length) {
+        let fs = Infinity;
+        const sets = LANGS.map(L => keys.map(k => (MEASURE[k] && MEASURE[k][L]) || C[k]));
+        sets.push(keys.map(k => C[k]));
+        sets.forEach(texts => { const best = Math.max(...optionsFor(texts).map(o => fsOf(o, box))); fs = Math.min(fs, best); });
+        roleFs[role] = Math.min(roleFs[role] == null ? Infinity : roleFs[role], fs);
+      }
+      return {keys, bubbles, box, role};
+    });
+
+    // CTA size identical across languages
+    const ctaBase = S*0.036;
+    const ctaMaxW = land ? Math.max(maxW, W*0.55) : (W - M - Mend);
+    meas.style.cssText = "position:absolute;left:-99999px;top:0;visibility:hidden;white-space:pre;font:600 " + ctaBase + "px Poppins";
+    const ctaTexts = LANGS.map(L => MEASURE.cta[L]).concat(has("cta") ? [C.cta] : []);
+    const ctaWidest = Math.max(...ctaTexts.map(t => { meas.textContent = t; return meas.getBoundingClientRect().width; }));
+    const ctaChrome = S*(0.046*2 + 0.018 + 0.015);
+    const ctaFs = Math.min(ctaBase, ctaBase * (ctaMaxW - ctaChrome) / ctaWidest);
+    const bubbleScale = {};
+    ["p4","l2"].forEach(k => {
+      const base = k === "p4" ? S*0.029 : S*0.025;
+      meas.style.font = (k === "p4" ? "600 " : "500 ") + base + "px Poppins";
+      const texts = LANGS.map(L => MEASURE[k][L]).concat(has(k) ? [C[k]] : []);
+      const wd = Math.max(...texts.map(t => { meas.textContent = t; return meas.getBoundingClientRect().width; }));
+      bubbleScale[k] = Math.min(base, base * (maxW - base*2.2) / wd);
+    });
+
+    const {SEGS, VIDS} = await buildVideo();
+
+    // ---------- DOM per scene ----------
+    const groupsEl = document.getElementById("groups");
+    const GROUPS = {};
+    function makeCta(){
+      const c = document.createElement("div"); c.className = "cta";
+      const sp = document.createElement("span"); sp.textContent = C.cta;
+      const dot = document.createElement("i");
+      c.append(sp, dot); c.style.fontSize = ctaFs + "px";
+      return c;
+    }
+    wins.forEach((w, i) => {
+      const info = sceneInfo[i];
+      const g = document.createElement("div"); g.className = "grp";
+      groupsEl.appendChild(g);
+      const G = {el:g, lis:[], bubbles:[], cta:null};
+      let y = headTop;
+      if (info.keys.length) {
+        const head = document.createElement("div"); head.className = "head";
+        const texts = info.keys.map(k => C[k]);
+        const opts = optionsFor(texts);
+        let fs = Math.floor(roleFs[info.role]);
+        let pick = opts.filter(o => fsOf(o, info.box) >= fs - 0.5).sort((a,b) => a.k - b.k || a.widest - b.widest)[0];
+        if (!pick) { pick = opts.sort((a,b) => fsOf(b, info.box) - fsOf(a, info.box))[0]; fs = Math.floor(fsOf(pick, info.box)); }
+        head.style.fontSize = fs + "px";
+        head.style.top = headTop + "px";
+        head.style.insetInlineStart = M + "px";
+        head.style.width = maxW + "px";
+        pick.lines.forEach(l => {
+          const lw = document.createElement("span"); lw.className = "lw";
+          const li = document.createElement("span"); li.className = "li"; li.textContent = l.t; li.dataset.seg = l.seg;
+          lw.appendChild(li); head.appendChild(lw); G.lis.push(li);
+        });
+        g.appendChild(head);
+        // guard: never wider than the box
+        const widest = Math.max(...G.lis.map(li => li.getBoundingClientRect().width));
+        if (widest > maxW) { fs = Math.floor(fs * maxW / widest); head.style.fontSize = fs + "px"; }
+        y = headTop + pick.k*0.95*fs + S*0.035;
+      }
+      info.bubbles.forEach(k => {
+        const b = document.createElement("div"); b.className = "bubble" + (k === "p4" ? "" : " legal");
+        const sp = document.createElement("span"); sp.textContent = C[k]; b.appendChild(sp);
+        b.style.fontSize = bubbleScale[k] + "px";
+        b.style.top = Math.round(y) + "px"; b.style.insetInlineStart = M + "px";
+        b.style.transformOrigin = rtl ? "right center" : "left center";
+        g.appendChild(b); G.bubbles.push(b);
+        y += b.offsetHeight + S*0.018;
+      });
+      if (w.lines.some(isCta)) {
+        const c = makeCta();
+        c.style.insetInlineStart = M + "px";
+        if (TALL || BAND) c.style.top = Math.round(y - S*0.035 + ctaGapTall) + "px";
+        else c.style.bottom = ctaBottom + "px";
+        g.appendChild(c); G.cta = c;
+      }
+      GROUPS[w.id + "#" + i] = G;
+    });
+
+    // ---------- end card ----------
+    const last = wins[N-1];
+    const endOn = last && (last.end - last.start) >= 4.0;
+    const E = endOn ? last.end - 1.6 : Infinity;
+    const endEl = document.getElementById("end"), endmark = document.getElementById("endmark");
+    let cta2 = null;
+    {
+      const mh = endmark.offsetHeight, mw = endmark.offsetWidth;
+      const cy = land ? H*0.44 : (sf.top + (H - sf.bottom)) / 2;
+      endmark.style.left = Math.round((W - mw)/2) + "px";
+      endmark.style.top = Math.round(cy - mh/2) + "px";
+      if (endOn && last.lines.some(isCta)) {
+        cta2 = makeCta(); endEl.appendChild(cta2);
+        cta2.style.left = Math.round((W - cta2.offsetWidth)/2) + "px";
+        if (land) cta2.style.top = Math.round(cy + mh/2 + S*0.07) + "px";
+        else cta2.style.bottom = ctaBottom + "px";
+      }
+    }
+
+    // ---------- timeline ----------
+    const tl = gsap.timeline({paused:true});
+    const hideAt = wins.map((w,i) => i < N-1 ? w.end : (endOn ? E : Infinity));
+    const WIPES = [];
+    wins.forEach((w,i) => { if (i >= 1 && i < N-1) WIPES.push(w.end); });
+    if (endOn) WIPES.push(E);
+
+    function build(tl, win, lines){
+      const i = win.idx, G = GROUPS[win.id + "#" + i];
+      if (!G) return;
+      const len = win.end - win.start;
+      const f = len < 1.6 ? Math.max(0.25/0.6, len/1.6) : 1;
+      const atZero = win.start <= 0.001;
+      const afterWipe = i >= 2;
+      const t0 = win.start + (afterWipe ? 0.06 : 0);
+      G.lis.forEach((li, j) => {
+        const seg = +li.dataset.seg;
+        if (atZero) gsap.set(li, {yPercent:0, autoAlpha:1});
+        else tl.fromTo(li, {yPercent:105, autoAlpha:0}, {yPercent:0, autoAlpha:1, duration:0.6*f, ease:"expo.out"}, t0 + j*0.06*f + seg*0.3*f);
+      });
+      G.bubbles.forEach((b, j) => {
+        const at = t0 + 0.25*f + j*0.12;
+        if (atZero) return;
+        tl.fromTo(b, {scaleX:0}, {scaleX:1, duration:0.45*f, ease:"power3.out"}, at);
+        tl.fromTo(b.firstChild, {autoAlpha:0, y:S*0.012}, {autoAlpha:1, y:0, duration:0.35*f, ease:"power3.out"}, at + 0.2*f);
+      });
+      if (G.cta) {
+        const at = t0 + 0.4*f;
+        if (!atZero) tl.fromTo(G.cta, {y:30*S/1080, autoAlpha:0}, {y:0, autoAlpha:1, duration:0.5*f, ease:"power3.out"}, at);
+        const dot = G.cta.querySelector("i");
+        tl.to(dot, {scale:1.8, duration:0.15, ease:"power2.out"}, at + 0.6*f);
+        tl.to(dot, {scale:1, duration:0.25, ease:"power2.in"}, at + 0.6*f + 0.15);
+      }
+      // hard cut out of the hook: lines lift out through their masks
+      if (i === 0 && N > 1) {
+        const b = win.end;
+        tl.to(G.lis, {yPercent:-105, autoAlpha:0, duration:0.26, ease:"power3.in", stagger:0.03}, b - 0.3);
+      }
+    }
+    const SCENES = {s1:build, s2:build, s3:build, s4:build, s5:build};
+    wins.forEach(w => (SCENES[w.id] || build)(tl, w, w.lines));
+
+    if (endOn) {
+      tl.fromTo(endmark, {autoAlpha:0, scale:0.94}, {autoAlpha:1, scale:1, duration:0.45, ease:"power3.out"}, E + 0.04);
+      if (cta2) tl.fromTo(cta2, {y:24*S/1080, autoAlpha:0}, {y:0, autoAlpha:1, duration:0.45, ease:"power3.out"}, E + 0.1);
+    }
+    tl.set({}, {}, cut.length);
+
+    const wipeEl = document.getElementById("wipe");
+    const camEl = document.getElementById("cam");
+    const groupList = wins.map((w,i) => GROUPS[w.id + "#" + i]);
+    const easeIn = p => p*p, easeOut = p => 1 - (1-p)*(1-p);
+
+    window.renderFrame = function(t){
+      t = Math.max(0, Math.min(t, cut.length));
+      tl.time(t);
+      // scene groups
+      wins.forEach((w,i) => {
+        const G = groupList[i]; if (!G) return;
+        G.el.style.visibility = (t >= w.start - 1e-6 && t < hideAt[i]) ? "visible" : "hidden";
+      });
+      endEl.style.visibility = t >= E ? "visible" : "hidden";
+      // pink wipe
+      let wx = null;
+      for (const b of WIPES) {
+        if (t >= b - 0.18 && t < b) { wx = -101 + 101*easeIn((t - (b - 0.18))/0.18); break; }
+        if (t >= b && t < b + 0.22) { wx = 101*easeOut((t - b)/0.22); break; }
+      }
+      if (wx === null) wipeEl.style.visibility = "hidden";
+      else { wipeEl.style.visibility = "visible"; wipeEl.style.transform = "translateX(" + (wx*sgn) + "%)"; }
+      // camera: one clip at a time
+      let seg = SEGS[0];
+      for (const s of SEGS) if (t >= s.start - 1e-6) seg = s;
+      VIDS.forEach((v, clip) => { v.style.visibility = clip === seg.clip ? "visible" : "hidden"; });
+      const v = VIDS.get(seg.clip), fr = seg.fr;
+      if (BAND) camEl.style.background = fr.bg || "";
+      v.style.left = (-fr.ox) + "px"; v.style.top = (-fr.oy) + "px";
+      v.style.transformOrigin = (fr.ax + fr.ox) + "px " + (fr.ay + fr.oy) + "px";
+      const p = Math.min(1, Math.max(0, (t - seg.ws)/Math.max(0.01, seg.we - seg.ws)));
+      const drift = 1 + 0.04*(0.5 - 0.5*Math.cos(Math.PI*p));
+      v.style.transform = "scale(" + (fr.z*drift).toFixed(5) + ")";
+      let st = seg.start - seg.offset;
+      if (t - st > 4.85) st = t - 4.85;
+      if (F.syncVideo) F.syncVideo(v, t, st);
+      else v.currentTime = Math.max(0, t - st);
+    };
+    window.renderFrame(0);
+  });
+})();
+</script>
+<script>(function controllerV2() {
+  const F = window.FORMA, isStatic = F.stage === 'preview' || F.kind === 'poster';
+  if (isStatic) {
+    const send = () => {
+      try {
+        parent.postMessage({type:'forma:time', t:0, duration:0, playing:false, timeline:false, static:true, format:F.format, lang:F.lang, scene:F.scene}, '*');
+      } catch {}
+    };
+    const draw = () => { try { window.renderFrame?.(0); } catch (e) { console.error(e); } send(); };
+    addEventListener('message', e => {
+      if (e.source !== parent || !e.data) return;
+      if (e.data.type === 'forma:hello') send();
+    });
+    const loaded = document.readyState === 'complete' ? Promise.resolve() : new Promise(r => addEventListener('load', r, {once:true}));
+    Promise.all([loaded, document.fonts.ready])
+      .then(async () => { for (const fn of F._setups) await fn(); await F._screensReady?.(); })
+      .catch(e => console.error(e))
+      .then(() => { F.playing = false; draw(); });
+    return;
+  }
+
+  const D = F.length, params = new URLSearchParams(location.search);
+  let t = Math.max(0, Math.min(D, Number(params.get('t')) || 0)), playing = !params.has('paused'), last = null, started = false;
+  const send = () => {
+    try {
+      parent.postMessage({type:'forma:time', t, duration:D, playing, timeline:typeof window.renderFrame === 'function', format:F.format, lang:F.lang, length:D}, '*');
+    } catch {}
+  };
+  const draw = () => { try { window.renderFrame?.(t); } catch (e) { console.error(e); } send(); };
+  function tick(now) {
+    if (!playing) return;
+    if (last !== null) t = Math.min(D, t + (now - last) / 1000);
+    last = now;
+    draw();
+    if (t >= D) { playing = F.playing = false; send(); return; }
+    requestAnimationFrame(tick);
+  }
+  function play() { if (!started) return; if (t >= D) t = 0; playing = F.playing = true; last = null; requestAnimationFrame(tick); }
+  function pause() { playing = F.playing = false; draw(); }
+  addEventListener('message', e => {
+    if (e.source !== parent || !e.data) return;
+    const m = e.data;
+    if (m.type === 'forma:play') play();
+    if (m.type === 'forma:pause') pause();
+    if (m.type === 'forma:seek') { t = Math.max(0, Math.min(D, Number(m.t) || 0)); if (!playing) draw(); }
+    if (m.type === 'forma:hello') send();
+  });
+  const loaded = document.readyState === 'complete' ? Promise.resolve() : new Promise(r => addEventListener('load', r, {once:true}));
+  Promise.all([loaded, document.fonts.ready])
+    .then(async () => { for (const fn of F._setups) await fn(); await F._screensReady?.(); })
+    .catch(e => console.error(e))
+    .then(() => { started = true; F.playing = playing; draw(); if (playing) play(); });
+})()</script></body>
+</html>

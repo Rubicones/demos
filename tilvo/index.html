@@ -1,0 +1,204 @@
+<!doctype html><html lang="en"><head><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}</style></head><body><meta charset="utf-8">
+<title>Tilvo Ad Demo</title>
+<link rel="artifact-thumbnail" href="thumb.jpg">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preload" href="BricolageGrotesque-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="Inter-variable.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="description" content="Toggle Concepts ad demo for Tilvo: 1,080 finished ads from one brief.">
+<style>
+/* Layout: a dark Finom stage. Toggle Concepts header → statement → film picker → one live player beside its switches → numbers. */
+@font-face{font-family:"Brico";src:url("BricolageGrotesque-var.woff2") format("woff2");font-weight:200 800;font-stretch:75% 100%;font-display:swap}
+@font-face{font-family:"InterV";src:url("Inter-variable.woff2") format("woff2");font-weight:100 900;font-display:swap}
+
+
+:root{--ink:#07130f;--panel:#0d1f19;--line:#1f3a31;--text:#f2f6f2;--muted:#9fb3aa;--pink:#c8f135;
+ --display:"Brico","Arial Narrow",Impact,sans-serif;--body:"InterV",system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ink);color:var(--text);font:400 16px/1.55 var(--body);-webkit-font-smoothing:antialiased}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+header.top{padding-block:24px 0;display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:.8rem;color:var(--muted)}
+header.top .tc{height:18px;display:block}
+header.top .for{display:flex;align-items:center;gap:10px}
+header.top .for img{height:20px;display:block}
+.hero{padding-block:56px 40px;background:radial-gradient(closest-side at 72% 50%,#c8f13526,#c8f13500)}
+.hero h1{font:900 clamp(3.2rem,9.5vw,7.4rem)/.92 var(--display);font-stretch:75%;font-weight:800;margin:0;letter-spacing:0;max-width:15ch;text-wrap:balance}
+.hero h1 em{font-style:normal;color:var(--pink)}
+.hero p{max-width:56ch;color:var(--muted);margin:22px 0 0;font-size:1.05rem}
+.picker{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;padding-block:8px 28px}
+.film{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:8px;min-width:0}
+.film .thumb{aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:var(--panel);border:1px solid var(--line);transition:border-color .2s,transform .2s}
+.film .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.film b{font:900 1.25rem/1 var(--display);font-stretch:75%;font-weight:800;text-transform:uppercase;letter-spacing:.01em}
+.film .sub{font-size:.74rem;color:var(--muted);line-height:1.3}
+.film:hover .thumb{transform:translateY(-2px)}
+.film[aria-pressed="true"] .thumb{border-color:var(--pink);box-shadow:0 0 0 1px var(--pink),0 10px 40px -12px #c8f13566}
+.film:focus-visible .thumb{outline:2px solid var(--pink);outline-offset:3px}
+.studio{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;align-items:start;padding-block:8px 64px}
+.screen{position:sticky;top:calc(env(safe-area-inset-top,0px) + 12px);display:flex;flex-direction:column;align-items:center;gap:12px;background:radial-gradient(120% 80% at 50% 0%,#14302a,#08140f 70%);border:1px solid var(--line);border-radius:22px;padding:22px;min-width:0}
+.stage{position:relative;overflow:hidden;border-radius:8px;background:#07130f center/cover no-repeat;isolation:isolate;box-shadow:0 30px 80px -30px #000;transition:width .42s cubic-bezier(.22,1,.36,1),height .42s cubic-bezier(.22,1,.36,1)}
+.stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;opacity:0;background:transparent}
+.stage video.on{opacity:1;z-index:1}
+.stage .spin{position:absolute;left:50%;top:50%;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;border:2px solid #c8f13526;border-top-color:var(--pink);animation:sp .8s linear infinite;opacity:0;transition:opacity .2s;pointer-events:none;z-index:3}
+.stage.loading .spin{opacity:1}
+@keyframes sp{to{transform:rotate(1turn)}}
+.bar{display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;font-size:.8rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.bar button{font:500 .82rem var(--body);color:var(--text);background:transparent;border:1px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer}
+.bar button:hover{border-color:var(--pink)}
+.bar button:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+.prog{width:120px;height:3px;border-radius:3px;background:var(--line);overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--pink)}
+.panel{display:flex;flex-direction:column;gap:22px;min-width:0}
+.panel h2{font:900 clamp(2.4rem,4.4vw,3.4rem)/.92 var(--display);font-stretch:75%;font-weight:800;text-transform:uppercase;margin:0}
+.panel .topic{color:var(--pink);font-size:.78rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin:0 0 8px}
+.panel .idea{color:var(--muted);margin:10px 0 0;max-width:46ch}
+.ctl{display:flex;flex-direction:column;gap:9px}
+.ctl label{font-size:.72rem;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{font:500 .86rem/1.2 var(--body);color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:9px 14px;cursor:pointer;text-align:left;transition:background .15s,border-color .15s}
+.chips button small{display:block;font-size:.68rem;color:var(--muted);font-weight:400}
+.chips button:hover{border-color:#c8f13580}
+.chips button[aria-pressed="true"]{background:var(--pink);border-color:var(--pink);color:#0b1f1a}
+.chips button[aria-pressed="true"] small{color:#25402f}
+.chips button:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+.chips.lines{flex-direction:column}
+.chips.lines button{border-radius:12px;width:100%}
+.facts{border-top:1px solid var(--line);padding-block:40px 64px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}
+.facts div{display:flex;flex-direction:column;gap:4px}
+.facts b{font:900 clamp(2.6rem,5vw,3.8rem)/.92 var(--display);font-stretch:75%;font-weight:800;color:var(--text)}
+.facts b.p{color:var(--pink)}
+.facts span{font-size:.8rem;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding-block:22px 40px;font-size:.78rem;color:var(--muted);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media (max-width:900px){.picker{grid-template-columns:repeat(3,minmax(0,1fr))}.studio{grid-template-columns:minmax(0,1fr)}.screen{position:relative;top:0}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.picker{gap:8px}.film b{font-size:1rem}.film .sub{display:none}.screen{padding:14px}header.top .tc{height:14px}header.top .for span{display:none}}
+@media (prefers-reduced-motion:reduce){.film .thumb,.stage{transition:none}}
+.prog i{width:100%!important;transform:scaleX(0);transform-origin:0 50%;will-change:transform}
+.stage video{transition:none}
+@media (max-width:900px){.studio{gap:16px}.screen{position:sticky;top:calc(env(safe-area-inset-top,0px) + 6px);z-index:5;padding:12px 12px 10px;border-radius:18px;background:radial-gradient(120% 80% at 50% 0%,#14302a,#08140f 70%);box-shadow:0 10px 30px -10px #000}.bar{gap:10px}.prog{width:90px}}
+@media (max-width:900px) and (orientation:landscape) and (max-height:560px){.studio{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start}.screen{top:6px}.hero{padding-block:28px 20px}}
+@media (max-width:520px){.film b{font-size:.92rem;overflow-wrap:anywhere;hyphens:auto}}
+
+[hidden]{display:none!important}
+.note{font-size:.82rem;color:var(--muted);margin:0}
+.linkish{all:unset;cursor:pointer;color:var(--pink);text-decoration:underline;text-underline-offset:3px}
+.linkish:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+@media (max-width:420px){.chips button{padding:8px 12px;font-size:.82rem}.bar button{padding:7px 12px}}
+.stage .layer{position:absolute;left:50%;top:50%;border:0;transform-origin:50% 50%;background:transparent;color-scheme:normal;pointer-events:none;opacity:0;z-index:2}
+.stage .layer.on{opacity:1}
+</style>
+<div class="wrap">
+  <header class="top"><img class="tc" src="toggle-concepts.svg" alt="Toggle Concepts"><div class="for"><span>Ad demo for</span><img src="tilvo-wordmark-lime.svg" alt="tilvo"></div></header>
+  <section class="hero">
+    <h1>One brief. <em>1,080</em> ready ads.</h1>
+    <p>6 films in Tilvo's identity (chrome, lime, ink green), each in 4 formats and 5 languages, with 3 hooks and 3 calls to action. Every combination below is a finished 12-second ad.</p>
+  </section>
+  <nav class="picker" aria-label="Films">
+    <button type="button" class="film" data-film="tla" aria-pressed="true"><span class="thumb"><img src="posters/tla.jpg" alt="" decoding="async"></span><b>The fold</b><span class="sub">Business account · IBAN the same day</span></button>
+    <button type="button" class="film" data-film="tlb" aria-pressed="false"><span class="thumb"><img src="posters/tlb.jpg" alt="" decoding="async"></span><b>8 minutes</b><span class="sub">Account opening</span></button>
+    <button type="button" class="film" data-film="tlc" aria-pressed="false"><span class="thumb"><img src="posters/tlc.jpg" alt="" decoding="async"></span><b>Anywhere</b><span class="sub">Payments · 140+ countries</span></button>
+    <button type="button" class="film" data-film="tld" aria-pressed="false"><span class="thumb"><img src="posters/tld.jpg" alt="" decoding="async" loading="lazy"></span><b>Receipts, folded</b><span class="sub">Tilvo AI · receipts and VAT</span></button>
+    <button type="button" class="film" data-film="tle" aria-pressed="false"><span class="thumb"><img src="posters/tle.jpg" alt="" decoding="async" loading="lazy"></span><b>Sent in 30 s</b><span class="sub">Invoices · paid 2× faster</span></button>
+    <button type="button" class="film" data-film="tlf" aria-pressed="false"><span class="thumb"><img src="posters/tlf.jpg" alt="" decoding="async" loading="lazy"></span><b>Card trick</b><span class="sub">Cards · up to 2% cashback</span></button>
+  </nav>
+  <section class="studio">
+    <div class="screen"><div class="stage loading" id="stage"><video id="va" muted playsinline loop preload="auto" disableremoteplayback></video><video id="vb" muted playsinline loop preload="auto" disableremoteplayback></video><div class="spin"></div></div>
+      <div class="bar"><button type="button" id="replay">Play from start</button><span class="prog" aria-hidden="true"><i id="prog"></i></span><span id="cap"></span></div></div>
+    <div class="panel">
+      <div><p class="topic" id="topic"></p><h2 id="title"></h2><p class="idea" id="idea"></p></div>
+      <div class="ctl"><label>Format</label><div class="chips" data-k="f"><button type="button" data-v="9x16" aria-pressed="true">9:16<small>Reels · Stories · TikTok</small></button><button type="button" data-v="4x5" aria-pressed="false">4:5<small>Feed</small></button><button type="button" data-v="1x1" aria-pressed="false">1:1<small>Post</small></button><button type="button" data-v="16x9" aria-pressed="false">16:9<small>YouTube · web</small></button></div></div>
+      <div class="ctl"><label>Language</label><div class="chips" data-k="l"><button type="button" data-v="en" aria-pressed="true">English</button><button type="button" data-v="de" aria-pressed="false">Deutsch</button><button type="button" data-v="fr" aria-pressed="false">Français</button><button type="button" data-v="it" aria-pressed="false">Italiano</button><button type="button" data-v="es" aria-pressed="false">Español</button></div></div>
+      <div class="ctl"><label>Hook</label><div class="chips lines" data-k="h"></div></div>
+      <div class="ctl"><label>Call to action</label><div class="chips lines" data-k="c"></div></div>
+    </div>
+  </section>
+  <section class="facts" aria-label="What is inside">
+    <div><b>6</b><span>films</span></div>
+    <div><b>4</b><span>formats: 9:16, 4:5, 1:1, 16:9</span></div>
+    <div><b>5</b><span>languages: EN DE FR IT ES</span></div>
+    <div><b>3×3</b><span>hooks × calls to action</span></div>
+    <div><b class="p">1,080</b><span>finished 12-second ads</span></div>
+  </section>
+  <footer><span>Toggle Concepts · concepts.toggle.studio</span><span>Demo for discussion, not published. Tilvo is an invented brand made for this demo; names, numbers and claims are fictional.</span></footer>
+</div>
+<script>
+const DATA={"tla":{"title":"The fold","topic":"Business account · IBAN the same day","idea":"A chrome sheet turns in the dark and its corner folds down to reveal the lime Tilvo card. One account; everything else, folded.","poster":4,"hooks":[{"en":"Paperwork still open?","de":"Papierkram noch offen?","fr":"Dossiers toujours ouverts ?","it":"Pratiche ancora aperte?","es":"¿Papeleo aún pendiente?"},{"en":"Last month still open?","de":"Letzter Monat noch offen?","fr":"Le mois dernier traîne ?","it":"Mese scorso ancora aperto?","es":"¿El mes pasado sin cerrar?"},{"en":"When does it close?","de":"Wann ist das erledigt?","fr":"Quand est-ce bouclé ?","it":"Quando si chiude?","es":"¿Cuándo se cierra?"}],"ctas":[{"en":"Open your account","de":"Konto eröffnen","fr":"Ouvrir un compte","it":"Apri il conto","es":"Abre tu cuenta"},{"en":"Open in 8 minutes","de":"In 8 Min. eröffnen","fr":"Ouvrir en 8 minutes","it":"Apri in 8 minuti","es":"Abre en 8 minutos"},{"en":"Get your IBAN today","de":"IBAN heute holen","fr":"Mon IBAN aujourd'hui","it":"Il tuo IBAN oggi","es":"Tu IBAN hoy mismo"}]},"tlb":{"title":"8 minutes","topic":"Account opening","idea":"A chrome split-flap clock ticks through its flaps. Eight minutes, and you're open for business.","poster":5,"hooks":[{"en":"Got 8 minutes?","de":"Hast du 8 Minuten?","fr":"Vous avez 8 minutes ?","it":"Hai 8 minuti?","es":"¿Tienes 8 minutos?"},{"en":"Open in 8 minutes.","de":"In 8 Minuten offen.","fr":"Ouvert en 8 minutes.","it":"Aperto in 8 minuti.","es":"Abierta en 8 minutos."},{"en":"Paperwork? 8 minutes.","de":"Papierkram? 8 Minuten.","fr":"La paperasse ? 8 minutes.","it":"Scartoffie? 8 minuti.","es":"¿Papeleo? 8 minutos."}],"ctas":[{"en":"Open your account","de":"Konto eröffnen","fr":"Ouvrir mon compte","it":"Apri il tuo conto","es":"Abre tu cuenta"},{"en":"Open in 8 minutes","de":"In 8 Min. eröffnen","fr":"Ouvrir en 8 minutes","it":"Apri in 8 minuti","es":"Abre en 8 minutos"},{"en":"Get your IBAN","de":"IBAN holen","fr":"Obtenir mon IBAN","it":"Ottieni il tuo IBAN","es":"Consigue tu IBAN"}]},"tlc":{"title":"Anywhere","topic":"Payments · 140+ countries","idea":"The lime Tilvo symbol with chrome currencies in orbit. Tokyo wants yen, Zurich wants francs: one account pays them all.","poster":5,"hooks":[{"en":"Tokyo wants yen.","de":"Tokio will Yen.","fr":"Tokyo veut des yens.","it":"Tokyo vuole yen.","es":"Tokio quiere yenes."},{"en":"Paying Tokyo in yen?","de":"Tokio in Yen zahlen?","fr":"Payer Tokyo en yens ?","it":"Pagare Tokyo in yen?","es":"¿Pagar Tokio en yenes?"},{"en":"Five currencies. One week.","de":"Fünf Währungen. Eine Woche.","fr":"Cinq devises. Une semaine.","it":"Cinque valute. Una settimana.","es":"Cinco divisas. Una semana."}],"ctas":[{"en":"Open yours today","de":"Eröffne dein Konto","fr":"Ouvrez le vôtre","it":"Apri il tuo","es":"Abre la tuya"},{"en":"Pay anywhere now","de":"Zahl jetzt überall","fr":"Payez partout","it":"Paga ovunque","es":"Paga en todo el mundo"},{"en":"Get Tilvo today","de":"Hol dir Tilvo","fr":"Essayez Tilvo","it":"Prova Tilvo","es":"Prueba Tilvo"}]},"tld":{"title":"Receipts, folded","topic":"Tilvo AI · receipts and VAT","idea":"One long chrome receipt folds itself, loop by loop, into a tidy stack. Tilvo AI matches every receipt; VAT done.","poster":6,"hooks":[{"en":"47 receipts. VAT due.","de":"47 Belege. MwSt. fällig.","fr":"47 tickets. TVA à rendre.","it":"47 scontrini. Scade l’IVA.","es":"47 tickets. Vence el IVA."},{"en":"Still sorting receipts?","de":"Noch Belege sortieren?","fr":"Tickets encore à trier ?","it":"Scontrini ancora sparsi?","es":"¿Aún ordenando tickets?"},{"en":"Sunday night. 47 receipts.","de":"Sonntagabend. 47 Belege.","fr":"Dimanche soir. 47 tickets.","it":"Domenica sera. 47 scontrini.","es":"Domingo noche. 47 tickets."}],"ctas":[{"en":"Try Tilvo AI","de":"Teste Tilvo AI","fr":"Essayez Tilvo AI","it":"Prova Tilvo AI","es":"Prueba Tilvo AI"},{"en":"Sort my receipts","de":"Belege sortieren","fr":"Trier mes tickets","it":"Ordina gli scontrini","es":"Ordena tus tickets"},{"en":"Get VAT done","de":"MwSt. erledigen","fr":"Bouclez la TVA","it":"Chiudi l’IVA","es":"Cierra tu IVA"}]},"tle":{"title":"Sent in 30 s","topic":"Invoices · paid 2× faster","idea":"A steel envelope seals its lime flap and goes. Invoice sent in 30 seconds, paid twice as fast.","poster":5,"hooks":[{"en":"Work done. Still unpaid?","de":"Geliefert. Noch unbezahlt?","fr":"Travail fini. Impayé ?","it":"Lavoro fatto. Non pagato?","es":"Entregado. ¿Sin cobrar?"},{"en":"Invoice #047. Day 38.","de":"Rechnung Nr. 047. Tag 38.","fr":"Facture n° 047. Jour 38.","it":"Fattura n. 047. Giorno 38.","es":"Factura n.º 047. Día 38."},{"en":"Still chasing payment?","de":"Läufst du Geld hinterher?","fr":"Encore à relancer ?","it":"Ancora a sollecitare?","es":"¿Sigues reclamando pagos?"}],"ctas":[{"en":"Send your invoice","de":"Sende deine Rechnung","fr":"Envoyez une facture","it":"Invia la tua fattura","es":"Envía tu factura"},{"en":"Start invoicing","de":"Jetzt fakturieren","fr":"Facturez maintenant","it":"Inizia a fatturare","es":"Empieza a facturar"},{"en":"Get paid faster","de":"Hol dir dein Geld","fr":"Soyez payé plus vite","it":"Fatti pagare prima","es":"Cobra más rápido"}]},"tlf":{"title":"Card trick","topic":"Cards · up to 2% cashback","idea":"Lime and chrome Tilvo cards tumble through the air and coins fall out of them. Your card gives back.","poster":5,"hooks":[{"en":"Money out. Nothing back?","de":"Geld raus. Nichts zurück?","fr":"Tout part, rien ne revient","it":"Tutto esce. Niente torna?","es":"Todo sale. ¿Nada vuelve?"},{"en":"Your card only takes?","de":"Deine Karte nimmt nur?","fr":"Votre carte prend tout ?","it":"La carta prende soltanto?","es":"¿Tu tarjeta solo cobra?"},{"en":"€4,000 out. €0 back?","de":"4.000 € raus. 0 € zurück?","fr":"4 000 € sortis. 0 € rendu.","it":"Spesi 4.000 €. Resi 0 €?","es":"4.000 € fuera. ¿Vuelve 0 €?"}],"ctas":[{"en":"Get your card","de":"Karte holen","fr":"Obtenir ma carte","it":"Richiedi la carta","es":"Pide tu tarjeta"},{"en":"Open Tilvo","de":"Tilvo eröffnen","fr":"Ouvrir Tilvo","it":"Apri Tilvo","es":"Abre Tilvo"},{"en":"Get cashback","de":"Cashback sichern","fr":"Activer le cashback","it":"Attiva il cashback","es":"Activa el cashback"}]}};
+const PL={"tla-9x16-en":"p/tla-9x16.mp4","tla-9x16-de":"p/tla-9x16.mp4","tla-9x16-fr":"p/tla-9x16.mp4","tla-9x16-it":"p/tla-9x16.mp4","tla-9x16-es":"p/tla-9x16.mp4","tla-4x5-en":"p/tla-4x5.mp4","tla-4x5-de":"p/tla-4x5.mp4","tla-4x5-fr":"p/tla-4x5.mp4","tla-4x5-it":"p/tla-4x5.mp4","tla-4x5-es":"p/tla-4x5.mp4","tla-1x1-en":"p/tla-1x1.mp4","tla-1x1-de":"p/tla-1x1.mp4","tla-1x1-fr":"p/tla-1x1.mp4","tla-1x1-it":"p/tla-1x1.mp4","tla-1x1-es":"p/tla-1x1.mp4","tla-16x9-en":"p/tla-16x9.mp4","tla-16x9-de":"p/tla-16x9.mp4","tla-16x9-fr":"p/tla-16x9.mp4","tla-16x9-it":"p/tla-16x9.mp4","tla-16x9-es":"p/tla-16x9.mp4","tlb-9x16-en":"p/still.mp4","tlb-9x16-de":"p/still.mp4","tlb-9x16-fr":"p/still.mp4","tlb-9x16-it":"p/still.mp4","tlb-9x16-es":"p/still.mp4","tlb-4x5-en":"p/still.mp4","tlb-4x5-de":"p/still.mp4","tlb-4x5-fr":"p/still.mp4","tlb-4x5-it":"p/still.mp4","tlb-4x5-es":"p/still.mp4","tlb-1x1-en":"p/still.mp4","tlb-1x1-de":"p/still.mp4","tlb-1x1-fr":"p/still.mp4","tlb-1x1-it":"p/still.mp4","tlb-1x1-es":"p/still.mp4","tlb-16x9-en":"p/still.mp4","tlb-16x9-de":"p/still.mp4","tlb-16x9-fr":"p/still.mp4","tlb-16x9-it":"p/still.mp4","tlb-16x9-es":"p/still.mp4","tlc-9x16-en":"p/tlc-9x16.mp4","tlc-9x16-de":"p/tlc-9x16.mp4","tlc-9x16-fr":"p/tlc-9x16.mp4","tlc-9x16-it":"p/tlc-9x16.mp4","tlc-9x16-es":"p/tlc-9x16.mp4","tlc-4x5-en":"p/tlc-4x5.mp4","tlc-4x5-de":"p/tlc-4x5.mp4","tlc-4x5-fr":"p/tlc-4x5.mp4","tlc-4x5-it":"p/tlc-4x5.mp4","tlc-4x5-es":"p/tlc-4x5.mp4","tlc-1x1-en":"p/tlc-1x1.mp4","tlc-1x1-de":"p/tlc-1x1.mp4","tlc-1x1-fr":"p/tlc-1x1.mp4","tlc-1x1-it":"p/tlc-1x1.mp4","tlc-1x1-es":"p/tlc-1x1.mp4","tlc-16x9-en":"p/tlc-16x9.mp4","tlc-16x9-de":"p/tlc-16x9.mp4","tlc-16x9-fr":"p/tlc-16x9.mp4","tlc-16x9-it":"p/tlc-16x9.mp4","tlc-16x9-es":"p/tlc-16x9.mp4","tld-9x16-en":"p/still.mp4","tld-9x16-de":"p/still.mp4","tld-9x16-fr":"p/still.mp4","tld-9x16-it":"p/still.mp4","tld-9x16-es":"p/still.mp4","tld-4x5-en":"p/still.mp4","tld-4x5-de":"p/still.mp4","tld-4x5-fr":"p/still.mp4","tld-4x5-it":"p/still.mp4","tld-4x5-es":"p/still.mp4","tld-1x1-en":"p/still.mp4","tld-1x1-de":"p/still.mp4","tld-1x1-fr":"p/still.mp4","tld-1x1-it":"p/still.mp4","tld-1x1-es":"p/still.mp4","tld-16x9-en":"p/still.mp4","tld-16x9-de":"p/still.mp4","tld-16x9-fr":"p/still.mp4","tld-16x9-it":"p/still.mp4","tld-16x9-es":"p/still.mp4","tle-9x16-en":"p/tle-9x16.mp4","tle-9x16-de":"p/tle-9x16.mp4","tle-9x16-fr":"p/tle-9x16.mp4","tle-9x16-it":"p/tle-9x16.mp4","tle-9x16-es":"p/tle-9x16.mp4","tle-4x5-en":"p/tle-4x5.mp4","tle-4x5-de":"p/tle-4x5.mp4","tle-4x5-fr":"p/tle-4x5.mp4","tle-4x5-it":"p/tle-4x5.mp4","tle-4x5-es":"p/tle-4x5.mp4","tle-1x1-en":"p/tle-1x1.mp4","tle-1x1-de":"p/tle-1x1.mp4","tle-1x1-fr":"p/tle-1x1.mp4","tle-1x1-it":"p/tle-1x1.mp4","tle-1x1-es":"p/tle-1x1.mp4","tle-16x9-en":"p/tle-16x9.mp4","tle-16x9-de":"p/tle-16x9.mp4","tle-16x9-fr":"p/tle-16x9.mp4","tle-16x9-it":"p/tle-16x9.mp4","tle-16x9-es":"p/tle-16x9.mp4","tlf-9x16-en":"p/tlf-9x16.mp4","tlf-9x16-de":"p/tlf-9x16.mp4","tlf-9x16-fr":"p/tlf-9x16.mp4","tlf-9x16-it":"p/tlf-9x16.mp4","tlf-9x16-es":"p/tlf-9x16.mp4","tlf-4x5-en":"p/tlf-4x5.mp4","tlf-4x5-de":"p/tlf-4x5.mp4","tlf-4x5-fr":"p/tlf-4x5.mp4","tlf-4x5-it":"p/tlf-4x5.mp4","tlf-4x5-es":"p/tlf-4x5.mp4","tlf-1x1-en":"p/tlf-1x1.mp4","tlf-1x1-de":"p/tlf-1x1.mp4","tlf-1x1-fr":"p/tlf-1x1.mp4","tlf-1x1-it":"p/tlf-1x1.mp4","tlf-1x1-es":"p/tlf-1x1.mp4","tlf-16x9-en":"p/tlf-16x9.mp4","tlf-16x9-de":"p/tlf-16x9.mp4","tlf-16x9-fr":"p/tlf-16x9.mp4","tlf-16x9-it":"p/tlf-16x9.mp4","tlf-16x9-es":"p/tlf-16x9.mp4"};
+const DIMS={"9x16":[1080,1920],"4x5":[1080,1350],"1x1":[1080,1080],"16x9":[1920,1080]};
+const S={film:"tla",f:'9x16',l:'en',h:1,c:1};
+const $=s=>document.querySelector(s),stage=$('#stage'),screenBox=$('.screen'),V=[$('#va'),$('#vb')];
+const NARROW=matchMedia('(max-width:900px)'),SAVE=!!(navigator.connection&&navigator.connection.saveData);
+const pkey=s=>s.film+'-'+s.f+'-'+s.l, page=s=>(s.h===1&&s.c===1)?'index':'h'+s.h+'c'+s.c, lkey=s=>s.film+'/'+page(s)+'|'+s.f+'|'+s.l;
+// ---- plates: whole files in memory (blob), two downloads at a time, newest wish first
+const blobs=new Map(),q=[];let active=0;
+function plate(k,front){const e0=blobs.get(k);if(e0)return e0.p;const u=PL[k];let res;const e={p:new Promise(r=>res=r)};
+ e.go=()=>{active++;fetch(u).then(r=>r.ok?r.blob():Promise.reject()).then(b=>res(URL.createObjectURL(b)),()=>res(u)).finally(()=>{active--;pump();});};
+ blobs.set(k,e);front?q.unshift(e):q.push(e);pump();return e.p;}
+function pump(){while(active<2&&q.length)q.shift().go();}
+// ---- text layers: the film's own page, text only, transparent; a small pool of ready ones
+const pool=new Map(),POOL=NARROW.matches?4:9;
+function layer(s){const k=lkey(s);let L=pool.get(k);if(L){L.used=performance.now();return L;}
+ const fr=document.createElement('iframe');fr.className='layer';fr.setAttribute('aria-hidden','true');fr.tabIndex=-1;fr.setAttribute('allowtransparency','true');
+ const d=DIMS[s.f];fr.style.width=d[0]+'px';fr.style.height=d[1]+'px';place(fr,s.f);
+ L={k,fr,f:s.f,ready:false,used:performance.now(),waiters:[]};pool.set(k,L);
+ fr.src='films/'+s.film+'/'+page(s)+'.html#f='+s.f+'&l='+s.l+'&d=12&paused=1&t=0&mode=layer&pr=0.05';stage.appendChild(fr);trimPool();return L;}
+addEventListener('message',e=>{const m=e.data;if(!m||m.type!=='forma:time')return;for(const L of pool.values())if(L.fr.contentWindow===e.source&&!L.ready){L.ready=true;L.waiters.splice(0).forEach(f=>f());}});
+const ready=L=>L.ready?Promise.resolve():new Promise(r=>L.waiters.push(r));
+function trimPool(){if(pool.size<=POOL)return;const old=[...pool.values()].filter(x=>x!==curL&&x!==wantL).sort((a,b)=>a.used-b.used);while(pool.size>POOL&&old.length){const x=old.shift();pool.delete(x.k);x.fr.remove();}}
+function fitBox(f){const d=DIMS[f],cw=screenBox.clientWidth-(innerWidth<520?28:44);
+ const mh=NARROW.matches?(innerWidth>innerHeight?innerHeight*.8:innerHeight*.52):Math.max(300,Math.min(innerHeight*0.76,900));return Math.min(cw/d[0],mh/d[1]);}
+function place(fr,f){const d=DIMS[f],k=fitBox(f);fr.style.transform='translate(-50%,-50%) scale('+k+')';}
+function sizeStage(f){const d=DIMS[f],k=fitBox(f);stage.style.width=Math.round(d[0]*k)+'px';stage.style.height=Math.round(d[1]*k)+'px';for(const L of pool.values())place(L.fr,L.f);}
+function caption(){$('#cap').textContent=S.f.replace('x',':')+' · 12 s';}
+let curV=V[0],curL=null,wantL=null,gen=0,visible=true,tNow=0;
+const once=(v,ev)=>new Promise(r=>v.addEventListener(ev,r,{once:true}));
+async function loadSeek(v,u,t){if(v.src!==u){v.src=u;await once(v,'loadedmetadata');}if(Math.abs(v.currentTime-t)>.02){v.currentTime=t;await once(v,'seeked');}}
+// direct call when same-origin (hosted); a seek message when opened from disk (file:// pages are cross-origin to each other)
+const draw=(L,t)=>{try{L.fr.contentWindow.renderFrame(t);}catch(e){try{L.fr.contentWindow.postMessage({type:'forma:seek',t},'*');}catch(_){}}};
+// the plate's clock drives the text layer: every presented video frame redraws the layer at that frame's time
+function clock(v,my){if(!v.requestVideoFrameCallback){const f=()=>{if(my!==gen||v!==curV)return;tNow=v.currentTime;if(curL)draw(curL,tNow);requestAnimationFrame(f);};return f();}
+ v.requestVideoFrameCallback((now,m)=>{if(my!==gen||v!==curV)return;tNow=m.mediaTime;if(curL)draw(curL,tNow);clock(v,my);});}
+async function show(mode){const my=++gen;sizeStage(S.f);caption();
+ const slow=setTimeout(()=>{if(my===gen)stage.classList.add('loading');},250);
+ const t=mode==='keep'?tNow:mode==='end'?8.4:0;
+ const L=layer({...S});wantL=L;const pk=pkey(S);const u=await plate(pk,true);if(my!==gen)return;
+ const nv=(curV.src&&curV.dataset.k===pk)?curV:V.find(x=>x!==curV);
+ await Promise.all([ready(L),nv===curV?(curV.currentTime=t,once(curV,'seeked')):loadSeek(nv,u,t)]);if(my!==gen)return;
+ nv.dataset.k=pk;draw(L,t);
+ if(visible)await nv.play().catch(()=>{});
+ await new Promise(r=>requestAnimationFrame(()=>r()));if(my!==gen)return;
+ clearTimeout(slow);stage.classList.remove('loading');stage.style.backgroundImage='none';
+ nv.classList.add('on');if(nv!==curV){curV.classList.remove('on');curV.pause();}
+ L.fr.classList.add('on');if(curL&&curL!==L)curL.fr.classList.remove('on');
+ curV=nv;curL=L;wantL=null;tNow=t;clock(curV,my);neighbours();prewarm(my);}
+// While the ad plays, get the next likely text layers ready one at a time: other hooks, CTAs, languages, formats.
+function prewarm(my){if(SAVE)return;const b={...S},c=[];
+ for(let h=1;h<=3;h++)c.push({...b,h});for(let k=1;k<=3;k++)c.push({...b,c:k});
+
+ const next=c.find(x=>!pool.has(lkey(x)));if(!next||pool.size>=POOL)return;
+ setTimeout(()=>{if(my!==gen)return;const L=layer(next);ready(L).then(()=>{if(my===gen)prewarm(my);});},pool.size<2?2500:900);}
+function neighbours(){if(SAVE)return;const b={...S};for(const f of Object.keys(DIMS))plate(pkey({...b,f}));
+ if(NARROW.matches)return;for(const l of ['en','de','fr','it','es'])plate(pkey({...b,l}));for(const k of Object.keys(DATA))if(k!==b.film)plate(pkey({...b,film:k}));}
+const prog=$('#prog');(function tick(){if(curV.duration&&visible)prog.style.transform='scaleX('+Math.min(1,curV.currentTime/curV.duration)+')';requestAnimationFrame(tick);})();
+function lines(k){const g=document.querySelector('.chips[data-k="'+k+'"]'),arr=DATA[S.film][k==='h'?'hooks':'ctas'];
+ g.innerHTML=arr.map((x,i)=>'<button type="button" data-v="'+(i+1)+'" aria-pressed="'+(S[k]===i+1)+'">'+String(x[S.l]||x.en).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))+'</button>').join('');}
+function chips(){document.querySelectorAll('.chips[data-k]').forEach(g=>{const k=g.dataset.k;g.querySelectorAll('button').forEach(b=>{const v=(k==='h'||k==='c')?+b.dataset.v:b.dataset.v;b.setAttribute('aria-pressed',String(S[k]===v));});});}
+function info(){const f=DATA[S.film];$('#title').textContent=f.title;$('#topic').textContent=f.topic;$('#idea').textContent=f.idea;lines('h');lines('c');chips();}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.id==='replay'){show('start');return;}
+ if(b.classList.contains('film')){if(b.dataset.film===S.film)return;document.querySelectorAll('.film').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+  Object.assign(S,{film:b.dataset.film,h:1,c:1});info();show('start');if(NARROW.matches)screenBox.scrollIntoView({behavior:'smooth',block:'start'});return;}
+ const g=b.closest('.chips');if(!g)return;const k=g.dataset.k,v=(k==='h'||k==='c')?+b.dataset.v:b.dataset.v;if(S[k]===v)return;
+ S[k]=v;info();show(k==='h'?'start':k==='c'?'end':'keep');});
+// hover or touch: get the target's text layer and plate ready before the click lands
+const warmFrom=e=>{const b=e.target.closest&&e.target.closest('button');if(!b)return;let s=null;
+ if(b.classList.contains('film'))s={...S,film:b.dataset.film,h:1,c:1};else{const g=b.closest('.chips');if(!g)return;const k=g.dataset.k;s={...S,[k]:(k==='h'||k==='c')?+b.dataset.v:b.dataset.v};}
+ plate(pkey(s));layer(s);};
+document.addEventListener('pointerover',warmFrom,{passive:true});document.addEventListener('touchstart',warmFrom,{passive:true});
+const setVisible=v=>{if(v===visible)return;visible=v;v?curV.play().catch(()=>{}):curV.pause();};
+new IntersectionObserver(es=>setVisible(es[0].isIntersecting&&!document.hidden),{threshold:.15}).observe(stage);
+document.addEventListener('visibilitychange',()=>setVisible(!document.hidden));
+let rz=0;addEventListener('resize',()=>{cancelAnimationFrame(rz);rz=requestAnimationFrame(()=>sizeStage(S.f));});
+stage.style.backgroundImage='url(posters/'+S.film+'.jpg)';
+info();show('start');
+window.__S=S;window.__t=()=>tNow;window.__cur=()=>curV;
+</script>
+</body></html>

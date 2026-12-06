@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html>
+<head><script>(function(){var q=new URLSearchParams((location.search||'')+'&'+location.hash.slice(1)),m=q.get('mode');if(!m)return;
+var C={"plate":["#world"],"plateOff":["#pins"],"off":["#clip","#pool"]};window.__labMode=m;
+if(location.protocol==='file:'){Object.defineProperty(HTMLImageElement.prototype,'crossOrigin',{set:function(){},get:function(){return null},configurable:true});Object.defineProperty(HTMLMediaElement.prototype,'crossOrigin',{set:function(){},get:function(){return null},configurable:true});var sa=Element.prototype.setAttribute;Element.prototype.setAttribute=function(n,v){if(String(n).toLowerCase()==='crossorigin')return;return sa.call(this,n,v)};var unc=function(){[].forEach.call(document.querySelectorAll('[crossorigin]'),function(e){e.removeAttribute('crossorigin')})};document.addEventListener('DOMContentLoaded',unc);new MutationObserver(unc).observe(document.documentElement,{childList:true,subtree:true});}var st=document.createElement('style');
+st.textContent='.lab-off{opacity:0!important}'+(m==='layer'?'html,body,#stage,#frame{background:transparent!important}':'');document.head.appendChild(st);
+function isPlate(el){return C.plate.some(function(s){return el.matches(s)})}
+function mark(){if(m==='plate'){var p=document.querySelector(C.plate[0]);if(!p)return;var par=p.parentElement;
+  [].forEach.call(par.children,function(ch){if(!isPlate(ch)&&ch.tagName!=='SCRIPT'&&ch.tagName!=='STYLE')ch.classList.add('lab-off')});
+  (C.plateOff||[]).forEach(function(s){[].forEach.call(document.querySelectorAll(s),function(e){e.classList.add('lab-off')})});}
+ else{C.off.forEach(function(s){[].forEach.call(document.querySelectorAll(s),function(e){e.classList.add('lab-off')})});}}
+document.addEventListener('DOMContentLoaded',function(){mark();new MutationObserver(mark).observe(document.body,{childList:true,subtree:true});
+ if(m==='layer'){var t=setInterval(function(){if(window.FORMA){window.FORMA.syncVideo=function(v){if(v&&!v.paused)v.pause()};}},50);setTimeout(function(){clearInterval(t)},20000);
+  var d=Object.getOwnPropertyDescriptor(HTMLMediaElement.prototype,'play');HTMLMediaElement.prototype.play=function(){return Promise.resolve()};}});})();</script><script>(function(){var d=null,last='';function fit(){if(innerWidth/innerHeight<1.05)return;var v=document.querySelector('video#clip,video.clip');if(!v){requestAnimationFrame(fit);return;}
+var r=v.getBoundingClientRect(),W=innerWidth;if(r.width<W*.6){requestAnimationFrame(fit);return;}
+var key=[r.left,r.width,W].map(Math.round).join(',');if(key!==last){last=key;var e=r.left+r.width*.165,a0=Math.min(60,Math.max(0,(e+W*.03)/W*100)),a1=Math.min(100,a0+30);
+var st=['rgba(11,7,10,1) 0%','rgba(11,7,10,1) '+a0.toFixed(2)+'%'];for(var i=1;i<=24;i++){var x=i/24,a=1-x*x*(3-2*x);st.push('rgba(11,7,10,'+a.toFixed(3)+') '+(a0+(a1-a0)*x).toFixed(2)+'%')}
+if(!d){d=document.createElement('div');d.style.cssText='position:absolute;left:0;top:0;right:0;bottom:0;pointer-events:none';v.insertAdjacentElement('afterend',d);}
+d.style.background='linear-gradient(90deg,'+st.join(',')+')';}setTimeout(fit,500);}
+addEventListener('DOMContentLoaded',fit);})();</script><script>try{Object.defineProperty(window,'devicePixelRatio',{get:()=>1,configurable:true})}catch(e){}</script><script>(function(){try{var q=new URLSearchParams((location.search||'')+'&'+location.hash.slice(1));var pr=Number(q.get('pr'))||1;var tier=pr<=.6?'.half':pr<.95?'.m':'';var LAYER=/(^|[&#?])mode=layer/.test(location.search+'&'+location.hash);
+var B=null;try{B=parent.__labBlobs||null}catch(e){}
+var fix=function(u){if(LAYER&&typeof u==='string'&&/\.mp4($|[?#])/.test(u))return new URL('../../blank.mp4',location.href).href;if(typeof u!=='string'||!/\.mp4($|[?#])/.test(u)||/\.(half|m)\.mp4/.test(u)||/^blob:/.test(u))return u;var t=u.replace(/\.mp4/,tier+'.mp4');if(B){var abs=new URL(t,location.href).href;if(B[abs])return B[abs];}return t};
+var d=Object.getOwnPropertyDescriptor(HTMLMediaElement.prototype,'src');Object.defineProperty(HTMLMediaElement.prototype,'src',{get:function(){return d.get.call(this)},set:function(u){d.set.call(this,fix(u))},configurable:true});
+var sa=Element.prototype.setAttribute;Element.prototype.setAttribute=function(n,v){if(n==='src'&&(this.tagName==='VIDEO'||this.tagName==='SOURCE'))v=fix(v);return sa.call(this,n,v)};
+new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.tagName==='VIDEO'||n.tagName==='SOURCE'){var a=n.getAttribute('src');if(a&&fix(a)!==a)sa.call(n,'src',fix(a));}})})}).observe(document.documentElement,{childList:true,subtree:true});}catch(e){}})();</script><script>(function(){var h=location.hash.slice(1);if(h){try{history.replaceState(null,'',location.pathname+'?'+h)}catch(e){}}})();</script><script>(function runtimeV2(resolveFn, data) {
+  const params = new URLSearchParams(location.search);
+  const state = resolveFn(params, data);
+  const short = state.short, long = state.long, safe = state.safe;
+  const root = document.documentElement;
+  root.lang = state.lang;
+  root.dir = state.dir;
+  root.dataset.format = state.format;
+  root.dataset.orientation = state.orientation;
+  root.dataset.kind = state.kind;
+  root.dataset.stage = state.stage;
+  root.dataset.lang = state.lang;
+  const vars = {
+    '--w': state.width + 'px',
+    '--h': state.height + 'px',
+    '--s': short / 100 + 'px',
+    '--l': long / 100 + 'px',
+    '--safe-top': safe.top + 'px',
+    '--safe-bottom': safe.bottom + 'px',
+    '--safe-left': safe.left + 'px',
+    '--safe-right': safe.right + 'px',
+  };
+  for (const [k, v] of Object.entries(vars)) root.style.setProperty(k, v);
+  // The page runs in an opaque sandbox origin: a picture or clip loaded without CORS taints any canvas or WebGL that
+  // reads it (empty 3D, green keying). Everything the creative makes in code asks for CORS; the server allows it.
+  const NativeImage = window.Image;
+  if (typeof NativeImage === 'function') {
+    window.Image = function Image(w, h) { const img = new NativeImage(w, h); img.crossOrigin = 'anonymous'; return img; };
+    window.Image.prototype = NativeImage.prototype;
+  }
+  if (typeof Document !== 'undefined' && Document.prototype?.createElement) {
+    const createElement = Document.prototype.createElement;
+    Document.prototype.createElement = function (name, options) {
+      const el = createElement.call(this, name, options);
+      if (/^(img|video|audio)$/i.test(String(name))) el.crossOrigin = 'anonymous';
+      return el;
+    };
+  }
+  // Pixel density for WebGL and canvas: ?pr= when Forma asks; otherwise 2 on a real GPU (smooth edges), 1 on the
+  // software renderer of headless review (four times fewer pixels), and never past 4096 px on the long side.
+  let pixelRatio = null;
+  const findPixelRatio = () => {
+    const asked = Number(params.get('pr'));
+    let pr = asked > 0 ? asked : 2;
+    if (!(asked > 0)) {
+      try {
+        const gl = document.createElement('canvas').getContext('webgl');
+        const info = gl && gl.getExtension('WEBGL_debug_renderer_info');
+        const name = info ? String(gl.getParameter(info.UNMASKED_RENDERER_WEBGL)) : '';
+        if (!gl || /swiftshader|llvmpipe|software/i.test(name)) pr = 1;
+        gl?.getExtension('WEBGL_lose_context')?.loseContext();
+      } catch { pr = 1; }
+    }
+    return Math.max(1, Math.min(pr, 4096 / Math.max(state.width, state.height)));
+  };
+  const setups = [];
+  const pendingScreens = [];
+  // ---- screens in clips: FORMA.screen(video, ui, {offset}) ----
+  // Normal: the clip baked with this interface for this language plays instead (assets/screens/<rev>.json lists them).
+  // No bake: the interface is pinned live to the track (<clip>.track.json), without occlusion, and the console says so.
+  // ?bake=<clip>: Forma's bake renders only that interface, flat, frame by frame (FORMA._bakeFrame). ?bake=list lists them.
+  // ?debug=track: the track's corners are drawn over the clip.
+  const bakeParam = params.get('bake'), debugTrack = params.get('debug') === 'track';
+  const clipKey = src => String(src || '').split(/[?#]/)[0].replace(/^\.\//, '').replace(/^.*\/p\/[^/]+\//, '');
+  const revName = (String(location.pathname || '').split('/').pop() || '').replace(/\.html$/, '');
+  let manifest = null;
+  const loadManifest = () => manifest || (manifest = fetch('assets/screens/' + encodeURIComponent(revName) + '.json', {cache: 'no-store'})
+    .then(r => (r.ok ? r.json() : {})).catch(() => ({})));
+  const screens = [];
+  const screenOf = new Map();   // video → screen
+  // Maps a point in a picture's own pixels to CSS px in its offsetParent, honouring object-fit and object-position.
+  const mapper = (el, nw, nh) => {
+    const bw = el.clientWidth, bh = el.clientHeight, cs = getComputedStyle(el), fit = cs.objectFit;
+    let sx = bw / nw, sy = bh / nh;
+    if (fit === 'cover') sx = sy = Math.max(bw / nw, bh / nh);
+    else if (fit === 'contain' || fit === 'scale-down') sx = sy = Math.min(bw / nw, bh / nh);
+    else if (fit === 'none') sx = sy = 1;
+    const pos = cs.objectPosition.split(' ');
+    const frac = (v, free) => v.endsWith('%') ? parseFloat(v) / 100 * free : v.endsWith('px') ? parseFloat(v) : free / 2;
+    const ox = frac(pos[0] || '50%', bw - nw * sx), oy = frac(pos[1] || pos[0] || '50%', bh - nh * sy);
+    return ([x, y]) => [el.offsetLeft + ox + x * sx, el.offsetTop + oy + y * sy];
+  };
+  const quadAt = (track, t) => {
+    const f = track.frames, x = Math.max(0, Math.min(f.length - 1, t * track.source.fps)), i = Math.floor(x), j = Math.min(f.length - 1, i + 1), k = x - i;
+    const a = f[i], b = f[j];
+    if (!a.q && !b.q) return null;
+    if (!a.q || !b.q) { const c = a.q ? a : b; return {q: c.q, v: c.v}; }
+    return {q: a.q.map((p, n) => [p[0] + (b.q[n][0] - p[0]) * k, p[1] + (b.q[n][1] - p[1]) * k]), v: a.v + (b.v - a.v) * k};
+  };
+  const drawScreen = (sc, clipTime) => {
+    if (!sc.track) return;
+    const at = quadAt(sc.track, clipTime);
+    const map = mapper(sc.video, sc.track.source.width, sc.track.source.height);
+    if (sc.mode === 'live') {
+      if (!at || at.v <= 0.01) { sc.ui.style.opacity = '0'; }
+      else {
+        const [tl, tr, br, bl] = at.q.map(map);
+        window.FORMA.pin(sc.ui, {tl, tr, br, bl});
+        sc.ui.style.opacity = String(at.v);
+      }
+    }
+    if (sc.overlay) {
+      const poly = sc.overlay.firstChild;
+      poly.setAttribute('points', at ? at.q.map(map).map(p => p.join(',')).join(' ') : '');
+      poly.setAttribute('stroke', at && at.v > 0.5 ? '#ff00d4' : '#ffb000');
+    }
+  };
+  window.FORMA = {
+    ...state,
+    get pixelRatio() { if (pixelRatio === null) pixelRatio = findPixelRatio(); return pixelRatio; },
+    get screens() { return screens.map(sc => ({clip: sc.clip, size: sc.size, offset: sc.offset, mode: sc.mode, surface: sc.surface})); },
+    // Puts an interface on the green screen inside a clip. Call it in FORMA.setup with the <video> and the element
+    // that holds the interface (data-forma-screen, data-size="1440x900": the screen's own pixels). offset: when the
+    // clip starts on the timeline, as in FORMA.syncVideo. Keep calling FORMA.syncVideo(video, t, offset) every frame.
+    // surface: 'screen' (a display: lit, the clear parts dark) or 'print' (paper, a sign, packaging, an imprint: the
+    // clear parts take the material around it and the interface lands as ink).
+    screen(video, ui, {offset = 0, surface = 'screen'} = {}) {
+      if (!video || !ui) { console.error('FORMA.screen: needs the <video> and the interface element'); return Promise.resolve(null); }
+      const clip = clipKey(video.getAttribute('src') || video.currentSrc);
+      const [w, h] = String(ui.dataset.size || '1280x800').split('x').map(Number);
+      const sc = {video, ui, clip, offset: Number(offset) || 0, size: [w > 0 ? w : 1280, h > 0 ? h : 800], surface: surface === 'print' ? 'print' : 'screen', mode: 'pending', track: null, overlay: null};
+      screens.push(sc);
+      screenOf.set(video, sc);
+      ui.dataset.formaScreen = ui.dataset.formaScreen || clip;
+      if (bakeParam) {
+        sc.mode = 'bake';
+        if (bakeParam === clip) {
+          ui.setAttribute('data-forma-baking', '');
+          document.documentElement.classList.add('forma-bake');
+          const css = document.createElement('style');
+          css.textContent = 'html.forma-bake,html.forma-bake body{background:transparent!important}html.forma-bake body *{visibility:hidden!important;animation-play-state:paused!important}'
+            + 'html.forma-bake [data-forma-baking],html.forma-bake [data-forma-baking] *{visibility:visible!important}'
+            // a parent that fades, moves or clips the interface on the timeline must not do it to the flat bake
+            + 'html.forma-bake body *:has([data-forma-baking]){opacity:1!important;transform:none!important;filter:none!important;clip-path:none!important;mask:none!important;contain:none!important;will-change:auto!important;perspective:none!important;backdrop-filter:none!important}'
+            + 'html.forma-bake [data-forma-baking]{position:fixed!important;left:0!important;top:0!important;width:' + sc.size[0] + 'px!important;height:' + sc.size[1] + 'px!important;transform:none!important;opacity:1!important;display:block!important;margin:0!important;z-index:2147483647!important}';
+          document.head.append(css);
+        }
+        return Promise.resolve(sc);
+      }
+      const ready = (async () => {
+        const list = await loadManifest();
+        const baked = list?.clips?.[clip]?.[state.lang];
+        if (baked) {
+          sc.mode = 'baked';
+          ui.style.display = 'none';
+          video.crossOrigin = 'anonymous';
+          video.src = baked;
+          video.load();
+          await new Promise(r => { if (video.readyState >= 1) r(); else { video.addEventListener('loadedmetadata', r, {once: true}); video.addEventListener('error', r, {once: true}); setTimeout(r, 20000); } });
+        }
+        if (sc.mode !== 'baked' || debugTrack) {
+          try {
+            const r = await fetch(clip.replace(/\.[a-z0-9]+$/i, '') + '.track.json', {cache: 'no-store'});
+            if (r.ok) sc.track = await r.json();
+          } catch {}
+        }
+        if (sc.mode !== 'baked') {
+          if (sc.track?.found) {
+            sc.mode = 'live';
+            const box = video.offsetParent || document.body;
+            if (ui.parentElement !== box) box.append(ui);
+            ui.style.width = sc.size[0] + 'px'; ui.style.height = sc.size[1] + 'px';
+            ui.style.zIndex = ui.style.zIndex || '1';
+            console.warn('FORMA.screen: no baked clip for ' + clip + ' (' + state.lang + '): the interface is pinned live, without occlusion.');
+          } else {
+            sc.mode = 'missing';
+            ui.style.display = 'none';
+            console.error('FORMA.screen: ' + clip + ' has no screen track (' + clip.replace(/\.[a-z0-9]+$/i, '') + '.track.json). Track it with the track_screen tool.');
+          }
+        }
+        if (debugTrack && sc.track) {
+          const box = video.offsetParent || document.body;
+          const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+          svg.setAttribute('style', 'position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:2147483646;overflow:visible');
+          const poly = document.createElementNS('http://www.w3.org/2000/svg', 'polygon');
+          poly.setAttribute('fill', 'none'); poly.setAttribute('stroke-width', '3');
+          svg.append(poly);
+          box.append(svg);
+          sc.overlay = svg;
+        }
+        return sc;
+      })();
+      pendingScreens.push(ready);
+      return ready;
+    },
+    // The bake: one flat frame of the interface at clip time tau (renderFrame at offset + tau).
+    _bakeFrame(tau) {
+      const sc = screens.find(x => x.clip === bakeParam);
+      window.FORMA.playing = false;
+      try { window.renderFrame?.((sc?.offset || 0) + tau); } catch (e) { console.error(e); }
+      return Boolean(sc);
+    },
+    _screensReady: () => Promise.all(pendingScreens),
+    playing: false,
+    setup(fn) { setups.push(fn); },
+    _setups: setups,
+    fit(el, {max = short * .2, min = short * .03, step = 1} = {}) {
+      if (!el) return 0;
+      const fits = () => el.scrollWidth <= el.clientWidth + 1 && el.scrollHeight <= el.clientHeight + 1;
+      let lo = min, hi = max, best = min;
+      el.style.fontSize = hi + 'px';
+      if (fits()) return hi;
+      while (hi - lo > step) {
+        const mid = (lo + hi) / 2;
+        el.style.fontSize = mid + 'px';
+        if (fits()) { best = mid; lo = mid; } else hi = mid;
+      }
+      el.style.fontSize = best + 'px';
+      return best;
+    },
+    fitGroup(elements, {max = short * .2, min = short * .03, step = 1} = {}) {
+      const list = Array.from(elements || []).filter(Boolean);
+      if (!list.length) return 0;
+      const fitsAll = size => {
+        for (const el of list) el.style.fontSize = size + 'px';
+        return list.every(el => el.scrollWidth <= el.clientWidth + 1 && el.scrollHeight <= el.clientHeight + 1);
+      };
+      let lo = min, hi = max, best = min;
+      if (fitsAll(hi)) return hi;
+      while (hi - lo > step) {
+        const mid = (lo + hi) / 2;
+        if (fitsAll(mid)) { best = mid; lo = mid; } else hi = mid;
+      }
+      for (const el of list) el.style.fontSize = best + 'px';
+      return best;
+    },
+    // Splits an element's text into spans for letter or word animation: {letters, words}. Letters are whole graphemes
+    // (Intl.Segmenter: an umlaut, an accent, an emoji with its marks stay one letter); each word is an unbreakable inline-block, so a
+    // line never breaks inside a word. Scripts whose letters join or combine (Arabic, Hebrew, Indic, Thai) are split
+    // by words only: letters then are the words. Runs once per element (a second call returns the same spans).
+    // Hide letters not yet shown with opacity: accents and umlauts reach above the line, past a parent's overflow clip.
+    letters(el) {
+      if (!el) return {letters: [], words: []};
+      if (el._formaLetters) return el._formaLetters;
+      const text = el.textContent || '';
+      const joined = /[\u0590-\u08FF\u0900-\u0DFF\u0E00-\u0EFF\u1000-\u109F\uFB1D-\uFDFF\uFE70-\uFEFF]/.test(text);
+      let seg = null;
+      try { seg = new Intl.Segmenter(state.lang || undefined, {granularity: 'grapheme'}); } catch { try { seg = new Intl.Segmenter(undefined, {granularity: 'grapheme'}); } catch {} }
+      const graphemes = s => seg ? Array.from(seg.segment(s), x => x.segment) : Array.from(s);
+      const letters = [], words = [];
+      el.textContent = '';
+      for (const part of text.split(/(\s+)/)) {
+        if (!part) continue;
+        if (/^\s+$/.test(part)) { el.append(document.createTextNode(part)); continue; }
+        const word = document.createElement('span');
+        word.className = 'forma-word';
+        word.style.cssText = 'display:inline-block;white-space:nowrap';
+        if (joined) { word.textContent = part; letters.push(word); }
+        else for (const g of graphemes(part)) {
+          const l = document.createElement('span');
+          l.className = 'forma-letter';
+          l.style.display = 'inline-block';
+          l.textContent = g;
+          word.append(l);
+          letters.push(l);
+        }
+        el.append(word);
+        words.push(word);
+      }
+      el.setAttribute('aria-label', text.trim());
+      return (el._formaLetters = {letters, words});
+    },
+    syncVideo(video, t, offset = 0) {
+      if (!video) return;
+      video.muted = true; video.playsInline = true;
+      const end = (video.duration || Infinity) - .05;
+      const target = Math.max(0, Math.min(end, t - offset));
+      // Past its end a clip holds its last frame. play() on an ended clip restarts it from 0, the next frame seeks it
+      // back to the end, and a scene longer than its clip flickers between the two (round 9). Paused there too.
+      if (window.FORMA.playing && t >= offset && t - offset < end) {
+        // Lab polish (like the KITE engine on concepts.toggle.studio): a clip plays by itself. Its speed is measured over the
+        // first frames of a scene and then fixed for the whole scene; a held frame pauses at once; a seek happens only on a
+        // real jump (a scene start, replay or switch). Nothing nudges the clip frame by frame, so nothing can shake.
+        const st = video._lab || (video._lab = {now: null, target: null, rate: 0, lock: 0, n: 0, held: false});
+        const now = performance.now() / 1000, dt = st.now === null ? 1 : now - st.now;
+        if (dt > .3) { st.n = 0; st.lock = 0; st.rate = 0; st.held = false; st.now = now; st.target = target; }
+        else if (dt > .008) {
+          const r = (target - st.target) / dt;
+          if (Math.abs(r) > 6) { st.n = 0; st.lock = 0; st.held = false; }                    // a jump: new scene
+          else { st.held = Math.abs(r) < .01; if (!st.held) { st.rate = st.n ? st.rate + (r - st.rate) * .4 : r; st.n++; } }
+          st.now = now; st.target = target;
+        }
+        const drift = target - video.currentTime;
+        if (st.held || video.readyState < 2 || st.n < 1) {
+          st.lock = 0;
+          if (!video.paused) video.pause();
+          if (Math.abs(drift) > .04 && !video.seeking) video.currentTime = target;   // never re-seek a clip still seeking/loading
+        } else {
+          // first 8 frames of a scene: play at the running estimate (and keep the frame exact); then fix the speed
+          const clampR = r => Math.max(.0625, Math.min(4, r));
+          if (!st.lock && st.n >= 8) st.lock = clampR(Math.round(st.rate * 50) / 50);
+          const rate = st.lock || clampR(st.rate);
+          if (Math.abs(drift) > (st.lock ? .35 : .06) && !video.seeking) video.currentTime = target;
+          if (Math.abs(video.playbackRate - rate) > .001) video.playbackRate = rate;
+          if (video.paused) video.play().catch(() => {});
+        }
+      } else {
+        // Paused (seeking, frame-by-frame review and export): every frame asks for its own moment of the clip.
+        // A coarser threshold skips every other video frame at 30 fps and makes exported clips stutter.
+        if (!video.paused) video.pause();
+        if (Math.abs(video.currentTime - target) > (window.FORMA.playing ? .04 : .001) && !(window.FORMA.playing && video.seeking)) video.currentTime = target;
+      }
+      const sc = screenOf.get(video);
+      if (sc && (sc.mode === 'live' || sc.overlay)) drawScreen(sc, target);
+    },
+    // Pins an element to four points, e.g. the corners of a screen in a picture, with a perspective transform.
+    // The element is absolutely positioned at left:0; top:0 of the same container the points are measured in (CSS px).
+    // quad: {tl:[x,y], tr:[x,y], br:[x,y], bl:[x,y]}. Call it again whenever the points move (it is cheap).
+    pin(el, quad) {
+      if (!el || !quad) return;
+      const w = el.offsetWidth || 1, h = el.offsetHeight || 1;
+      const adj = m => [m[4]*m[8]-m[5]*m[7], m[2]*m[7]-m[1]*m[8], m[1]*m[5]-m[2]*m[4], m[5]*m[6]-m[3]*m[8], m[0]*m[8]-m[2]*m[6], m[2]*m[3]-m[0]*m[5], m[3]*m[7]-m[4]*m[6], m[1]*m[6]-m[0]*m[7], m[0]*m[4]-m[1]*m[3]];
+      const mul = (a, b) => { const c = [0,0,0,0,0,0,0,0,0]; for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) for (let k = 0; k < 3; k++) c[3*i+j] += a[3*i+k] * b[3*k+j]; return c; };
+      const mulv = (m, v) => [m[0]*v[0]+m[1]*v[1]+m[2]*v[2], m[3]*v[0]+m[4]*v[1]+m[5]*v[2], m[6]*v[0]+m[7]*v[1]+m[8]*v[2]];
+      const basis = p => { const m = [p[0][0], p[1][0], p[2][0], p[0][1], p[1][1], p[2][1], 1, 1, 1]; const v = mulv(adj(m), [p[3][0], p[3][1], 1]); return mul(m, [v[0],0,0, 0,v[1],0, 0,0,v[2]]); };
+      const t = mul(basis([quad.tl, quad.tr, quad.bl, quad.br]), adj(basis([[0,0], [w,0], [0,h], [w,h]])));
+      const n = t.map(x => x / t[8]);
+      el.style.position = 'absolute'; el.style.left = '0px'; el.style.top = '0px';
+      el.style.transformOrigin = '0 0';
+      el.style.transform = 'matrix3d(' + [n[0], n[3], 0, n[6], n[1], n[4], 0, n[7], 0, 0, 1, 0, n[2], n[5], 0, n[8]].join(',') + ')';
+    },
+    // Finds the four corners of a flat key-coloured surface (pure green by default) in a loaded <img> — a screen,
+    // a sign or a sheet the image model was asked to leave in #00FF00 — and returns them as a quad in the CSS px
+    // of the img's offsetParent, ready for FORMA.pin. Honours object-fit (cover, contain, fill) and object-position.
+    // Returns null when no such surface is found. Call it inside FORMA.setup, after the layout of the format is set.
+    findSurface(img, {grow = 1.5} = {}) {
+      if (!img || !img.naturalWidth) return null;
+      const nw = img.naturalWidth, nh = img.naturalHeight;
+      const k = Math.min(1, 900 / Math.max(nw, nh));
+      const cw = Math.max(1, Math.round(nw * k)), ch = Math.max(1, Math.round(nh * k));
+      let d;
+      try {
+        const c = document.createElement('canvas'); c.width = cw; c.height = ch;
+        const x = c.getContext('2d', {willReadFrequently: true}); x.drawImage(img, 0, 0, cw, ch);
+        d = x.getImageData(0, 0, cw, ch).data;
+      } catch (e) { console.error('FORMA.findSurface: cannot read the image', e); return null; }
+      let tl = null, tr = null, br = null, bl = null, count = 0;
+      for (let y = 0; y < ch; y++) for (let x = 0; x < cw; x++) {
+        const i = (y * cw + x) * 4, r = d[i], g = d[i + 1], b = d[i + 2];
+        if (g < 120 || g - Math.max(r, b) < 70) continue;
+        count++;
+        if (!tl || x + y < tl[0] + tl[1]) tl = [x, y];
+        if (!br || x + y > br[0] + br[1]) br = [x, y];
+        if (!tr || x - y > tr[0] - tr[1]) tr = [x, y];
+        if (!bl || x - y < bl[0] - bl[1]) bl = [x, y];
+      }
+      if (count < cw * ch * 0.002) return null;
+      const bw = img.clientWidth, bh = img.clientHeight;
+      const fit = getComputedStyle(img).objectFit;
+      let sx = bw / nw, sy = bh / nh;
+      if (fit === 'cover') sx = sy = Math.max(bw / nw, bh / nh);
+      else if (fit === 'contain' || fit === 'scale-down') sx = sy = Math.min(bw / nw, bh / nh);
+      const pos = getComputedStyle(img).objectPosition.split(' ');
+      const frac = (v, free) => v.endsWith('%') ? parseFloat(v) / 100 * free : v.endsWith('px') ? parseFloat(v) : free / 2;
+      const ox = frac(pos[0] || '50%', bw - nw * sx), oy = frac(pos[1] || pos[0] || '50%', bh - nh * sy);
+      const map = p => [img.offsetLeft + ox + (p[0] + 0.5) / k * sx, img.offsetTop + oy + (p[1] + 0.5) / k * sy];
+      const q = {tl: map(tl), tr: map(tr), br: map(br), bl: map(bl)};
+      const cx = (q.tl[0] + q.tr[0] + q.br[0] + q.bl[0]) / 4, cy = (q.tl[1] + q.tr[1] + q.br[1] + q.bl[1]) / 4;
+      for (const key of ['tl', 'tr', 'br', 'bl']) {
+        const [px, py] = q[key], len = Math.hypot(px - cx, py - cy) || 1;
+        q[key] = [px + (px - cx) / len * grow, py + (py - cy) / len * grow];
+      }
+      return q;
+    },
+    random(seed = 1) {
+      let s = seed >>> 0 || 1;
+      return () => ((s = Math.imul(s ^ s >>> 15, 1 | s), s ^= s + Math.imul(s ^ s >>> 7, 61 | s), (s ^ s >>> 14) >>> 0) / 4294967296);
+    },
+  };
+})(function resolveRuntime(params, data = {}) {
+  const q = typeof params === 'string'
+    ? new URLSearchParams(params)
+    : params && typeof params.get === 'function'
+      ? params
+      : {get: k => (params && Object.prototype.hasOwnProperty.call(params, k) ? String(params[k]) : null)};
+
+  const fallbackFormats = {
+    '1x1':   {id:'1x1',   label:'1:1',    name:'Post',            w:1080, h:1080, safe:{top:.05,  bottom:.05,  left:.05, right:.05}},
+    '4x5':   {id:'4x5',   label:'4:5',    name:'Feed',            w:1080, h:1350, safe:{top:.05,  bottom:.06,  left:.05, right:.05}},
+    '9x16':  {id:'9x16',  label:'9:16',   name:'Reels / Stories', w:1080, h:1920, safe:{top:.13,  bottom:.20,  left:.06, right:.12}},
+    '16x9':  {id:'16x9',  label:'16:9',   name:'Pre-roll / YouTube', w:1920, h:1080, safe:{top:.06, bottom:.10, left:.05, right:.05}},
+    '5x4':   {id:'5x4',   label:'5:4',    name:'Landscape post',  w:1350, h:1080, safe:{top:.05,  bottom:.05,  left:.05, right:.05}},
+    '191x1': {id:'191x1', label:'1.91:1', name:'Link / Display',  w:1200, h:628,  safe:{top:.06,  bottom:.06,  left:.04, right:.04}},
+  };
+
+  const rawFormats = Array.isArray(data.formats) && data.formats.length ? data.formats : [fallbackFormats['1x1']];
+  const list = rawFormats.map(f => (typeof f === 'string' ? fallbackFormats[f] || fallbackFormats['1x1'] : f));
+  const reqF = q.get('f');
+  const fmt = list.find(f => f.id === reqF) || list[0];
+  const short = Math.min(fmt.w, fmt.h), long = Math.max(fmt.w, fmt.h);
+  const ratio = fmt.w / fmt.h;
+  const orientation = ratio > 1.05 ? 'landscape' : ratio < .95 ? 'portrait' : 'square';
+  const safe = {
+    top: Math.round(fmt.safe.top * fmt.h),
+    bottom: Math.round(fmt.safe.bottom * fmt.h),
+    left: Math.round(fmt.safe.left * fmt.w),
+    right: Math.round(fmt.safe.right * fmt.w),
+  };
+
+  const sc = data.scenario || null;
+  const stage = data.stage || 'final';
+  const kind = data.kind || sc?.kind || 'multi';
+
+  const rawLangs = Array.isArray(data.langs) && data.langs.length
+    ? data.langs
+    : Array.isArray(sc?.languages) && sc.languages.length
+      ? sc.languages
+      : ['en'];
+  const langs = rawLangs.map(l => (typeof l === 'string' ? l : l.code));
+  const reqL = q.get('l');
+  const lang = langs.includes(reqL) ? reqL : langs[0];
+  const dir = /^(ar|he|fa|ur)(-|$)/i.test(lang) ? 'rtl' : 'ltr';
+
+  const rawLines = sc?.lines || {};
+  const neverHide = {hook: true, offer: true, cta: true};
+  const isHidden = key => {
+    const ln = rawLines[key];
+    if (!ln) return true;
+    if (neverHide[ln.role]) return false;
+    return Array.isArray(ln.hideIn) && ln.hideIn.includes(fmt.id);
+  };
+
+  const copy = {};
+  const lines = {};
+  for (const [key, ln] of Object.entries(rawLines)) {
+    lines[key] = {role: ln.role, scene: ln.scene};
+    if (!isHidden(key)) {
+      copy[key] = ln.text?.[lang] ?? ln.text?.[langs[0]] ?? '';
+    }
+  }
+
+  const scenes = (sc?.scenes || []).map(s => ({
+    id: s.id,
+    beat: s.beat,
+    lines: (s.lines || []).filter(k => !isHidden(k)),
+  }));
+
+  let scene = null;
+  if (stage === 'preview') {
+    const reqScene = q.get('scene');
+    scene = scenes.some(s => s.id === reqScene) ? reqScene : (scenes[0]?.id || null);
+  } else {
+    const reqScene = q.get('scene');
+    if (reqScene && scenes.some(s => s.id === reqScene)) scene = reqScene;
+  }
+
+  const cutKeys = sc?.cuts ? Object.keys(sc.cuts).map(Number).filter(n => !Number.isNaN(n)) : [];
+  const lengths = (Array.isArray(data.lengths) && data.lengths.length ? data.lengths : cutKeys).map(Number);
+
+  let length = 0;
+  let cut = null;
+  let loop = null;
+
+  if (stage !== 'preview' && kind !== 'poster') {
+    const availLengths = lengths.length ? lengths : [Number(data.duration) || (kind === 'single' ? 6 : 8)];
+    const reqD = Number(q.get('d'));
+    length = availLengths.includes(reqD) ? reqD : availLengths[0];
+
+    if (kind === 'single') {
+      const repeats = Math.max(1, Math.round(length / 4));
+      const period = length / repeats;
+      loop = {period, repeats};
+    } else if (kind === 'multi') {
+      const rawCut = sc?.cuts?.[String(length)] || sc?.cuts?.[String(availLengths[0])] || null;
+      if (rawCut && Array.isArray(rawCut.scenes)) {
+        cut = {
+          length,
+          scenes: rawCut.scenes.map(w => ({
+            id: w.id,
+            start: w.start,
+            end: w.end,
+            lines: (w.lines || []).filter(k => !isHidden(k)),
+          })),
+        };
+      }
+    }
+  }
+
+  return {
+    format: fmt.id,
+    label: fmt.label,
+    width: fmt.w,
+    height: fmt.h,
+    short,
+    long,
+    ratio,
+    orientation,
+    safe,
+    formats: list.map(f => f.id),
+    kind,
+    stage,
+    lang,
+    langs,
+    dir,
+    copy,
+    lines,
+    scenes,
+    cut,
+    loop,
+    length,
+    duration: length,
+    scene,
+  };
+},{"stage":"final","kind":"multi","formats":[{"id":"9x16","label":"9:16","name":"Reels / Stories","w":1080,"h":1920,"safe":{"top":0.13,"bottom":0.2,"left":0.06,"right":0.12}},{"id":"4x5","label":"4:5","name":"Feed","w":1080,"h":1350,"safe":{"top":0.05,"bottom":0.06,"left":0.05,"right":0.05}},{"id":"1x1","label":"1:1","name":"Post","w":1080,"h":1080,"safe":{"top":0.05,"bottom":0.05,"left":0.05,"right":0.05}},{"id":"16x9","label":"16:9","name":"Pre-roll / YouTube","w":1920,"h":1080,"safe":{"top":0.06,"bottom":0.1,"left":0.05,"right":0.05}},{"id":"5x4","label":"5:4","name":"Landscape post","w":1350,"h":1080,"safe":{"top":0.05,"bottom":0.05,"left":0.05,"right":0.05}},{"id":"191x1","label":"1.91:1","name":"Link / Display","w":1200,"h":628,"safe":{"top":0.06,"bottom":0.06,"left":0.04,"right":0.04}}],"langs":["en","de","fr","it","es"],"lengths":[12,6],"scenario":{"cuts":{"6":{"note":"One change, and it is the turn: the client abroad (h1), then 'Borders? Gone.' with the CTA. The supplier line (h1b) and the PROOF scene do not read in 6 s, so they are dropped. Needs: s1 2.15 s, s3 3.59 s.","scenes":[{"id":"s1","end":2.4,"lines":["h1"],"start":0},{"id":"s3","end":6,"lines":["a1","cta"],"start":2.4}]},"12":{"note":"Full story in three calm scenes. Reading time is set by the slowest language (every language has the same word count here): s1 needs 3.95 s, s2 4.34 s and s3 3.59 s. Nothing is dropped. There is no offer line because the brief leaves the offer open and the brand files give none we can claim.","scenes":[{"id":"s1","end":4,"lines":["h1","h1b"],"start":0},{"id":"s2","end":8.4,"lines":["p1","p2"],"start":4},{"id":"s3","end":12,"lines":["a1","cta"],"start":8.4}]}},"idea":"Your client is in one country and your supplier in another, so every payment feels like going through customs. Finom pays 150+ countries from one account with local IBANs in five, so for your business the borders are gone.","kind":"multi","lines":{"a1":{"role":"answer","text":{"de":"Grenzen? Weg.","en":"Borders? Gone.","es":"¿Fronteras? Borradas.","fr":"Frontières ? Effacées.","it":"Confini? Spariti."},"scene":"s3","hideIn":[],"maxChars":24},"h1":{"role":"hook","text":{"de":"Kunde im Ausland?","en":"A client abroad?","es":"¿Cliente extranjero?","fr":"Un client à l'étranger ?","it":"Un cliente all'estero?"},"scene":"s1","hideIn":[],"maxChars":26},"p1":{"role":"proof","text":{"de":"Zahlungen in 150+ Länder.","en":"Payments to 150+ countries.","es":"Pagos a 150+ países.","fr":"Paiements vers 150+ pays.","it":"Pagamenti in 150+ paesi."},"scene":"s2","hideIn":[],"maxChars":30},"p2":{"role":"proof","text":{"de":"5 lokale IBANs","en":"5 local IBANs","es":"5 IBAN locales","fr":"5 IBAN locaux","it":"5 IBAN locali"},"scene":"s2","hideIn":["191x1"],"maxChars":16},"cta":{"role":"cta","text":{"de":"Eröffne dein Konto","en":"Open your account","es":"Abre tu cuenta","fr":"Ouvrez votre compte","it":"Apri il tuo conto"},"scene":"s3","hideIn":[],"maxChars":20},"h1b":{"role":"hook","text":{"de":"Lieferant in Mailand.","en":"Supplier in Milan.","es":"Proveedor en Milán.","fr":"Fournisseur à Milan.","it":"Fornitore a Madrid."},"scene":"s1","hideIn":[],"maxChars":22}},"notes":"Hook cities are transcreated so they are always foreign to the viewer and always in Finom's IBAN countries: FR gets Berlin and Milan, IT gets Paris and Madrid. Facts come only from brand-guide.md: payments to 150+ countries, local IBANs in DE/FR/IT/ES/NL. There is no claim about exchange rates, because the brand files do not support one. Finom is never called a bank. German uses the informal 'du', in line with Finom's plain voice. When an alt hook replaces h1, h1b may be dropped. ALT HOOKS go from safe to bold, with the film hook 'Client in Paris.' in the middle. ALT HOOKS: [{\"en\":\"A client abroad?\",\"de\":\"Kunde im Ausland?\",\"fr\":\"Un client à l'étranger ?\",\"it\":\"Un cliente all'estero?\",\"es\":\"¿Cliente extranjero?\"},{\"en\":\"Delete the borders.\",\"de\":\"Grenzen löschen.\",\"fr\":\"Effacez les frontières.\",\"it\":\"Cancella i confini.\",\"es\":\"Borra las fronteras.\"}] and ALT CTAS: [{\"en\":\"Open your account\",\"de\":\"Eröffne dein Konto\",\"fr\":\"Ouvrez votre compte\",\"it\":\"Apri il tuo conto\",\"es\":\"Abre tu cuenta\"},{\"en\":\"Pay 150+ countries\",\"de\":\"Zahle in 150+ Länder\",\"fr\":\"Payez dans 150+ pays\",\"it\":\"Paga in 150+ paesi\",\"es\":\"Paga en 150+ países\"}]","theme":"A small business works across Europe, but money still acts as if every border were real.","scenes":[{"id":"s1","beat":"HOOK","lines":["h1","h1b"],"story":"The viewer recognises their own business spread over several countries: a client in one, a supplier in another. They feel the small dread that any money crossing a border will be slow, costly and complicated. The product is absent; the border is the problem."},{"id":"s2","beat":"PROOF","lines":["p1","p2"],"story":"The viewer sees that both payments go through as easily as a payment at home: 150+ countries, with local IBANs in five. They feel surprise turning to ease. The product is the tool that makes distance stop mattering."},{"id":"s3","beat":"ANSWER + CTA","lines":["a1","cta"],"story":"The viewer gets the turn in words: for their business the borders no longer exist. They feel bigger, free to sell and buy anywhere, and they know what to do next. The product is the way out, signed by the brand."}],"version":2,"languages":["en","de","fr","it","es"]}})</script><script>(function(){var F=window.FORMA;if(!F||!F.syncVideo||F._labArb)return;var o=F.syncVideo;F._labArb=1;
+F.syncVideo=function(v,t,off){if(!v)return;off=off||0;var q=v._labQ||(v._labQ=[]);q.push([t,off]);if(q.length>1)return;
+queueMicrotask(function(){var c=v._labQ;v._labQ=[];var p=v._labP||(v._labP={}),pick=c[c.length-1];
+if(c.length>1)for(var i=0;i<c.length;i++){var k=c[i][1].toFixed(3),g=c[i][0]-c[i][1];if(p[k]!==undefined&&Math.abs(p[k]-g)>1e-6)pick=c[i];}
+for(var j=0;j<c.length;j++)p[c[j][1].toFixed(3)]=c[j][0]-c[j][1];o.call(F,v,pick[0],pick[1]);});};})();</script><script type="importmap">{"imports":{"three":"../lib/three/build/three.module.js","three/addons/":"../lib/three/examples/jsm/"}}</script><script src="../lib/gsap.js"></script><script src="../lib/lottie.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Finom — Peel the Borders</title>
+<style>
+@font-face{font-family:"Gravity";src:url("assets/fonts/GravityXCompressed-900.woff2") format("woff2");font-weight:900;font-display:block}
+@font-face{font-family:"Poppins";src:url("assets/fonts/Poppins-400.woff2") format("woff2");font-weight:400;font-display:block}
+@font-face{font-family:"Poppins";src:url("assets/fonts/Poppins-500.woff2") format("woff2");font-weight:500;font-display:block}
+@font-face{font-family:"Poppins";src:url("assets/fonts/Poppins-600.woff2") format("woff2");font-weight:600;font-display:block}
+@font-face{font-family:"Inter";src:url("assets/fonts/Inter-variable.woff2") format("woff2");font-weight:100 900;font-display:block}
+:root{--u:1px;--cu:1px}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100vw;height:100vh;overflow:hidden;background:#000}
+#stage{position:relative;width:100vw;height:100vh;overflow:hidden;background:#0b0209}
+#world{position:absolute;inset:0}
+#clip{position:absolute;left:0;top:0;display:block}
+#pool{position:absolute;inset:0;opacity:0;mix-blend-mode:screen;pointer-events:none}
+#pins{position:absolute;inset:0}
+.pin{position:absolute;width:max(8px,calc(var(--u)*14));height:max(8px,calc(var(--u)*14));border-radius:50%;background:#242424;
+  box-shadow:0 0 0 max(2px,calc(var(--u)*3)) rgba(255,255,255,.9),0 calc(var(--u)*3) calc(var(--u)*6) rgba(40,0,30,.35)}
+.pin.hot{width:max(14px,calc(var(--u)*26));height:max(14px,calc(var(--u)*26));background:#FE42B4;
+  box-shadow:0 0 0 max(3px,calc(var(--u)*5)) #fff,0 calc(var(--u)*6) calc(var(--u)*14) rgba(60,0,40,.45)}
+.ring{position:absolute;inset:calc(var(--u)*-18);border-radius:50%;border:max(1.5px,calc(var(--u)*2)) solid rgba(254,66,180,.75);opacity:0}
+.lbl{position:absolute;left:0;top:0;font:500 max(14px,calc(var(--u)*22))/1 "Poppins";color:rgba(36,36,36,.8);white-space:nowrap;letter-spacing:0;word-spacing:.03em;visibility:hidden}
+.lbl.pill{color:#242424;background:rgba(255,255,255,.92);padding:.38em .62em .34em;border-radius:999px}
+.lbl.hot{font-weight:600;font-size:max(15px,calc(var(--u)*26));color:#242424;background:rgba(255,255,255,.94);padding:.36em .62em .32em .54em;border-radius:999px;
+  box-shadow:0 calc(var(--u)*6) calc(var(--u)*18) rgba(60,0,40,.2)}
+.lbl.hot i{font-style:normal;color:#FE42B4}
+.lbl.hot.ink i{color:#242424}
+#vig,#gTop,#gSide,#gBot{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+#gBot{opacity:0}
+#heads{position:absolute;inset:0;pointer-events:none}
+.head{position:absolute;color:#fff;font-family:"Gravity","Arial Narrow",sans-serif;font-weight:900;text-transform:uppercase;letter-spacing:0;word-spacing:.03em;line-height:.95;
+  hyphens:none;-webkit-hyphens:none;overflow-wrap:normal;word-break:normal;text-align:start}
+.fbHead .head{font-family:"Arial Narrow","Roboto Condensed",sans-serif}
+.head .blk{display:block;overflow:hidden;padding:.2em .05em;margin:-.2em -.05em}
+.head .in{display:block;text-wrap:balance;opacity:0}
+.head .mb{display:block;text-wrap:balance}
+.head .pk{color:#FE42B4}
+.head .num{display:inline-block;white-space:nowrap;font-variant-numeric:tabular-nums;text-align:end}
+.measure{visibility:hidden;left:0;top:0}
+#card{position:absolute;left:0;top:0;width:calc(var(--cu)*452);background:#fff;border-radius:calc(var(--cu)*28);padding:calc(var(--cu)*6) calc(var(--cu)*22);
+  font-family:"Inter";color:#242424;visibility:hidden;opacity:0;
+  box-shadow:0 calc(var(--cu)*30) calc(var(--cu)*60) rgba(30,0,22,.45),0 calc(var(--cu)*6) calc(var(--cu)*14) rgba(30,0,22,.25)}
+#card .row{display:flex;align-items:center;gap:calc(var(--cu)*14);padding:calc(var(--cu)*16) 0;border-top:1px solid #ECEDF0}
+#card .row:first-child{border-top:0}
+#card .av{flex:0 0 calc(var(--cu)*48);height:calc(var(--cu)*48);border-radius:50%;display:grid;place-items:center;font-weight:600;font-size:calc(var(--cu)*17);color:#fff}
+#card .mid{flex:1;min-width:0}
+#card b{display:block;font-size:calc(var(--cu)*20);font-weight:500;letter-spacing:0;word-spacing:.03em;color:#16161d;white-space:nowrap}
+#card small{display:block;font-size:calc(var(--cu)*16);color:#6b6b75;margin-top:calc(var(--cu)*5);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#card .amt{display:flex;flex-direction:column;align-items:flex-end;gap:calc(var(--cu)*7)}
+#card .amt b{font-weight:600;font-variant-numeric:tabular-nums}
+.st{position:relative;width:calc(var(--cu)*22);height:calc(var(--cu)*22)}
+.st .pend{position:absolute;inset:calc(var(--cu)*3);border-radius:50%;border:calc(var(--cu)*2.5) solid #8a8a94}
+.st .pulse{position:absolute;inset:calc(var(--cu)*-3);border-radius:50%;border:calc(var(--cu)*2) solid #8a8a94;opacity:0}
+.st .ok{position:absolute;inset:0;border-radius:50%;background:#FE42B4;display:grid;place-items:center;transform:scale(0)}
+.st .ok svg{width:calc(var(--cu)*14);height:calc(var(--cu)*14);display:block}
+#bubble,#cta{position:absolute;left:0;top:0;background:#FE42B4;color:#fff;border-radius:999px;font-family:"Poppins";font-weight:600;white-space:nowrap;letter-spacing:0;word-spacing:.03em;line-height:1;visibility:hidden}
+#bubble{font-size:max(16px,calc(var(--u)*40));padding:.6em 1em .55em;box-shadow:0 calc(var(--u)*18) calc(var(--u)*40) rgba(60,0,40,.35)}
+#cta{font-size:max(18px,calc(var(--u)*46));padding:.65em 1.4em .61em}
+#logoFilm,#logoEnd{position:absolute;left:0;top:0;display:block;width:auto}
+#logoEnd{visibility:hidden}
+#end{position:absolute;inset:0;background:#000;opacity:0}
+#wipe{position:absolute;inset:0;background:#FE42B4;transform:scaleX(0)}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="world">
+    <video crossorigin="anonymous" id="clip" muted playsinline preload="auto"></video>
+    <div id="pool"></div>
+    <div id="pins"></div>
+  </div>
+  <div id="vig"></div>
+  <div id="gTop"></div>
+  <div id="gSide"></div>
+  <div id="gBot"></div>
+  <div id="heads"></div>
+  <div id="card"></div>
+  <div id="bubble"></div>
+  <img crossorigin="anonymous" id="logoFilm" alt="finom">
+  <div id="end"></div>
+  <img crossorigin="anonymous" id="logoEnd" alt="finom">
+  <div id="cta"></div>
+  <div id="wipe"></div>
+</div>
+
+<script type="application/json" id="forma-motion">
+{"scenes":{
+"s1":{"in":"Frame 0: the taped map under the spotlight, the client line and its pink pin already in place. The supplier line rises from its mask, its pin pops, the payment card slides up 40 px.","hold":"Pending rings pulse on the pins and in the card; slow 3% push-in on the whole picture; the hand starts lifting the tape in the clip.","out":"Into s2: headline wipes upward as the peel accelerates. Into s3 (6 s): a full-bleed pink wipe hides the jump to the clean map."},
+"s2":{"in":"On the tear both rows flip Pending to a pink check. 'PAYMENTS TO' / '150+ COUNTRIES.' rise; 150+ counts up in pink. The five IBAN cities type onto the map.","hold":"The '5 local IBANs' bubble pops and drifts; the clip plays out to the clean map.","out":"Full-bleed pink wipe; card, labels and bubble leave under it."},
+"s3":{"in":"Clean map, the light pool widens. 'BORDERS?' / 'GONE.' rise large and white.","hold":"Bottom falls to black-magenta; the pink wordmark and the pill rise in.","out":"Hard cut to the pure-black end card; wordmark and pill glide to centre and hold still."}},
+"recurring":"The taped paper map under one pink-white spotlight, the pink hook-city pins, the white Finom payment card."}
+</script>
+
+<script>
+(function(){
+const F = window.FORMA;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const nb = s => String(s||'').replace(/\s+([?!:;»])/g,'\u00A0$1').replace(/([«¿¡])\s+/g,'$1\u00A0');
+const LANGS = ['en','de','fr','it','es'];
+// every language of the scenario, used only to size each role for the longest translation
+const ALL = {
+ h1:{en:"Client in Paris.",de:"Kunde in Paris.",fr:"Client à Berlin.",it:"Cliente a Parigi.",es:"Cliente en París."},
+ h1b:{en:"Supplier in Milan.",de:"Lieferant in Mailand.",fr:"Fournisseur à Milan.",it:"Fornitore a Madrid.",es:"Proveedor en Milán."},
+ p1:{en:"Payments to 150+ countries.",de:"Zahlungen in 150+ Länder.",fr:"Paiements vers 150+ pays.",it:"Pagamenti in 150+ paesi.",es:"Pagos a 150+ países."},
+ a1:{en:"Borders? Gone.",de:"Grenzen? Weg.",fr:"Frontières ? Effacées.",it:"Confini? Spariti.",es:"¿Fronteras? Borradas."}
+};
+const CITY = {
+ Paris:{n:{en:'Paris',de:'Paris',fr:'Paris',it:'Parigi',es:'París'},m:['paris','parigi','parís'],co:'Lumière Studio',ini:'LS'},
+ Milan:{n:{en:'Milan',de:'Mailand',fr:'Milan',it:'Milano',es:'Milán'},m:['milan','mailand','milano','milán'],co:'Officina Rossi',ini:'OR'},
+ Berlin:{n:{en:'Berlin',de:'Berlin',fr:'Berlin',it:'Berlino',es:'Berlín'},m:['berlin','berlino','berlín'],co:'Kranz & Vogel',ini:'KV'},
+ Madrid:{n:{en:'Madrid',de:'Madrid',fr:'Madrid',it:'Madrid',es:'Madrid'},m:['madrid'],co:'Taller Ortega',ini:'TO'},
+ Amsterdam:{n:{en:'Amsterdam',de:'Amsterdam',fr:'Amsterdam',it:'Amsterdam',es:'Ámsterdam'},m:['amsterdam','ámsterdam'],co:'Studio Veld',ini:'SV'}
+};
+const ORDER = ['Amsterdam','Berlin','Paris','Madrid','Milan'];
+const C = F.copy || {};
+const lang = LANGS.includes(F.lang) ? F.lang : 'en';
+const fmt = F.format;
+const hidden = key => (key==='p2' && fmt==='191x1') ||
+  !!(F.lines && F.lines[key] && Array.isArray(F.lines[key].hideIn) && F.lines[key].hideIn.includes(fmt));
+
+function proofBlocks(s){
+  const m = s.match(/^(.*?)\s*(\d[\d.,]*)(\+?)(.*)$/);
+  if(!m) return [{t:s}];
+  const out = [];
+  if(m[1].trim()) out.push({t:m[1].trim()});
+  out.push({num:m[2],suf:m[3],t:m[4]});
+  return out;
+}
+function ansBlocks(s){
+  const i = s.indexOf('?');
+  if(i>0 && i<s.length-1) return [{t:s.slice(0,i+1).trim()},{t:s.slice(i+1).trim()}];
+  return [{t:s}];
+}
+const plain = bl => bl.map(b=>(b.num!=null? b.num+b.suf : '')+b.t);
+function findCity(line){
+  if(!line) return null;
+  const words = String(line).split(/[^\p{L}]+/u).filter(Boolean);
+  for(const w of words){ const lw=w.toLowerCase();
+    for(const k of ORDER){ if(CITY[k].m.includes(lw)) return {key:k, word:w, role:words[0]!==w?words[0]:''}; } }
+  return null;
+}
+
+const clip = $('clip');
+const portraitClip = (fmt==='9x16' || fmt==='4x5');
+clip.poster = portraitClip ? 'assets/g-peel-9x16.jpg' : 'assets/g-peel-16x9.jpg';
+clip.src = portraitClip ? 'assets/g-peel-9x16.mp4' : 'assets/g-peel-16x9.mp4';
+
+F.setup(async ()=>{
+  const W=F.width, H=F.height, S=F.short, u=S/1080;
+  const land = F.orientation==='landscape';
+  const rtl = F.dir==='rtl';
+  const sa = F.safe || {top:0,bottom:0,left:0,right:0};
+  const root = document.documentElement;
+  root.style.setProperty('--u', u+'px');
+  const X = (x,w)=> rtl ? W-x-w : x;
+
+  // ---------- assets
+  const logoFilm=$('logoFilm'), logoEnd=$('logoEnd');
+  logoEnd.src='assets/finom-wordmark-pink.svg';
+  const metaP = new Promise(res=>{
+    if(clip.readyState>=1) return res();
+    clip.addEventListener('loadedmetadata',()=>res(),{once:true});
+    clip.addEventListener('error',()=>{ console.error('Finom clip failed to load:', clip.src, clip.error); res(); },{once:true});
+  });
+  await Promise.all(['900 100px "Gravity"','400 20px "Poppins"','500 20px "Poppins"','600 20px "Poppins"','500 20px "Inter"','600 20px "Inter"']
+    .map(f=>document.fonts.load(f)));
+  await document.fonts.ready;
+  const headText = ['h1','h1b','p1','a1'].map(k=>C[k]||'').join(' ').toUpperCase();
+  if(!document.fonts.check('100px "Gravity"', headText)) root.classList.add('fbHead');
+  await metaP;
+  const dur = isFinite(clip.duration)&&clip.duration>0 ? clip.duration : 8;
+
+  // ---------- camera on the plate (cover, framed on France–Italy)
+  const VW = portraitClip?1080:1920, VH = portraitClip?1920:1080;
+  const CAM = {'9x16':{z:1.17,c:[540,0],f:[.5,0]}, '4x5':{z:1,c:[560,960],f:[.5,.5]}, '1x1':{z:1.2,c:[780,700],f:[.5,.55]},
+    '16x9':{z:1.2,c:[600,550],f:[.4,.5]}, '5x4':{z:1.15,c:[643,600],f:[.5,.5]}, '191x1':{z:1.45,c:[600,678],f:[.45,.5]}}[fmt]
+    || {z:1,c:[VW/2,VH/2],f:[.5,.5]};
+  const sf = Math.max(W/VW,H/VH)*CAM.z;
+  let ox = W*CAM.f[0]-CAM.c[0]*sf, oy = H*CAM.f[1]-CAM.c[1]*sf;
+  ox = Math.min(0, Math.max(W-VW*sf, ox)); oy = Math.min(0, Math.max(H-VH*sf, oy));
+  // edge guard: the paper must run past the bottom (and, on the wide plate, the right) frame edge, so the dark table never shows as a band
+  {
+    const PB = portraitClip ? 1655 : 1020, PR = portraitClip ? VW : 1605, m = .02*S;
+    if(oy + PB*sf < H + m) oy = Math.max(H - VH*sf, H + m - PB*sf);
+    if(!portraitClip && ox + PR*sf < W + m) ox = Math.max(W - VW*sf, W + m - PR*sf);
+  }
+  Object.assign(clip.style,{left:ox+'px',top:oy+'px',width:(VW*sf)+'px',height:(VH*sf)+'px'});
+  const CP = portraitClip ? {Paris:[455,925],Milan:[778,1138],Amsterdam:[614,762],Berlin:[862,772],Madrid:[285,1365]}
+                          : {Paris:[680,640],Milan:[880,700],Amsterdam:[815,520],Berlin:[950,500],Madrid:[520,830]};
+  const P = k => [ox+CP[k][0]*sf, oy+CP[k][1]*sf];
+  const onPaper = (sx,sy)=>{ const x=(sx-ox)/sf, y=(sy-oy)/sf; return portraitClip ? y<1655 : (x>325&&x<1605&&y>62&&y<1020); };
+
+  // ---------- grid
+  const padL = Math.max(.06*S, (rtl?sa.right:sa.left)+.044*S);
+  const padR = Math.max(.06*S, (rtl?sa.left:sa.right)+.044*S);
+  const top = Math.max(.089*S, sa.top+.037*S);
+  const bot = Math.max(.067*S, sa.bottom+.03*S);
+  const colR = land ? W*({'16x9':.40,'5x4':.44,'191x1':.42}[fmt]||.42) : W-padR;
+  const colW = colR - padL;
+  const TP = {'9x16':{hook:[182,335],proof:[182,335],answer:[360,662],fade:260},
+              '4x5':{hook:[150,280],proof:[150,280],answer:[280,460],fade:180},
+              '1x1':{hook:[136,250],proof:[136,250],answer:[230,370],fade:150},
+              '16x9':{hook:[162,367],proof:[162,367],answer:[250,540]},
+              '5x4':{hook:[150,367],proof:[150,367],answer:[240,540]},
+              '191x1':{hook:[184,454],proof:[184,454],answer:[280,560]}}[fmt]
+              || {hook:[150,300],proof:[150,300],answer:[260,480],fade:180};
+
+  // ---------- type sizes per role, for the longest language
+  const heads = $('heads');
+  function fitRole(sets, width, maxH, maxFs, minFs){
+    const m=document.createElement('div'); m.className='head measure'; m.style.width=width+'px'; heads.appendChild(m);
+    const ok = fs=>{ m.style.fontSize=fs+'px';
+      for(const set of sets){ m.innerHTML=set.map(s=>'<div class="mb">'+esc(s)+'</div>').join('');
+        if(m.getBoundingClientRect().height>maxH+.5) return false;
+        for(const c of m.children) if(c.scrollWidth>c.clientWidth+1) return false; }
+      return true; };
+    let fs;
+    if(ok(maxFs)) fs=maxFs; else { let lo=minFs, hi=maxFs; for(let i=0;i<14;i++){ const mid=(lo+hi)/2; if(ok(mid)) lo=mid; else hi=mid; } fs=lo; }
+    m.remove(); return Math.floor(fs*10)/10;
+  }
+  const withCur = (arr, cur)=> cur && cur.every(Boolean) ? arr.concat([cur]) : arr;
+  const hookSets = withCur(LANGS.map(l=>[nb(ALL.h1[l]),nb(ALL.h1b[l])]), [C.h1&&nb(C.h1), C.h1b&&nb(C.h1b)].filter(Boolean).length? [C.h1&&nb(C.h1), C.h1b&&nb(C.h1b)].filter(Boolean):null);
+  const proofSets = withCur(LANGS.map(l=>plain(proofBlocks(nb(ALL.p1[l])))), C.p1?plain(proofBlocks(nb(C.p1))):null);
+  const ansSets = withCur(LANGS.map(l=>plain(ansBlocks(nb(ALL.a1[l])))), C.a1?plain(ansBlocks(nb(C.a1))):null);
+  const FS = {
+    hook: fitRole(hookSets, colW, TP.hook[1]*u, TP.hook[0]*u, TP.hook[0]*u*.35),
+    proof: fitRole(proofSets, colW, TP.proof[1]*u, TP.proof[0]*u, TP.proof[0]*u*.35),
+    answer: fitRole(ansSets, colW, TP.answer[1]*u, TP.answer[0]*u, TP.answer[0]*u*.35)
+  };
+
+  // ---------- cut
+  const wins = (F.cut && F.cut.scenes) || [];
+  const L = F.length || (F.cut && F.cut.length) || 12;
+  const winOf = id => wins.find(w=>w.id===id);
+  const inCut = key => wins.some(w=>(w.lines||[]).includes(key));
+
+  // ---------- heads per window
+  const HEAD = {};
+  let numEl=null, numTarget=0, numSuf='';
+  for(const win of wins){
+    const el=document.createElement('div'); el.className='head';
+    let html='';
+    for(const key of (win.lines||[])){
+      if(hidden(key) || !C[key]) continue;
+      const s=nb(C[key]); let role=null, blocks=null;
+      if(key==='h1'||key==='h1b'){role='hook';blocks=[{t:s}];}
+      else if(key==='p1'){role='proof';blocks=proofBlocks(s);}
+      else if(key==='a1'){role='answer';blocks=ansBlocks(s);}
+      if(!role) continue;
+      for(const b of blocks){
+        const inner = b.num!=null ? '<span class="pk num">'+esc(b.num+b.suf)+'</span>'+esc(b.t) : esc(b.t);
+        html+='<div class="blk" style="font-size:'+FS[role]+'px"><div class="in" data-key="'+key+'">'+inner+'</div></div>';
+      }
+    }
+    el.innerHTML=html;
+    el.style.left=X(padL,colW)+'px'; el.style.top=top+'px'; el.style.width=colW+'px';
+    heads.appendChild(el);
+    if(F.fit) F.fit(el,{max:parseFloat(el.style.fontSize)||undefined, min:undefined}) ;
+    HEAD[win.id]=el;
+    const n = el.querySelector('.num');
+    if(n){ numEl=n; const m=C.p1.match(/(\d[\d.,]*)(\+?)/); numTarget=parseInt(m[1].replace(/[.,]/g,''),10)||0; numSuf=m[2]||'';
+      n.style.width=Math.ceil(n.getBoundingClientRect().width+1)+'px'; }
+  }
+  const headRect = id => HEAD[id] && HEAD[id].children.length ? HEAD[id].getBoundingClientRect() : null;
+  const headBottom = id => { const r=headRect(id); return r? r.bottom : top; };
+
+  // ---------- hook cities (always the cities the copy names)
+  const fc = findCity(C.h1), fs2 = findCity(C.h1b);
+  let client = fc ? fc : {key:'Paris', word:CITY.Paris.n[lang], role:''};
+  let supplier = fs2 && (!fc || fs2.key!==fc.key) ? fs2 : {key: client.key==='Milan'?'Paris':'Milan', word:'', role:''};
+  if(!supplier.word) supplier.word = CITY[supplier.key].n[lang];
+  const HOT = [client.key, supplier.key];
+
+  // ---------- logo (film)
+  const logoH = Math.max(26, 54*u);
+  const logoTop = H - bot - logoH;
+  logoFilm.style.height=logoH+'px';
+  {
+    const testX = X(padL, logoH*3) + logoH*1.5, testY = logoTop + logoH/2;
+    logoFilm.src = (!land && onPaper(testX,testY)) ? 'assets/finom-wordmark.svg' : 'assets/finom-wordmark-white.svg';
+  }
+  await Promise.all([logoFilm.decode(), logoEnd.decode()].map(p=>p.catch(e=>console.error('Finom logo failed to load', e))));
+  const logoW = logoFilm.getBoundingClientRect().width;
+  logoFilm.style.left = X(padL,logoW)+'px'; logoFilm.style.top = logoTop+'px';
+  const logoRect = {l:X(padL,logoW), t:logoTop, r:X(padL,logoW)+logoW, b:logoTop+logoH};
+
+  // ---------- payment card
+  const card=$('card');
+  const useCard = fmt!=='191x1' && (winOf('s1')||winOf('s2'));
+  let cardRect=null;
+  if(useCard){
+    let k = {'9x16':1,'4x5':.92,'1x1':.82}[fmt] ?? Math.min(1, colW/(452*u));
+    root.style.setProperty('--cu',(u*k)+'px');
+    const check='<svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    const row=(c,col,amt)=>'<div class="row"><div class="av" style="background:'+col+'">'+esc(CITY[c.key].ini)+'</div><div class="mid"><b>'+esc(CITY[c.key].co)+'</b><small>'+
+      esc((c.role? c.role+' · ' : '')+c.word)+'</small></div><div class="amt"><b>'+amt+'</b><span class="st"><span class="pend"></span><span class="pulse"></span><span class="ok">'+check+'</span></span></div></div>';
+    card.innerHTML = row(client,'#7B6CF6','+4\u00A0800,00\u00A0€') + row(supplier,'#F59E42','−2\u00A0350,00\u00A0€');
+    let cw=card.offsetWidth, ch=card.offsetHeight;
+    const hb = Math.max(headBottom('s1'), headBottom('s2'));
+    let cx=padL, cy;
+    const hotPts = HOT.map(P);
+    const hit=(x,y)=>hotPts.find(p=>{const sx=X(x,cw); return p[0]>sx-44*u && p[0]<sx+cw+44*u && p[1]>y-44*u && p[1]<y+ch+44*u;});
+    if(!land){
+      cy = logoTop - 40*u - ch;
+      const h=hit(cx,cy);
+      if(h){ const ny=h[1]-54*u-ch;
+        if(ny>hb+30*u && !hit(cx,ny)) cy=ny;
+        else { const rx=W-padR-cw; if(!hit(rx,cy)) cx=rx; } }
+    } else {
+      cy = hb + 36*u;
+      if(cy+ch > logoTop-30*u){ k = k*Math.max(.5,(logoTop-30*u-cy)/ch); root.style.setProperty('--cu',(u*k)+'px'); cw=card.offsetWidth; ch=card.offsetHeight; }
+    }
+    const sx=X(cx,cw);
+    card.style.left=sx+'px'; card.style.top=cy+'px';
+    const pad=.04*cw;
+    cardRect={l:sx-pad,t:cy-pad,r:sx+cw+pad,b:cy+ch+pad};
+  }
+
+  // ---------- bubble
+  const bubble=$('bubble');
+  const useBubble = winOf('s2') && (winOf('s2').lines||[]).includes('p2') && !hidden('p2') && C.p2;
+  let bubRect=null;
+  if(useBubble){
+    bubble.textContent=C.p2;
+    const bw=bubble.offsetWidth, bh=bubble.offsetHeight;
+    const bx = X(W-padR-bw,bw), by = land ? top : headBottom('s2')+48*u;
+    bubble.style.left=bx+'px'; bubble.style.top=by+'px';
+    bubRect={l:bx-8*u,t:by-12*u,r:bx+bw+8*u,b:by+bh+12*u};
+  }
+
+  // ---------- pins and labels
+  const pinsEl=$('pins');
+  const PIN={}, ROLE={}, CLBL={};
+  const inter=(a,b,m)=> a && b && a.l<b.r+m && a.r>b.l-m && a.t<b.b+m && a.b>b.t-m;
+  const inside=(p,r)=> r && p[0]>r.l && p[0]<r.r && p[1]>r.t && p[1]<r.b;
+  const bounds={l:sa.left+8*u, t:sa.top+8*u, r:W-sa.right-8*u, b:H-sa.bottom-8*u};
+  const darkZone = x => land ? x < colR + .07*W : false;
+  function place(lbl, px, py, off, obstacles, order){
+    const w=lbl.offsetWidth, h=lbl.offsetHeight;
+    for(const side of order){
+      let x,y;
+      if(side==='r'){x=px+off;y=py-h/2;} else if(side==='l'){x=px-off-w;y=py-h/2;}
+      else if(side==='b'){x=px-w/2;y=py+off;} else {x=px-w/2;y=py-off-h;}
+      const r={l:x,t:y,r:x+w,b:y+h};
+      if(r.l<bounds.l||r.r>bounds.r||r.t<bounds.t||r.b>bounds.b) continue;
+      if(obstacles.some(o=>inter(r,o,6*u))) continue;
+      lbl.style.left=x+'px'; lbl.style.top=y+'px'; return r;
+    }
+    return null;
+  }
+  const sides = rtl ? ['l','r','b','t'] : ['r','l','b','t'];
+  for(const k of ORDER){
+    const hot=HOT.includes(k); const [x,y]=P(k);
+    const d=document.createElement('div'); d.className='pin'+(hot?' hot':'');
+    d.style.left=x+'px'; d.style.top=y+'px';
+    if(hot){ const r=document.createElement('i'); r.className='ring'; d.appendChild(r); }
+    pinsEl.appendChild(d); PIN[k]=d;
+  }
+  const pinR = k => { const [x,y]=P(k), r=(HOT.includes(k)?24:14)*u; return {l:x-r,t:y-r,r:x+r,b:y+r}; };
+  // s1 role labels
+  const s1Obs=[headRect('s1'), cardRect, logoRect].filter(Boolean);
+  [[client,'h1'],[supplier,'h1b']].forEach(([c,key])=>{
+    if(!inCut(key) || !C[key]) return;
+    const l=document.createElement('div'); l.className='lbl hot'+(u<.9?' ink':'');
+    l.innerHTML = (c.role? '<i>'+esc(c.role)+'</i> · ' : '') + esc(c.word);
+    pinsEl.appendChild(l);
+    const [x,y]=P(c.key);
+    const others = HOT.filter(h=>h!==c.key).map(pinR).concat(Object.values(ROLE).map(o=>o.r));
+    let r = place(l,x,y,32*u,s1Obs.concat(others),sides);
+    if(!r) r = place(l,x,y,32*u,[],sides);
+    ROLE[key]={el:l,r};
+  });
+  // s2 city labels
+  const covered = {};
+  if(winOf('s2')){
+    const s2Obs=[headRect('s2'), cardRect, bubRect, logoRect].filter(Boolean);
+    const placed=[];
+    for(const k of ORDER){
+      const hot=HOT.includes(k), p=P(k);
+      if(!hot && (inside(p,cardRect)||inside(p,bubRect)||inside(p,headRect('s2')))){ covered[k]=true; continue; }
+      const l=document.createElement('div');
+      const name = k===client.key ? client.word : k===supplier.key ? supplier.word : CITY[k].n[lang];
+      l.className='lbl'+(hot?' hot':'')+(!hot && darkZone(p[0])?' pill':'');
+      l.textContent=name; pinsEl.appendChild(l);
+      const pinsObs = ORDER.filter(o=>o!==k && !covered[o]).map(pinR);
+      const order = (k==='Amsterdam') ? (rtl?['r','l','t','b']:['l','r','t','b']) : sides;
+      const r = place(l,p[0],p[1],(hot?32:18)*u,s2Obs.concat(pinsObs,placed),order);
+      if(!r){ if(hot){ place(l,p[0],p[1],32*u,[],sides); CLBL[k]=l; } else { l.remove(); } continue; }
+      placed.push(r); CLBL[k]=l;
+    }
+  }
+
+  // ---------- grades, pool, vignette
+  const fc0 = [W*CAM.f[0], H*CAM.f[1]];
+  $('vig').style.background = `radial-gradient(120% 70% at ${fc0[0]/W*100+2}% ${fc0[1]/H*100+2}%, rgba(0,0,0,0) 55%, rgba(14,2,11,.45) 100%)`;
+  const gTop=$('gTop'), gSide=$('gSide'), gBot=$('gBot'), pool=$('pool');
+  const fade=(TP.fade||200)*u;
+  const GY={};
+  // one long eased falloff (no knee, no hard stop): alpha follows cos²(π/2·t²), flat at both ends
+  const ease = (rgb, A, x0, x1, n=18)=>{ const st=[];
+    for(let i=0;i<=n;i++){ const t=i/n, a=A*Math.pow(Math.cos(Math.PI/2*t*t),2);
+      st.push(`rgba(${rgb},${a.toFixed(4)}) ${(x0+(x1-x0)*t).toFixed(1)}px`); }
+    return st.join(', '); };
+  if(!land){
+    const fl = Math.max(1.6*fade, .4*H);
+    gTop.style.background=`linear-gradient(to bottom, rgba(12,2,10,.93) 0px, ${ease('12,2,10',.93,H-fl,H,40)})`;
+    for(const w of wins) GY[w.id] = headBottom(w.id) + fade - H;
+    gSide.style.display='none';
+  } else {
+    gTop.style.display='none';
+    const a = rtl ? 'to left' : 'to right';
+    const gEnd = Math.max(.42*W, colR + .08*W);
+    gSide.style.background=`linear-gradient(${a}, ${ease('12,2,10',.94,0,gEnd,24)})`;
+    heads.style.textShadow='0 0 .22em rgba(12,2,10,.5)';
+  }
+  const mid=[(P(HOT[0])[0]+P(HOT[1])[0])/2,(P(HOT[0])[1]+P(HOT[1])[1])/2];
+  const R=.62*Math.hypot(W,H)/2;
+  pool.style.background=`radial-gradient(circle ${R}px at ${mid[0]}px ${mid[1]}px, rgba(255,247,251,.42) 0px, rgba(255,214,236,.16) ${R*.45}px, rgba(0,0,0,0) ${R}px)`;
+
+  // ---------- end pair: wordmark above the pill
+  const cta=$('cta');
+  const useCta = winOf('s3') && (winOf('s3').lines||[]).includes('cta') && C.cta;
+  if(useCta) cta.textContent=C.cta;
+  const eH=Math.max(30,64*u); logoEnd.style.height=eH+'px';
+  const ctaH = useCta ? cta.offsetHeight : 0;
+  const ctaTop = useCta ? H-bot-ctaH : H-bot;
+  const eTop = (useCta ? ctaTop-48*u : H-bot) - eH;
+  logoEnd.style.left=(W/2)+'px'; logoEnd.style.top=eTop+'px';
+  cta.style.left=(W/2)+'px'; cta.style.top=ctaTop+'px';
+  const endScale=1.5;
+  const cyEnd=(sa.top+(H-sa.bottom))/2 - (useCta? (ctaH+56*u)/2 : 0);
+  const dyLogo = cyEnd - (eTop+eH/2);
+  const dyCta = (cyEnd + eH*endScale/2 + 56*u) - ctaTop;
+  const pairTop = useCta ? eTop : eTop;
+  { const b0=H-pairTop+40*u;
+    gBot.style.background=`linear-gradient(to top, rgba(6,1,5,.97) 0px, ${ease('6,1,5',.97,b0,b0+460*u)})`; }
+
+  // ---------- initial states
+  const allIn=[...heads.querySelectorAll('.in')];
+  gsap.set(allIn,{yPercent:105,opacity:0});
+  gsap.set(Object.values(PIN),{xPercent:-50,yPercent:-50,scale:0});
+  gsap.set(Object.values(ROLE).map(o=>o.el),{autoAlpha:0});
+  gsap.set(Object.values(CLBL),{autoAlpha:0});
+  gsap.set(card,{autoAlpha:0,y:40*u,rotation:-2});
+  gsap.set(bubble,{autoAlpha:0,scale:.8,rotation:-3});
+  gsap.set([logoEnd,cta],{xPercent:-50,autoAlpha:0});
+  gsap.set(card.querySelectorAll('.ok'),{scale:0});
+  gsap.set($('end'),{opacity:0});
+  gsap.set($('wipe'),{scaleX:0});
+  gsap.set(pool,{opacity:0,transformOrigin:`${mid[0]}px ${mid[1]}px`});
+  if(!land && wins[0]) gsap.set(gTop,{y:GY[wins[0].id]});
+  if(numEl) numEl.textContent=numTarget+numSuf;
+
+  // ---------- timeline
+  const tl=gsap.timeline({paused:true});
+  const world=$('world');
+  tl.fromTo(world,{scale:1},{scale:1.03,duration:L,ease:'none',transformOrigin:`${fc0[0]}px ${fc0[1]}px`},0);
+  const wipeEl=$('wipe');
+  function wipe(at){
+    const o1=rtl?'100% 50%':'0% 50%', o2=rtl?'0% 50%':'100% 50%';
+    tl.fromTo(wipeEl,{scaleX:0,transformOrigin:o1},{scaleX:1,duration:.26,ease:'power3.in',immediateRender:false},at-.27);
+    tl.set(wipeEl,{transformOrigin:o2},at+.04);
+    tl.to(wipeEl,{scaleX:0,duration:.3,ease:'power3.out'},at+.04);
+  }
+  const hideAt=(els,at)=>{ els=els.filter(Boolean); if(els.length) tl.set(els,{autoAlpha:0},at); };
+  const ins = id => HEAD[id] ? [...HEAD[id].querySelectorAll('.in')] : [];
+  const pendEls=[...card.querySelectorAll('.pend')], okEls=[...card.querySelectorAll('.ok')], pulseEls=[...card.querySelectorAll('.pulse')];
+  const rings=[...pinsEl.querySelectorAll('.ring')];
+  const state={cardShown:false, pinsShown:{}};
+  const showPin=(k,at,back)=>{ if(state.pinsShown[k]) return; state.pinsShown[k]=true;
+    if(at<=0){ gsap.set(PIN[k],{scale:1}); return; }
+    tl.fromTo(PIN[k],{scale:0},{scale:1,duration:.3,ease:back?'back.out(1.6)':'power2.out',immediateRender:false},at); };
+
+  const SCENES={};
+  SCENES.s1=(tl,win,lines,ctx)=>{
+    const t0=win.start,t1=win.end,d=t1-t0,k=Math.min(1,d/1.6),ent=Math.max(.25,.6*k);
+    const inn=ins('s1');
+    const rest=[];
+    inn.forEach((e,i)=>{ if(i===0 && t0===0){ gsap.set(e,{yPercent:0,opacity:1}); } else rest.push(e); });
+    const revAt = t0 + (t0===0 ? Math.min(.9,d*.25) : .15);
+    if(rest.length) tl.fromTo(rest,{yPercent:105,opacity:0},{yPercent:0,opacity:1,duration:ent,ease:'expo.out',stagger:.07,immediateRender:false},revAt);
+    [[client,'h1'],[supplier,'h1b']].forEach(([c,key])=>{
+      const e=inn.find(n=>n.dataset.key===key); if(!e) return;
+      const at = (t0===0 && inn[0]===e) ? 0 : revAt + .07*rest.indexOf(e) + .12;
+      showPin(c.key, at, true);
+      const R=ROLE[key]; if(!R) return;
+      if(at<=0) gsap.set(R.el,{autoAlpha:1});
+      else tl.fromTo(R.el,{autoAlpha:0,x:(rtl?8:-8)*u},{autoAlpha:1,x:0,duration:.35,ease:'power3.out',immediateRender:false},at+.08);
+    });
+    if(useCard){ state.cardShown=true;
+      tl.fromTo(card,{autoAlpha:0,y:40*u},{autoAlpha:1,y:0,duration:Math.max(.3,.6*k),ease:'power3.out',immediateRender:false},t0+.35*k); }
+    const reps=Math.max(0,Math.floor((d-.3)/1.2)-1);
+    const pl=rings.concat(pulseEls);
+    if(pl.length) tl.fromTo(pl,{scale:1,opacity:.85},{scale:1.7,opacity:0,duration:1.2,ease:'power1.out',repeat:reps,immediateRender:false},t0+.1);
+    if(ctx.next==='s2'){
+      tl.to(inn,{yPercent:-112,duration:.45,ease:'power3.in',stagger:.04},t1-.3);
+      tl.to(inn,{opacity:0,duration:.18,stagger:.04},t1-.12);
+      tl.to(Object.values(ROLE).map(o=>o.el),{autoAlpha:0,duration:.25},t1-.3);
+      if(!land) tl.to(gTop,{y:GY.s2,duration:.6,ease:'power2.inOut'},t1-.3);
+    } else if(ctx.next){
+      wipe(t1);
+      hideAt(inn.concat(Object.values(ROLE).map(o=>o.el),[card]),t1-.01);
+      if(useCard) state.cardShown=false;
+    }
+  };
+  SCENES.s2=(tl,win,lines,ctx)=>{
+    const t0=win.start,t1=win.end,d=t1-t0,k=Math.min(1,d/1.6),ent=Math.max(.25,.6*k);
+    const inn=ins('s2');
+    const at = t0 + (ctx.prev==='s1' ? .15 : ctx.prev ? .3 : 0);
+    const rest = inn.filter((e,i)=>!(i===0 && t0===0));
+    if(t0===0 && inn[0]) gsap.set(inn[0],{yPercent:0,opacity:1});
+    if(rest.length) tl.fromTo(rest,{yPercent:105,opacity:0},{yPercent:0,opacity:1,duration:ent,ease:'expo.out',stagger:.08,immediateRender:false},at);
+    if(numEl){ const o={v:0}; const fmtN=()=>{ numEl.textContent=Math.round(o.v)+numSuf; };
+      tl.fromTo(o,{v:0},{v:numTarget,duration:.7*Math.max(.5,k),ease:'power2.out',onUpdate:fmtN,onComplete:fmtN,onReverseComplete:fmtN,immediateRender:false},at+.08); }
+    HOT.forEach(h=>showPin(h,t0+.1,false));
+    if(useCard){
+      if(!state.cardShown){ state.cardShown=true; tl.fromTo(card,{autoAlpha:0,y:40*u},{autoAlpha:1,y:0,duration:.5,ease:'power3.out',immediateRender:false},t0+.2); }
+      const tear=Math.min(Math.max(4.3,t0+.25),t1-1.4);
+      tl.to(pendEls,{scale:0,autoAlpha:0,duration:.18,ease:'power2.in',stagger:.14},tear);
+      tl.fromTo(okEls,{scale:0},{scale:1,duration:.28,ease:'power2.out',stagger:.14,immediateRender:false},tear+.12);
+    }
+    const others=ORDER.filter(o=>!HOT.includes(o)&&!covered[o]);
+    if(others.length) tl.fromTo(others.map(o=>PIN[o]),{scale:0},{scale:1,duration:.25,ease:'power2.out',stagger:.08,immediateRender:false},t0+Math.min(.9,d*.22));
+    let i=0;
+    for(const kk of ORDER){ const l=CLBL[kk]; if(!l) continue;
+      const n=Math.max(3,(l.textContent||'').length);
+      const from = rtl ? 'inset(0% 0% 0% 100%)' : 'inset(0% 100% 0% 0%)';
+      tl.fromTo(l,{autoAlpha:1,clipPath:from},{clipPath:'inset(0% 0% 0% 0%)',duration:n*.045,ease:`steps(${n})`,immediateRender:false},t0+Math.min(.95,d*.23)+i*.12);
+      tl.set(l,{autoAlpha:0},t0-.001>0?0:0);
+      i++; }
+    // labels are invisible until their type-on starts
+    for(const kk of ORDER){ const l=CLBL[kk]; if(l) gsap.set(l,{autoAlpha:0}); }
+    if(useBubble){
+      const bt=t0+Math.min(1.7,d*.4);
+      tl.fromTo(bubble,{autoAlpha:0,scale:.8},{autoAlpha:1,scale:1,duration:.4,ease:'back.out(1.6)',immediateRender:false},bt);
+      tl.fromTo(bubble,{y:0},{y:-10*u,duration:Math.max(.5,t1-.3-(bt+.4)),ease:'sine.inOut',immediateRender:false},bt+.4);
+    }
+    if(ctx.next){
+      wipe(t1);
+      hideAt(inn.concat([card,bubble],Object.values(CLBL),others.map(o=>PIN[o])),t1-.01);
+    }
+  };
+  SCENES.s3=(tl,win,lines,ctx)=>{
+    const t0=win.start,t1=win.end,d=t1-t0;
+    const inn=ins('s3');
+    const cov=t0-.01;
+    if(ctx.prev){
+      if(!land) tl.set(gTop,{y:GY.s3},cov);
+      tl.set(HOT.map(h=>PIN[h]),{scale:1},cov);
+      HOT.forEach(h=>state.pinsShown[h]=true);
+      hideAt([logoFilm],cov);
+    } else {
+      HOT.forEach(h=>showPin(h,0,false));
+      tl.to(logoFilm,{autoAlpha:0,duration:.3},t0+.2);
+    }
+    const revAt = ctx.prev ? t0+.3 : t0+.15;
+    const rest = inn.filter((e,i)=>!(i===0 && t0===0));
+    if(t0===0 && inn[0]) gsap.set(inn[0],{yPercent:0,opacity:1});
+    if(rest.length) tl.fromTo(rest,{yPercent:105,opacity:0},{yPercent:0,opacity:1,duration:.5,ease:'power4.out',stagger:.09,immediateRender:false},revAt);
+    tl.fromTo(pool,{opacity:0,scale:.8},{opacity:1,scale:1.15,duration:Math.min(2,d*.5),ease:'power2.out',immediateRender:false},t0+.05);
+    const cutT=Math.max(t0+d*.45, t1-1.6);
+    const glide=Math.max(.25,Math.min(.45,t1-1.05-cutT));
+    const pairT=Math.max(Math.min(revAt+.5, cutT-.7), cutT-1.0);
+    const pair=[logoEnd].concat(useCta?[cta]:[]);
+    tl.fromTo(gBot,{opacity:0},{opacity:1,duration:.7,ease:'power2.out',immediateRender:false},pairT-.3);
+    tl.fromTo(pair,{autoAlpha:0,y:30*u},{autoAlpha:1,y:0,duration:.6,ease:'power3.out',stagger:.1,immediateRender:false},pairT);
+    tl.set($('end'),{opacity:1},cutT);
+    tl.fromTo(logoEnd,{y:0,scale:1},{y:dyLogo,scale:endScale,duration:glide,ease:'expo.inOut',immediateRender:false},cutT+.02);
+    if(useCta) tl.fromTo(cta,{y:0},{y:dyCta,duration:glide,ease:'expo.inOut',immediateRender:false},cutT+.02);
+  };
+
+  wins.forEach((w,i)=>{ const f=SCENES[w.id]; if(f) f(tl,w,w.lines||[],{prev:wins[i-1]&&wins[i-1].id,next:wins[i+1]&&wins[i+1].id,first:i===0}); });
+  tl.set({}, {}, L);
+
+  // ---------- clip time: plays at its own speed; with no proof scene the answer jumps to the clean last frame
+  const s3w=winOf('s3');
+  const clipT = t => {
+    let ct=t;
+    if(s3w && !winOf('s2') && t>=s3w.start) ct=dur;
+    if(!winOf('s1') && !winOf('s2')) ct=dur;
+    return Math.max(0,Math.min(dur-.05,ct));
+  };
+  window.renderFrame = function(t){
+    const tt=Math.max(0,Math.min(L,t));
+    tl.time(tt);
+    if(F.syncVideo) return F.syncVideo(clip, clipT(tt), 0);
+    clip.currentTime=clipT(tt);
+  };
+  await window.renderFrame(0);
+});
+})();
+</script>
+<script>(function controllerV2() {
+  const F = window.FORMA, isStatic = F.stage === 'preview' || F.kind === 'poster';
+  if (isStatic) {
+    const send = () => {
+      try {
+        parent.postMessage({type:'forma:time', t:0, duration:0, playing:false, timeline:false, static:true, format:F.format, lang:F.lang, scene:F.scene}, '*');
+      } catch {}
+    };
+    const draw = () => { try { window.renderFrame?.(0); } catch (e) { console.error(e); } send(); };
+    addEventListener('message', e => {
+      if (e.source !== parent || !e.data) return;
+      if (e.data.type === 'forma:hello') send();
+    });
+    const loaded = document.readyState === 'complete' ? Promise.resolve() : new Promise(r => addEventListener('load', r, {once:true}));
+    Promise.all([loaded, document.fonts.ready])
+      .then(async () => { for (const fn of F._setups) await fn(); await F._screensReady?.(); })
+      .catch(e => console.error(e))
+      .then(() => { F.playing = false; draw(); });
+    return;
+  }
+
+  const D = F.length, params = new URLSearchParams(location.search);
+  let t = Math.max(0, Math.min(D, Number(params.get('t')) || 0)), playing = !params.has('paused'), last = null, started = false;
+  const send = () => {
+    try {
+      parent.postMessage({type:'forma:time', t, duration:D, playing, timeline:typeof window.renderFrame === 'function', format:F.format, lang:F.lang, length:D}, '*');
+    } catch {}
+  };
+  const draw = () => { try { window.renderFrame?.(t); } catch (e) { console.error(e); } send(); };
+  function tick(now) {
+    if (!playing) return;
+    if (last !== null) t = Math.min(D, t + (now - last) / 1000);
+    last = now;
+    draw();
+    if (t >= D) { playing = F.playing = false; send(); return; }
+    requestAnimationFrame(tick);
+  }
+  function play() { if (!started) return; if (t >= D) t = 0; playing = F.playing = true; last = null; requestAnimationFrame(tick); }
+  function pause() { playing = F.playing = false; draw(); }
+  addEventListener('message', e => {
+    if (e.source !== parent || !e.data) return;
+    const m = e.data;
+    if (m.type === 'forma:play') play();
+    if (m.type === 'forma:pause') pause();
+    if (m.type === 'forma:seek') { t = Math.max(0, Math.min(D, Number(m.t) || 0)); if (!playing) draw(); }
+    if (m.type === 'forma:hello') send();
+  });
+  const loaded = document.readyState === 'complete' ? Promise.resolve() : new Promise(r => addEventListener('load', r, {once:true}));
+  Promise.all([loaded, document.fonts.ready])
+    .then(async () => { for (const fn of F._setups) await fn(); await F._screensReady?.(); })
+    .catch(e => console.error(e))
+    .then(() => { started = true; F.playing = playing; draw(); if (playing) play(); });
+})()</script></body>
+</html>

@@ -1,0 +1,204 @@
+<!doctype html><html lang="en"><head><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}</style></head><body><meta charset="utf-8">
+<title>Finom Ad Demo</title>
+<link rel="artifact-thumbnail" href="thumb.jpg">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preload" href="GravityXCompressed-900.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="Poppins-500.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="description" content="Toggle Concepts ad demo for Finom: 1,080 finished ads from one brief.">
+<style>
+/* Layout: a dark Finom stage. Toggle Concepts header → statement → film picker → one live player beside its switches → numbers. */
+@font-face{font-family:"Gravity";src:url("GravityXCompressed-900.woff2") format("woff2");font-weight:900;font-display:swap}
+@font-face{font-family:"Poppins";src:url("Poppins-400.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Poppins";src:url("Poppins-500.woff2") format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Poppins";src:url("Poppins-600.woff2") format("woff2");font-weight:600;font-display:swap}
+:root{--ink:#0b0709;--panel:#16101a;--line:#2c2230;--text:#f6f1f4;--muted:#a99aa6;--pink:#fe42b4;
+ --display:"Gravity","Arial Narrow",Impact,sans-serif;--body:"Poppins",system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ink);color:var(--text);font:400 16px/1.55 var(--body);-webkit-font-smoothing:antialiased}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+header.top{padding-block:24px 0;display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:.8rem;color:var(--muted)}
+header.top .tc{height:18px;display:block}
+header.top .for{display:flex;align-items:center;gap:10px}
+header.top .for img{height:20px;display:block}
+.hero{padding-block:56px 40px;background:radial-gradient(closest-side at 72% 50%,#fe42b433,#fe42b400)}
+.hero h1{font:900 clamp(3.2rem,9.5vw,7.4rem)/.9 var(--display);text-transform:uppercase;margin:0;letter-spacing:.005em;max-width:15ch;text-wrap:balance}
+.hero h1 em{font-style:normal;color:var(--pink)}
+.hero p{max-width:56ch;color:var(--muted);margin:22px 0 0;font-size:1.05rem}
+.picker{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;padding-block:8px 28px}
+.film{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:8px;min-width:0}
+.film .thumb{aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:var(--panel);border:1px solid var(--line);transition:border-color .2s,transform .2s}
+.film .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.film b{font:900 1.25rem/1 var(--display);text-transform:uppercase;letter-spacing:.01em}
+.film .sub{font-size:.74rem;color:var(--muted);line-height:1.3}
+.film:hover .thumb{transform:translateY(-2px)}
+.film[aria-pressed="true"] .thumb{border-color:var(--pink);box-shadow:0 0 0 1px var(--pink),0 10px 40px -12px #fe42b499}
+.film:focus-visible .thumb{outline:2px solid var(--pink);outline-offset:3px}
+.studio{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;align-items:start;padding-block:8px 64px}
+.screen{position:sticky;top:calc(env(safe-area-inset-top,0px) + 12px);display:flex;flex-direction:column;align-items:center;gap:12px;background:radial-gradient(120% 80% at 50% 0%,#2a1424,#0f0a10 70%);border:1px solid var(--line);border-radius:22px;padding:22px;min-width:0}
+.stage{position:relative;overflow:hidden;border-radius:8px;background:#0b0709 center/cover no-repeat;isolation:isolate;box-shadow:0 30px 80px -30px #000;transition:width .42s cubic-bezier(.22,1,.36,1),height .42s cubic-bezier(.22,1,.36,1)}
+.stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;opacity:0;background:transparent}
+.stage video.on{opacity:1;z-index:1}
+.stage .spin{position:absolute;left:50%;top:50%;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;border:2px solid #fe42b433;border-top-color:var(--pink);animation:sp .8s linear infinite;opacity:0;transition:opacity .2s;pointer-events:none;z-index:3}
+.stage.loading .spin{opacity:1}
+@keyframes sp{to{transform:rotate(1turn)}}
+.bar{display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;font-size:.8rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.bar button{font:500 .82rem var(--body);color:var(--text);background:transparent;border:1px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer}
+.bar button:hover{border-color:var(--pink)}
+.bar button:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+.prog{width:120px;height:3px;border-radius:3px;background:var(--line);overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--pink)}
+.panel{display:flex;flex-direction:column;gap:22px;min-width:0}
+.panel h2{font:900 clamp(2.4rem,4.4vw,3.4rem)/.92 var(--display);text-transform:uppercase;margin:0}
+.panel .topic{color:var(--pink);font-size:.78rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin:0 0 8px}
+.panel .idea{color:var(--muted);margin:10px 0 0;max-width:46ch}
+.ctl{display:flex;flex-direction:column;gap:9px}
+.ctl label{font-size:.72rem;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{font:500 .86rem/1.2 var(--body);color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:9px 14px;cursor:pointer;text-align:left;transition:background .15s,border-color .15s}
+.chips button small{display:block;font-size:.68rem;color:var(--muted);font-weight:400}
+.chips button:hover{border-color:#fe42b480}
+.chips button[aria-pressed="true"]{background:var(--pink);border-color:var(--pink);color:#fff}
+.chips button[aria-pressed="true"] small{color:#ffe3f3}
+.chips button:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+.chips.lines{flex-direction:column}
+.chips.lines button{border-radius:12px;width:100%}
+.facts{border-top:1px solid var(--line);padding-block:40px 64px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}
+.facts div{display:flex;flex-direction:column;gap:4px}
+.facts b{font:900 clamp(2.6rem,5vw,3.8rem)/.9 var(--display);color:var(--text)}
+.facts b.p{color:var(--pink)}
+.facts span{font-size:.8rem;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding-block:22px 40px;font-size:.78rem;color:var(--muted);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media (max-width:900px){.picker{grid-template-columns:repeat(3,minmax(0,1fr))}.studio{grid-template-columns:minmax(0,1fr)}.screen{position:relative;top:0}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.picker{gap:8px}.film b{font-size:1rem}.film .sub{display:none}.screen{padding:14px}header.top .tc{height:14px}header.top .for span{display:none}}
+@media (prefers-reduced-motion:reduce){.film .thumb,.stage{transition:none}}
+.prog i{width:100%!important;transform:scaleX(0);transform-origin:0 50%;will-change:transform}
+.stage video{transition:none}
+@media (max-width:900px){.studio{gap:16px}.screen{position:sticky;top:calc(env(safe-area-inset-top,0px) + 6px);z-index:5;padding:12px 12px 10px;border-radius:18px;background:radial-gradient(120% 80% at 50% 0%,#2a1424,#0f0a10 70%);box-shadow:0 10px 30px -10px #000}.bar{gap:10px}.prog{width:90px}}
+@media (max-width:900px) and (orientation:landscape) and (max-height:560px){.studio{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start}.screen{top:6px}.hero{padding-block:28px 20px}}
+@media (max-width:520px){.film b{font-size:.92rem;overflow-wrap:anywhere;hyphens:auto}}
+
+[hidden]{display:none!important}
+.note{font-size:.82rem;color:var(--muted);margin:0}
+.linkish{all:unset;cursor:pointer;color:var(--pink);text-decoration:underline;text-underline-offset:3px}
+.linkish:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+@media (max-width:420px){.chips button{padding:8px 12px;font-size:.82rem}.bar button{padding:7px 12px}}
+.stage .layer{position:absolute;left:50%;top:50%;border:0;transform-origin:50% 50%;background:transparent;color-scheme:normal;pointer-events:none;opacity:0;z-index:2}
+.stage .layer.on{opacity:1}
+</style>
+<div class="wrap">
+  <header class="top"><img class="tc" src="toggle-concepts.svg" alt="Toggle Concepts"><div class="for"><span>Ad demo for</span><img src="finom-wordmark-white.svg" alt="finom"></div></header>
+  <section class="hero">
+    <h1>One brief. <em>1,080</em> ready ads.</h1>
+    <p>6 films in Finom's current identity, each in 4 formats and 5 languages, with 3 hooks and 3 calls to action. Every combination below is a finished 12-second ad.</p>
+  </section>
+  <nav class="picker" aria-label="Films">
+    <button type="button" class="film" data-film="j" aria-pressed="true"><span class="thumb"><img src="posters/j.jpg" alt="" decoding="async"></span><b>Cards on the table</b><span class="sub">Cards · up to 3% cashback</span></button>
+    <button type="button" class="film" data-film="k" aria-pressed="false"><span class="thumb"><img src="posters/k.jpg" alt="" decoding="async"></span><b>Everything, one app</b><span class="sub">Payments · cashback · invoices · safety</span></button>
+    <button type="button" class="film" data-film="g" aria-pressed="false"><span class="thumb"><img src="posters/g.jpg" alt="" decoding="async"></span><b>Borders? Gone.</b><span class="sub">International payments</span></button>
+    <button type="button" class="film" data-film="f" aria-pressed="false"><span class="thumb"><img src="posters/f.jpg" alt="" decoding="async" loading="lazy"></span><b>Day one starts now</b><span class="sub">Account opening · IBAN in 24 h</span></button>
+    <button type="button" class="film" data-film="a" aria-pressed="false"><span class="thumb"><img src="posters/a.jpg" alt="" decoding="async" loading="lazy"></span><b>Sunday, 11 pm</b><span class="sub">Finom AI · paperwork</span></button>
+    <button type="button" class="film" data-film="b" aria-pressed="false"><span class="thumb"><img src="posters/b.jpg" alt="" decoding="async" loading="lazy"></span><b>Paperwork doesn&#39;t pay</b><span class="sub">Finom AI · account opening</span></button>
+  </nav>
+  <section class="studio">
+    <div class="screen"><div class="stage loading" id="stage"><video id="va" muted playsinline loop preload="auto" disableremoteplayback></video><video id="vb" muted playsinline loop preload="auto" disableremoteplayback></video><div class="spin"></div></div>
+      <div class="bar"><button type="button" id="replay">Play from start</button><span class="prog" aria-hidden="true"><i id="prog"></i></span><span id="cap"></span></div></div>
+    <div class="panel">
+      <div><p class="topic" id="topic"></p><h2 id="title"></h2><p class="idea" id="idea"></p></div>
+      <div class="ctl"><label>Format</label><div class="chips" data-k="f"><button type="button" data-v="9x16" aria-pressed="true">9:16<small>Reels · Stories · TikTok</small></button><button type="button" data-v="4x5" aria-pressed="false">4:5<small>Feed</small></button><button type="button" data-v="1x1" aria-pressed="false">1:1<small>Post</small></button><button type="button" data-v="16x9" aria-pressed="false">16:9<small>YouTube · web</small></button></div></div>
+      <div class="ctl"><label>Language</label><div class="chips" data-k="l"><button type="button" data-v="en" aria-pressed="true">English</button><button type="button" data-v="de" aria-pressed="false">Deutsch</button><button type="button" data-v="fr" aria-pressed="false">Français</button><button type="button" data-v="it" aria-pressed="false">Italiano</button><button type="button" data-v="es" aria-pressed="false">Español</button></div></div>
+      <div class="ctl"><label>Hook</label><div class="chips lines" data-k="h"></div></div>
+      <div class="ctl"><label>Call to action</label><div class="chips lines" data-k="c"></div></div>
+    </div>
+  </section>
+  <section class="facts" aria-label="What is inside">
+    <div><b>6</b><span>films</span></div>
+    <div><b>4</b><span>formats: 9:16, 4:5, 1:1, 16:9</span></div>
+    <div><b>5</b><span>languages: EN DE FR IT ES</span></div>
+    <div><b>3×3</b><span>hooks × calls to action</span></div>
+    <div><b class="p">1,080</b><span>finished 12-second ads</span></div>
+  </section>
+  <footer><span>Toggle Concepts · concepts.toggle.studio</span><span>Demo for discussion, not published. Finom name, logo and brand assets belong to Finom.</span></footer>
+</div>
+<script>
+const DATA={"j":{"title":"Cards on the table","topic":"Cards · up to 3% cashback","idea":"Finom's real cards in studio light: holographic pink, white and black metal. Nothing hidden in the fine print. Your move.","poster":4,"hooks":[{"en":"Cards on the table.","de":"Karten auf den Tisch.","fr":"Cartes sur table.","it":"Carte in tavola.","es":"Cartas sobre la mesa."},{"en":"Pick your card.","de":"Wählen Sie Ihre Karte.","fr":"Choisissez la vôtre.","it":"Quale carta scegli?","es":"Elige tu tarjeta."},{"en":"Your card is boring.","de":"Langweilige Karte?","fr":"Adieu, carte terne.","it":"Carta noiosa?","es":"¿Tarjeta aburrida?"}],"ctas":[{"en":"Get started","de":"Jetzt starten","fr":"Commencez maintenant","it":"Inizia ora","es":"Empieza ya"},{"en":"Open account","de":"Konto eröffnen","fr":"Ouvrir un compte","it":"Apri conto","es":"Abrir cuenta"},{"en":"Claim yours","de":"Karte sichern","fr":"Choisir ma carte","it":"Richiedila ora","es":"Pídela ya"}]},"k":{"title":"Everything, one app","topic":"Payments · cashback · invoices · safety","idea":"Finom's own glass 3D icons, one proof per beat: 150+ countries, up to 3% cashback, Finom AI paperwork, funds safeguarded with BNP Paribas.","poster":4,"hooks":[{"en":"Too many apps?","de":"Zu viele Apps?","fr":"Trop d’apps ?","it":"Troppe app?","es":"¿Demasiadas apps?"},{"en":"Business, sorted.","de":"Alles geregelt.","fr":"Tout est réglé.","it":"Tutto in ordine.","es":"Todo en orden."},{"en":"Delete your apps.","de":"Lösch deine Apps.","fr":"Virez vos apps.","it":"Cancella le app.","es":"Borra tus apps."}],"ctas":[{"en":"Get started","de":"Starte jetzt","fr":"Commencer maintenant","it":"Inizia ora","es":"Empieza ya"},{"en":"Start today","de":"Starte heute","fr":"Démarrez aujourd’hui","it":"Inizia oggi","es":"Empieza hoy"},{"en":"Try Finom","de":"Teste Finom","fr":"Essayez Finom","it":"Prova Finom","es":"Prueba Finom"}]},"g":{"title":"Borders? Gone.","topic":"International payments","idea":"Client in Paris, supplier in Milan. A hand peels the borders off the map while the payments go through.","poster":5,"hooks":[{"en":"Client in Paris.","de":"Kunde in Paris.","fr":"Client à Berlin.","it":"Cliente a Parigi.","es":"Cliente en París."},{"en":"A client abroad?","de":"Kunde im Ausland?","fr":"Un client à l'étranger ?","it":"Un cliente all'estero?","es":"¿Cliente extranjero?"},{"en":"Delete the borders.","de":"Grenzen löschen.","fr":"Effacez les frontières.","it":"Cancella i confini.","es":"Borra las fronteras."}],"ctas":[{"en":"Get started","de":"Starte jetzt","fr":"Commencer","it":"Inizia ora","es":"Empieza ya"},{"en":"Open your account","de":"Eröffne dein Konto","fr":"Ouvrez votre compte","it":"Apri il tuo conto","es":"Abre tu cuenta"},{"en":"Pay 150+ countries","de":"Zahle in 150+ Länder","fr":"Payez dans 150+ pays","it":"Paga in 150+ paesi","es":"Paga en 150+ países"}]},"f":{"title":"Day one starts now","topic":"Account opening · IBAN in 24 h","idea":"A giant numeral one opens like a door and Finom pink floods the floor. Open for business.","poster":6,"hooks":[{"en":"Day one starts now.","de":"Tag eins beginnt jetzt.","fr":"Jour J : aujourd’hui.","it":"Giorno uno: adesso.","es":"Día uno: ahora."},{"en":"Start your business today.","de":"Heute gründen, heute los.","fr":"Lancez-vous aujourd’hui.","it":"La tua attività, da oggi.","es":"Empieza tu negocio hoy."},{"en":"Day one. Zero waiting.","de":"Tag eins. Null Warten.","fr":"Jour J. Zéro attente.","it":"Giorno uno. Zero attese.","es":"Día uno. Cero esperas."}],"ctas":[{"en":"Get started","de":"Jetzt starten","fr":"Commencer","it":"Inizia ora","es":"Empieza ya"},{"en":"Open your account","de":"Konto eröffnen","fr":"Ouvrir un compte","it":"Apri il conto","es":"Abre tu cuenta"},{"en":"Start day one","de":"Tag eins starten","fr":"Lancer le jour J","it":"Inizia il giorno uno","es":"Empieza el día uno"}]},"a":{"title":"Sunday, 11 pm","topic":"Finom AI · paperwork","idea":"Receipts pour in on a Sunday night. Finom AI sorts them, and Sunday is yours again.","poster":5,"hooks":[{"en":"Sunday, 11pm. Receipts.","de":"Sonntag, 23:00. Belege.","fr":"Dimanche, 23h. Reçus.","it":"Domenica, 23:00. Ricevute.","es":"Domingo, 23:00. Recibos."},{"en":"Still doing receipts?","de":"Noch Belege sortieren?","fr":"Encore des reçus ?","it":"Ancora scontrini?","es":"¿Otra vez recibos?"},{"en":"Fire your paperwork.","de":"Kündige den Papierkram.","fr":"Virez la paperasse.","it":"Licenzia le scartoffie.","es":"Despide al papeleo."}],"ctas":[{"en":"Get started","de":"Jetzt starten","fr":"Commencer","it":"Inizia ora","es":"Empieza ya"},{"en":"Open your account","de":"Eröffne dein Konto","fr":"Ouvrez votre compte","it":"Apri il tuo conto","es":"Abre tu cuenta"},{"en":"Sign up now","de":"Registriere dich","fr":"Inscrivez-vous","it":"Iscriviti ora","es":"Regístrate ya"}]},"b":{"title":"Paperwork doesn't pay","topic":"Finom AI · account opening","idea":"The paperwork stack lifts away under the spotlight and a glass paper plane takes off. Open today, IBAN tomorrow.","poster":5,"hooks":[{"en":"Paperwork doesn't pay.","de":"Bürokram bringt kein Geld.","fr":"La paperasse ne paie pas.","it":"Le scartoffie non pagano.","es":"El papeleo no paga."},{"en":"Too much paperwork?","de":"Zu viel Papierkram?","fr":"Trop de paperasse ?","it":"Troppe scartoffie?","es":"¿Demasiado papeleo?"},{"en":"Fire your paperwork.","de":"Feuer deinen Papierkram.","fr":"Virez la paperasse.","it":"Licenzia le scartoffie.","es":"Despide al papeleo."}],"ctas":[{"en":"Get started","de":"Starte jetzt","fr":"Commencez maintenant","it":"Inizia ora","es":"Empieza ya"},{"en":"Start today","de":"Starte heute","fr":"Démarrez aujourd'hui","it":"Inizia oggi","es":"Empieza hoy"},{"en":"Ditch the paperwork","de":"Vergiss den Papierkram","fr":"Oubliez la paperasse","it":"Molla le scartoffie","es":"Olvida el papeleo"}]}};
+const PL={"j-9x16-en":"p/j-9x16.mp4","j-9x16-de":"p/j-9x16.mp4","j-9x16-fr":"p/j-9x16.mp4","j-9x16-it":"p/j-9x16.mp4","j-9x16-es":"p/j-9x16.mp4","j-4x5-en":"p/j-4x5.mp4","j-4x5-de":"p/j-4x5.mp4","j-4x5-fr":"p/j-4x5.mp4","j-4x5-it":"p/j-4x5.mp4","j-4x5-es":"p/j-4x5-es.mp4","j-1x1-en":"p/j-1x1.mp4","j-1x1-de":"p/j-1x1-de.mp4","j-1x1-fr":"p/j-1x1.mp4","j-1x1-it":"p/j-1x1.mp4","j-1x1-es":"p/j-1x1-es.mp4","j-16x9-en":"p/j-16x9.mp4","j-16x9-de":"p/j-16x9-de.mp4","j-16x9-fr":"p/j-16x9-fr.mp4","j-16x9-it":"p/j-16x9-it.mp4","j-16x9-es":"p/j-16x9-es.mp4","k-9x16-en":"p/k-9x16.mp4","k-9x16-de":"p/k-9x16.mp4","k-9x16-fr":"p/k-9x16.mp4","k-9x16-it":"p/k-9x16.mp4","k-9x16-es":"p/k-9x16.mp4","k-4x5-en":"p/k-4x5.mp4","k-4x5-de":"p/k-4x5.mp4","k-4x5-fr":"p/k-4x5.mp4","k-4x5-it":"p/k-4x5.mp4","k-4x5-es":"p/k-4x5.mp4","k-1x1-en":"p/k-1x1.mp4","k-1x1-de":"p/k-1x1.mp4","k-1x1-fr":"p/k-1x1.mp4","k-1x1-it":"p/k-1x1.mp4","k-1x1-es":"p/k-1x1.mp4","k-16x9-en":"p/k-16x9.mp4","k-16x9-de":"p/k-16x9.mp4","k-16x9-fr":"p/k-16x9.mp4","k-16x9-it":"p/k-16x9.mp4","k-16x9-es":"p/k-16x9.mp4","g-9x16-en":"p/g-9x16.mp4","g-9x16-de":"p/g-9x16.mp4","g-9x16-fr":"p/g-9x16.mp4","g-9x16-it":"p/g-9x16.mp4","g-9x16-es":"p/g-9x16.mp4","g-4x5-en":"p/g-4x5.mp4","g-4x5-de":"p/g-4x5.mp4","g-4x5-fr":"p/g-4x5.mp4","g-4x5-it":"p/g-4x5.mp4","g-4x5-es":"p/g-4x5.mp4","g-1x1-en":"p/g-1x1.mp4","g-1x1-de":"p/g-1x1.mp4","g-1x1-fr":"p/g-1x1.mp4","g-1x1-it":"p/g-1x1.mp4","g-1x1-es":"p/g-1x1.mp4","g-16x9-en":"p/g-16x9.mp4","g-16x9-de":"p/g-16x9.mp4","g-16x9-fr":"p/g-16x9.mp4","g-16x9-it":"p/g-16x9-it.mp4","g-16x9-es":"p/g-16x9.mp4","f-9x16-en":"p/f-9x16.mp4","f-9x16-de":"p/f-9x16-de.mp4","f-9x16-fr":"p/f-9x16.mp4","f-9x16-it":"p/f-9x16.mp4","f-9x16-es":"p/f-9x16.mp4","f-4x5-en":"p/f-4x5.mp4","f-4x5-de":"p/f-4x5-de.mp4","f-4x5-fr":"p/f-4x5-fr.mp4","f-4x5-it":"p/f-4x5.mp4","f-4x5-es":"p/f-4x5-es.mp4","f-1x1-en":"p/f-1x1.mp4","f-1x1-de":"p/f-1x1-de.mp4","f-1x1-fr":"p/f-1x1.mp4","f-1x1-it":"p/f-1x1.mp4","f-1x1-es":"p/f-1x1.mp4","f-16x9-en":"p/f-16x9.mp4","f-16x9-de":"p/f-16x9-de.mp4","f-16x9-fr":"p/f-16x9.mp4","f-16x9-it":"p/f-16x9-it.mp4","f-16x9-es":"p/f-16x9.mp4","a-9x16-en":"p/a-9x16.mp4","a-9x16-de":"p/a-9x16.mp4","a-9x16-fr":"p/a-9x16.mp4","a-9x16-it":"p/a-9x16.mp4","a-9x16-es":"p/a-9x16.mp4","a-4x5-en":"p/a-4x5.mp4","a-4x5-de":"p/a-4x5.mp4","a-4x5-fr":"p/a-4x5.mp4","a-4x5-it":"p/a-4x5.mp4","a-4x5-es":"p/a-4x5.mp4","a-1x1-en":"p/a-1x1.mp4","a-1x1-de":"p/a-1x1.mp4","a-1x1-fr":"p/a-1x1.mp4","a-1x1-it":"p/a-1x1.mp4","a-1x1-es":"p/a-1x1.mp4","a-16x9-en":"p/a-16x9.mp4","a-16x9-de":"p/a-16x9.mp4","a-16x9-fr":"p/a-16x9.mp4","a-16x9-it":"p/a-16x9.mp4","a-16x9-es":"p/a-16x9.mp4","b-9x16-en":"p/b-9x16.mp4","b-9x16-de":"p/b-9x16-de.mp4","b-9x16-fr":"p/b-9x16.mp4","b-9x16-it":"p/b-9x16-it.mp4","b-9x16-es":"p/b-9x16-es.mp4","b-4x5-en":"p/b-4x5.mp4","b-4x5-de":"p/b-4x5-de.mp4","b-4x5-fr":"p/b-4x5-fr.mp4","b-4x5-it":"p/b-4x5-it.mp4","b-4x5-es":"p/b-4x5-es.mp4","b-1x1-en":"p/b-1x1.mp4","b-1x1-de":"p/b-1x1.mp4","b-1x1-fr":"p/b-1x1.mp4","b-1x1-it":"p/b-1x1.mp4","b-1x1-es":"p/b-1x1.mp4","b-16x9-en":"p/b-16x9.mp4","b-16x9-de":"p/b-16x9.mp4","b-16x9-fr":"p/b-16x9.mp4","b-16x9-it":"p/b-16x9.mp4","b-16x9-es":"p/b-16x9.mp4"};
+const DIMS={"9x16":[1080,1920],"4x5":[1080,1350],"1x1":[1080,1080],"16x9":[1920,1080]};
+const S={film:"j",f:'9x16',l:'en',h:1,c:1};
+const $=s=>document.querySelector(s),stage=$('#stage'),screenBox=$('.screen'),V=[$('#va'),$('#vb')];
+const NARROW=matchMedia('(max-width:900px)'),SAVE=!!(navigator.connection&&navigator.connection.saveData);
+const pkey=s=>s.film+'-'+s.f+'-'+s.l, page=s=>(s.h===1&&s.c===1)?'index':'h'+s.h+'c'+s.c, lkey=s=>s.film+'/'+page(s)+'|'+s.f+'|'+s.l;
+// ---- plates: whole files in memory (blob), two downloads at a time, newest wish first
+const blobs=new Map(),q=[];let active=0;
+function plate(k,front){const e0=blobs.get(k);if(e0)return e0.p;const u=PL[k];let res;const e={p:new Promise(r=>res=r)};
+ e.go=()=>{active++;fetch(u).then(r=>r.ok?r.blob():Promise.reject()).then(b=>res(URL.createObjectURL(b)),()=>res(u)).finally(()=>{active--;pump();});};
+ blobs.set(k,e);front?q.unshift(e):q.push(e);pump();return e.p;}
+function pump(){while(active<2&&q.length)q.shift().go();}
+// ---- text layers: the film's own page, text only, transparent; a small pool of ready ones
+const pool=new Map(),POOL=NARROW.matches?4:9;
+function layer(s){const k=lkey(s);let L=pool.get(k);if(L){L.used=performance.now();return L;}
+ const fr=document.createElement('iframe');fr.className='layer';fr.setAttribute('aria-hidden','true');fr.tabIndex=-1;fr.setAttribute('allowtransparency','true');
+ const d=DIMS[s.f];fr.style.width=d[0]+'px';fr.style.height=d[1]+'px';place(fr,s.f);
+ L={k,fr,f:s.f,ready:false,used:performance.now(),waiters:[]};pool.set(k,L);
+ fr.src='films/'+s.film+'/'+page(s)+'.html#f='+s.f+'&l='+s.l+'&d=12&paused=1&t=0&mode=layer&pr=0.05';stage.appendChild(fr);trimPool();return L;}
+addEventListener('message',e=>{const m=e.data;if(!m||m.type!=='forma:time')return;for(const L of pool.values())if(L.fr.contentWindow===e.source&&!L.ready){L.ready=true;L.waiters.splice(0).forEach(f=>f());}});
+const ready=L=>L.ready?Promise.resolve():new Promise(r=>L.waiters.push(r));
+function trimPool(){if(pool.size<=POOL)return;const old=[...pool.values()].filter(x=>x!==curL&&x!==wantL).sort((a,b)=>a.used-b.used);while(pool.size>POOL&&old.length){const x=old.shift();pool.delete(x.k);x.fr.remove();}}
+function fitBox(f){const d=DIMS[f],cw=screenBox.clientWidth-(innerWidth<520?28:44);
+ const mh=NARROW.matches?(innerWidth>innerHeight?innerHeight*.8:innerHeight*.52):Math.max(300,Math.min(innerHeight*0.76,900));return Math.min(cw/d[0],mh/d[1]);}
+function place(fr,f){const d=DIMS[f],k=fitBox(f);fr.style.transform='translate(-50%,-50%) scale('+k+')';}
+function sizeStage(f){const d=DIMS[f],k=fitBox(f);stage.style.width=Math.round(d[0]*k)+'px';stage.style.height=Math.round(d[1]*k)+'px';for(const L of pool.values())place(L.fr,L.f);}
+function caption(){$('#cap').textContent=S.f.replace('x',':')+' · 12 s';}
+let curV=V[0],curL=null,wantL=null,gen=0,visible=true,tNow=0;
+const once=(v,ev)=>new Promise(r=>v.addEventListener(ev,r,{once:true}));
+async function loadSeek(v,u,t){if(v.src!==u){v.src=u;await once(v,'loadedmetadata');}if(Math.abs(v.currentTime-t)>.02){v.currentTime=t;await once(v,'seeked');}}
+// direct call when same-origin (hosted); a seek message when opened from disk (file:// pages are cross-origin to each other)
+const draw=(L,t)=>{try{L.fr.contentWindow.renderFrame(t);}catch(e){try{L.fr.contentWindow.postMessage({type:'forma:seek',t},'*');}catch(_){}}};
+// the plate's clock drives the text layer: every presented video frame redraws the layer at that frame's time
+function clock(v,my){if(!v.requestVideoFrameCallback){const f=()=>{if(my!==gen||v!==curV)return;tNow=v.currentTime;if(curL)draw(curL,tNow);requestAnimationFrame(f);};return f();}
+ v.requestVideoFrameCallback((now,m)=>{if(my!==gen||v!==curV)return;tNow=m.mediaTime;if(curL)draw(curL,tNow);clock(v,my);});}
+async function show(mode){const my=++gen;sizeStage(S.f);caption();
+ const slow=setTimeout(()=>{if(my===gen)stage.classList.add('loading');},250);
+ const t=mode==='keep'?tNow:mode==='end'?8.4:0;
+ const L=layer({...S});wantL=L;const pk=pkey(S);const u=await plate(pk,true);if(my!==gen)return;
+ const nv=(curV.src&&curV.dataset.k===pk)?curV:V.find(x=>x!==curV);
+ await Promise.all([ready(L),nv===curV?(curV.currentTime=t,once(curV,'seeked')):loadSeek(nv,u,t)]);if(my!==gen)return;
+ nv.dataset.k=pk;draw(L,t);
+ if(visible)await nv.play().catch(()=>{});
+ await new Promise(r=>requestAnimationFrame(()=>r()));if(my!==gen)return;
+ clearTimeout(slow);stage.classList.remove('loading');stage.style.backgroundImage='none';
+ nv.classList.add('on');if(nv!==curV){curV.classList.remove('on');curV.pause();}
+ L.fr.classList.add('on');if(curL&&curL!==L)curL.fr.classList.remove('on');
+ curV=nv;curL=L;wantL=null;tNow=t;clock(curV,my);neighbours();prewarm(my);}
+// While the ad plays, get the next likely text layers ready one at a time: other hooks, CTAs, languages, formats.
+function prewarm(my){if(SAVE)return;const b={...S},c=[];
+ for(let h=1;h<=3;h++)c.push({...b,h});for(let k=1;k<=3;k++)c.push({...b,c:k});
+
+ const next=c.find(x=>!pool.has(lkey(x)));if(!next||pool.size>=POOL)return;
+ setTimeout(()=>{if(my!==gen)return;const L=layer(next);ready(L).then(()=>{if(my===gen)prewarm(my);});},pool.size<2?2500:900);}
+function neighbours(){if(SAVE)return;const b={...S};for(const f of Object.keys(DIMS))plate(pkey({...b,f}));
+ if(NARROW.matches)return;for(const l of ['en','de','fr','it','es'])plate(pkey({...b,l}));for(const k of Object.keys(DATA))if(k!==b.film)plate(pkey({...b,film:k}));}
+const prog=$('#prog');(function tick(){if(curV.duration&&visible)prog.style.transform='scaleX('+Math.min(1,curV.currentTime/curV.duration)+')';requestAnimationFrame(tick);})();
+function lines(k){const g=document.querySelector('.chips[data-k="'+k+'"]'),arr=DATA[S.film][k==='h'?'hooks':'ctas'];
+ g.innerHTML=arr.map((x,i)=>'<button type="button" data-v="'+(i+1)+'" aria-pressed="'+(S[k]===i+1)+'">'+String(x[S.l]||x.en).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))+'</button>').join('');}
+function chips(){document.querySelectorAll('.chips[data-k]').forEach(g=>{const k=g.dataset.k;g.querySelectorAll('button').forEach(b=>{const v=(k==='h'||k==='c')?+b.dataset.v:b.dataset.v;b.setAttribute('aria-pressed',String(S[k]===v));});});}
+function info(){const f=DATA[S.film];$('#title').textContent=f.title;$('#topic').textContent=f.topic;$('#idea').textContent=f.idea;lines('h');lines('c');chips();}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.id==='replay'){show('start');return;}
+ if(b.classList.contains('film')){if(b.dataset.film===S.film)return;document.querySelectorAll('.film').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+  Object.assign(S,{film:b.dataset.film,h:1,c:1});info();show('start');if(NARROW.matches)screenBox.scrollIntoView({behavior:'smooth',block:'start'});return;}
+ const g=b.closest('.chips');if(!g)return;const k=g.dataset.k,v=(k==='h'||k==='c')?+b.dataset.v:b.dataset.v;if(S[k]===v)return;
+ S[k]=v;info();show(k==='h'?'start':k==='c'?'end':'keep');});
+// hover or touch: get the target's text layer and plate ready before the click lands
+const warmFrom=e=>{const b=e.target.closest&&e.target.closest('button');if(!b)return;let s=null;
+ if(b.classList.contains('film'))s={...S,film:b.dataset.film,h:1,c:1};else{const g=b.closest('.chips');if(!g)return;const k=g.dataset.k;s={...S,[k]:(k==='h'||k==='c')?+b.dataset.v:b.dataset.v};}
+ plate(pkey(s));layer(s);};
+document.addEventListener('pointerover',warmFrom,{passive:true});document.addEventListener('touchstart',warmFrom,{passive:true});
+const setVisible=v=>{if(v===visible)return;visible=v;v?curV.play().catch(()=>{}):curV.pause();};
+new IntersectionObserver(es=>setVisible(es[0].isIntersecting&&!document.hidden),{threshold:.15}).observe(stage);
+document.addEventListener('visibilitychange',()=>setVisible(!document.hidden));
+let rz=0;addEventListener('resize',()=>{cancelAnimationFrame(rz);rz=requestAnimationFrame(()=>sizeStage(S.f));});
+stage.style.backgroundImage='url(posters/'+S.film+'.jpg)';
+info();show('start');
+window.__S=S;window.__t=()=>tNow;window.__cur=()=>curV;
+</script>
+</body></html>

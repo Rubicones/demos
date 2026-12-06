@@ -1,0 +1,1296 @@
+<!DOCTYPE html>
+<html>
+<head><script>(function(){var q=new URLSearchParams((location.search||'')+'&'+location.hash.slice(1)),m=q.get('mode');if(!m)return;
+var C={"plate":["#world"],"off":["#world"]};window.__labMode=m;
+if(location.protocol==='file:'){Object.defineProperty(HTMLImageElement.prototype,'crossOrigin',{set:function(){},get:function(){return null},configurable:true});Object.defineProperty(HTMLMediaElement.prototype,'crossOrigin',{set:function(){},get:function(){return null},configurable:true});var sa=Element.prototype.setAttribute;Element.prototype.setAttribute=function(n,v){if(String(n).toLowerCase()==='crossorigin')return;return sa.call(this,n,v)};var unc=function(){[].forEach.call(document.querySelectorAll('[crossorigin]'),function(e){e.removeAttribute('crossorigin')})};document.addEventListener('DOMContentLoaded',unc);new MutationObserver(unc).observe(document.documentElement,{childList:true,subtree:true});}var st=document.createElement('style');
+st.textContent='.lab-off{opacity:0!important}'+(m==='layer'?'html,body,#stage,#frame{background:transparent!important}':'');document.head.appendChild(st);
+function isPlate(el){return C.plate.some(function(s){return el.matches(s)})}
+function mark(){if(m==='plate'){var p=document.querySelector(C.plate[0]);if(!p)return;var par=p.parentElement;
+  [].forEach.call(par.children,function(ch){if(!isPlate(ch)&&ch.tagName!=='SCRIPT'&&ch.tagName!=='STYLE')ch.classList.add('lab-off')});
+  (C.plateOff||[]).forEach(function(s){[].forEach.call(document.querySelectorAll(s),function(e){e.classList.add('lab-off')})});}
+ else{C.off.forEach(function(s){[].forEach.call(document.querySelectorAll(s),function(e){e.classList.add('lab-off')})});}}
+document.addEventListener('DOMContentLoaded',function(){mark();new MutationObserver(mark).observe(document.body,{childList:true,subtree:true});
+ if(m==='layer'){var t=setInterval(function(){if(window.FORMA){window.FORMA.syncVideo=function(v){if(v&&!v.paused)v.pause()};}},50);setTimeout(function(){clearInterval(t)},20000);
+  var d=Object.getOwnPropertyDescriptor(HTMLMediaElement.prototype,'play');HTMLMediaElement.prototype.play=function(){return Promise.resolve()};}});})();</script><script>try{Object.defineProperty(window,'devicePixelRatio',{get:()=>1,configurable:true})}catch(e){}</script><script>(function(){try{var q=new URLSearchParams((location.search||'')+'&'+location.hash.slice(1));var pr=Number(q.get('pr'))||1;var tier=pr<=.6?'.half':pr<.95?'.m':'';var LAYER=/(^|[&#?])mode=layer/.test(location.search+'&'+location.hash);
+var B=null;try{B=parent.__labBlobs||null}catch(e){}
+var fix=function(u){if(LAYER&&typeof u==='string'&&/\.mp4($|[?#])/.test(u))return new URL('../../blank.mp4',location.href).href;if(typeof u!=='string'||!/\.mp4($|[?#])/.test(u)||/\.(half|m)\.mp4/.test(u)||/^blob:/.test(u))return u;var t=u.replace(/\.mp4/,tier+'.mp4');if(B){var abs=new URL(t,location.href).href;if(B[abs])return B[abs];}return t};
+var d=Object.getOwnPropertyDescriptor(HTMLMediaElement.prototype,'src');Object.defineProperty(HTMLMediaElement.prototype,'src',{get:function(){return d.get.call(this)},set:function(u){d.set.call(this,fix(u))},configurable:true});
+var sa=Element.prototype.setAttribute;Element.prototype.setAttribute=function(n,v){if(n==='src'&&(this.tagName==='VIDEO'||this.tagName==='SOURCE'))v=fix(v);return sa.call(this,n,v)};
+new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.tagName==='VIDEO'||n.tagName==='SOURCE'){var a=n.getAttribute('src');if(a&&fix(a)!==a)sa.call(n,'src',fix(a));}})})}).observe(document.documentElement,{childList:true,subtree:true});}catch(e){}})();</script><script>(function(){var h=location.hash.slice(1);if(h){try{history.replaceState(null,'',location.pathname+'?'+h)}catch(e){}}})();</script><script>(function runtimeV2(resolveFn, data) {
+  const params = new URLSearchParams(location.search);
+  const state = resolveFn(params, data);
+  const short = state.short, long = state.long, safe = state.safe;
+  const root = document.documentElement;
+  root.lang = state.lang;
+  root.dir = state.dir;
+  root.dataset.format = state.format;
+  root.dataset.orientation = state.orientation;
+  root.dataset.kind = state.kind;
+  root.dataset.stage = state.stage;
+  root.dataset.lang = state.lang;
+  const vars = {
+    '--w': state.width + 'px',
+    '--h': state.height + 'px',
+    '--s': short / 100 + 'px',
+    '--l': long / 100 + 'px',
+    '--safe-top': safe.top + 'px',
+    '--safe-bottom': safe.bottom + 'px',
+    '--safe-left': safe.left + 'px',
+    '--safe-right': safe.right + 'px',
+  };
+  for (const [k, v] of Object.entries(vars)) root.style.setProperty(k, v);
+  // The page runs in an opaque sandbox origin: a picture or clip loaded without CORS taints any canvas or WebGL that
+  // reads it (empty 3D, green keying). Everything the creative makes in code asks for CORS; the server allows it.
+  const NativeImage = window.Image;
+  if (typeof NativeImage === 'function') {
+    window.Image = function Image(w, h) { const img = new NativeImage(w, h); img.crossOrigin = 'anonymous'; return img; };
+    window.Image.prototype = NativeImage.prototype;
+  }
+  if (typeof Document !== 'undefined' && Document.prototype?.createElement) {
+    const createElement = Document.prototype.createElement;
+    Document.prototype.createElement = function (name, options) {
+      const el = createElement.call(this, name, options);
+      if (/^(img|video|audio)$/i.test(String(name))) el.crossOrigin = 'anonymous';
+      return el;
+    };
+  }
+  // Pixel density for WebGL and canvas: ?pr= when Forma asks; otherwise 2 on a real GPU (smooth edges), 1 on the
+  // software renderer of headless review (four times fewer pixels), and never past 4096 px on the long side.
+  let pixelRatio = null;
+  const findPixelRatio = () => {
+    const asked = Number(params.get('pr'));
+    let pr = asked > 0 ? asked : 2;
+    if (!(asked > 0)) {
+      try {
+        const gl = document.createElement('canvas').getContext('webgl');
+        const info = gl && gl.getExtension('WEBGL_debug_renderer_info');
+        const name = info ? String(gl.getParameter(info.UNMASKED_RENDERER_WEBGL)) : '';
+        if (!gl || /swiftshader|llvmpipe|software/i.test(name)) pr = 1;
+        gl?.getExtension('WEBGL_lose_context')?.loseContext();
+      } catch { pr = 1; }
+    }
+    return Math.max(1, Math.min(pr, 4096 / Math.max(state.width, state.height)));
+  };
+  const setups = [];
+  const pendingScreens = [];
+  // ---- screens in clips: FORMA.screen(video, ui, {offset}) ----
+  // Normal: the clip baked with this interface for this language plays instead (assets/screens/<rev>.json lists them).
+  // No bake: the interface is pinned live to the track (<clip>.track.json), without occlusion, and the console says so.
+  // ?bake=<clip>: Forma's bake renders only that interface, flat, frame by frame (FORMA._bakeFrame). ?bake=list lists them.
+  // ?debug=track: the track's corners are drawn over the clip.
+  const bakeParam = params.get('bake'), debugTrack = params.get('debug') === 'track';
+  const clipKey = src => String(src || '').split(/[?#]/)[0].replace(/^\.\//, '').replace(/^.*\/p\/[^/]+\//, '');
+  const revName = (String(location.pathname || '').split('/').pop() || '').replace(/\.html$/, '');
+  let manifest = null;
+  const loadManifest = () => manifest || (manifest = fetch('assets/screens/' + encodeURIComponent(revName) + '.json', {cache: 'no-store'})
+    .then(r => (r.ok ? r.json() : {})).catch(() => ({})));
+  const screens = [];
+  const screenOf = new Map();   // video → screen
+  // Maps a point in a picture's own pixels to CSS px in its offsetParent, honouring object-fit and object-position.
+  const mapper = (el, nw, nh) => {
+    const bw = el.clientWidth, bh = el.clientHeight, cs = getComputedStyle(el), fit = cs.objectFit;
+    let sx = bw / nw, sy = bh / nh;
+    if (fit === 'cover') sx = sy = Math.max(bw / nw, bh / nh);
+    else if (fit === 'contain' || fit === 'scale-down') sx = sy = Math.min(bw / nw, bh / nh);
+    else if (fit === 'none') sx = sy = 1;
+    const pos = cs.objectPosition.split(' ');
+    const frac = (v, free) => v.endsWith('%') ? parseFloat(v) / 100 * free : v.endsWith('px') ? parseFloat(v) : free / 2;
+    const ox = frac(pos[0] || '50%', bw - nw * sx), oy = frac(pos[1] || pos[0] || '50%', bh - nh * sy);
+    return ([x, y]) => [el.offsetLeft + ox + x * sx, el.offsetTop + oy + y * sy];
+  };
+  const quadAt = (track, t) => {
+    const f = track.frames, x = Math.max(0, Math.min(f.length - 1, t * track.source.fps)), i = Math.floor(x), j = Math.min(f.length - 1, i + 1), k = x - i;
+    const a = f[i], b = f[j];
+    if (!a.q && !b.q) return null;
+    if (!a.q || !b.q) { const c = a.q ? a : b; return {q: c.q, v: c.v}; }
+    return {q: a.q.map((p, n) => [p[0] + (b.q[n][0] - p[0]) * k, p[1] + (b.q[n][1] - p[1]) * k]), v: a.v + (b.v - a.v) * k};
+  };
+  const drawScreen = (sc, clipTime) => {
+    if (!sc.track) return;
+    const at = quadAt(sc.track, clipTime);
+    const map = mapper(sc.video, sc.track.source.width, sc.track.source.height);
+    if (sc.mode === 'live') {
+      if (!at || at.v <= 0.01) { sc.ui.style.opacity = '0'; }
+      else {
+        const [tl, tr, br, bl] = at.q.map(map);
+        window.FORMA.pin(sc.ui, {tl, tr, br, bl});
+        sc.ui.style.opacity = String(at.v);
+      }
+    }
+    if (sc.overlay) {
+      const poly = sc.overlay.firstChild;
+      poly.setAttribute('points', at ? at.q.map(map).map(p => p.join(',')).join(' ') : '');
+      poly.setAttribute('stroke', at && at.v > 0.5 ? '#ff00d4' : '#ffb000');
+    }
+  };
+  window.FORMA = {
+    ...state,
+    get pixelRatio() { if (pixelRatio === null) pixelRatio = findPixelRatio(); return pixelRatio; },
+    get screens() { return screens.map(sc => ({clip: sc.clip, size: sc.size, offset: sc.offset, mode: sc.mode, surface: sc.surface})); },
+    // Puts an interface on the green screen inside a clip. Call it in FORMA.setup with the <video> and the element
+    // that holds the interface (data-forma-screen, data-size="1440x900": the screen's own pixels). offset: when the
+    // clip starts on the timeline, as in FORMA.syncVideo. Keep calling FORMA.syncVideo(video, t, offset) every frame.
+    // surface: 'screen' (a display: lit, the clear parts dark) or 'print' (paper, a sign, packaging, an imprint: the
+    // clear parts take the material around it and the interface lands as ink).
+    screen(video, ui, {offset = 0, surface = 'screen'} = {}) {
+      if (!video || !ui) { console.error('FORMA.screen: needs the <video> and the interface element'); return Promise.resolve(null); }
+      const clip = clipKey(video.getAttribute('src') || video.currentSrc);
+      const [w, h] = String(ui.dataset.size || '1280x800').split('x').map(Number);
+      const sc = {video, ui, clip, offset: Number(offset) || 0, size: [w > 0 ? w : 1280, h > 0 ? h : 800], surface: surface === 'print' ? 'print' : 'screen', mode: 'pending', track: null, overlay: null};
+      screens.push(sc);
+      screenOf.set(video, sc);
+      ui.dataset.formaScreen = ui.dataset.formaScreen || clip;
+      if (bakeParam) {
+        sc.mode = 'bake';
+        if (bakeParam === clip) {
+          ui.setAttribute('data-forma-baking', '');
+          document.documentElement.classList.add('forma-bake');
+          const css = document.createElement('style');
+          css.textContent = 'html.forma-bake,html.forma-bake body{background:transparent!important}html.forma-bake body *{visibility:hidden!important;animation-play-state:paused!important}'
+            + 'html.forma-bake [data-forma-baking],html.forma-bake [data-forma-baking] *{visibility:visible!important}'
+            // a parent that fades, moves or clips the interface on the timeline must not do it to the flat bake
+            + 'html.forma-bake body *:has([data-forma-baking]){opacity:1!important;transform:none!important;filter:none!important;clip-path:none!important;mask:none!important;contain:none!important;will-change:auto!important;perspective:none!important;backdrop-filter:none!important}'
+            + 'html.forma-bake [data-forma-baking]{position:fixed!important;left:0!important;top:0!important;width:' + sc.size[0] + 'px!important;height:' + sc.size[1] + 'px!important;transform:none!important;opacity:1!important;display:block!important;margin:0!important;z-index:2147483647!important}';
+          document.head.append(css);
+        }
+        return Promise.resolve(sc);
+      }
+      const ready = (async () => {
+        const list = await loadManifest();
+        const baked = list?.clips?.[clip]?.[state.lang];
+        if (baked) {
+          sc.mode = 'baked';
+          ui.style.display = 'none';
+          video.crossOrigin = 'anonymous';
+          video.src = baked;
+          video.load();
+          await new Promise(r => { if (video.readyState >= 1) r(); else { video.addEventListener('loadedmetadata', r, {once: true}); video.addEventListener('error', r, {once: true}); setTimeout(r, 20000); } });
+        }
+        if (sc.mode !== 'baked' || debugTrack) {
+          try {
+            const r = await fetch(clip.replace(/\.[a-z0-9]+$/i, '') + '.track.json', {cache: 'no-store'});
+            if (r.ok) sc.track = await r.json();
+          } catch {}
+        }
+        if (sc.mode !== 'baked') {
+          if (sc.track?.found) {
+            sc.mode = 'live';
+            const box = video.offsetParent || document.body;
+            if (ui.parentElement !== box) box.append(ui);
+            ui.style.width = sc.size[0] + 'px'; ui.style.height = sc.size[1] + 'px';
+            ui.style.zIndex = ui.style.zIndex || '1';
+            console.warn('FORMA.screen: no baked clip for ' + clip + ' (' + state.lang + '): the interface is pinned live, without occlusion.');
+          } else {
+            sc.mode = 'missing';
+            ui.style.display = 'none';
+            console.error('FORMA.screen: ' + clip + ' has no screen track (' + clip.replace(/\.[a-z0-9]+$/i, '') + '.track.json). Track it with the track_screen tool.');
+          }
+        }
+        if (debugTrack && sc.track) {
+          const box = video.offsetParent || document.body;
+          const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+          svg.setAttribute('style', 'position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:2147483646;overflow:visible');
+          const poly = document.createElementNS('http://www.w3.org/2000/svg', 'polygon');
+          poly.setAttribute('fill', 'none'); poly.setAttribute('stroke-width', '3');
+          svg.append(poly);
+          box.append(svg);
+          sc.overlay = svg;
+        }
+        return sc;
+      })();
+      pendingScreens.push(ready);
+      return ready;
+    },
+    // The bake: one flat frame of the interface at clip time tau (renderFrame at offset + tau).
+    _bakeFrame(tau) {
+      const sc = screens.find(x => x.clip === bakeParam);
+      window.FORMA.playing = false;
+      try { window.renderFrame?.((sc?.offset || 0) + tau); } catch (e) { console.error(e); }
+      return Boolean(sc);
+    },
+    _screensReady: () => Promise.all(pendingScreens),
+    playing: false,
+    setup(fn) { setups.push(fn); },
+    _setups: setups,
+    fit(el, {max = short * .2, min = short * .03, step = 1} = {}) {
+      if (!el) return 0;
+      const fits = () => el.scrollWidth <= el.clientWidth + 1 && el.scrollHeight <= el.clientHeight + 1;
+      let lo = min, hi = max, best = min;
+      el.style.fontSize = hi + 'px';
+      if (fits()) return hi;
+      while (hi - lo > step) {
+        const mid = (lo + hi) / 2;
+        el.style.fontSize = mid + 'px';
+        if (fits()) { best = mid; lo = mid; } else hi = mid;
+      }
+      el.style.fontSize = best + 'px';
+      return best;
+    },
+    fitGroup(elements, {max = short * .2, min = short * .03, step = 1} = {}) {
+      const list = Array.from(elements || []).filter(Boolean);
+      if (!list.length) return 0;
+      const fitsAll = size => {
+        for (const el of list) el.style.fontSize = size + 'px';
+        return list.every(el => el.scrollWidth <= el.clientWidth + 1 && el.scrollHeight <= el.clientHeight + 1);
+      };
+      let lo = min, hi = max, best = min;
+      if (fitsAll(hi)) return hi;
+      while (hi - lo > step) {
+        const mid = (lo + hi) / 2;
+        if (fitsAll(mid)) { best = mid; lo = mid; } else hi = mid;
+      }
+      for (const el of list) el.style.fontSize = best + 'px';
+      return best;
+    },
+    // Splits an element's text into spans for letter or word animation: {letters, words}. Letters are whole graphemes
+    // (Intl.Segmenter: an umlaut, an accent, an emoji with its marks stay one letter); each word is an unbreakable inline-block, so a
+    // line never breaks inside a word. Scripts whose letters join or combine (Arabic, Hebrew, Indic, Thai) are split
+    // by words only: letters then are the words. Runs once per element (a second call returns the same spans).
+    // Hide letters not yet shown with opacity: accents and umlauts reach above the line, past a parent's overflow clip.
+    letters(el) {
+      if (!el) return {letters: [], words: []};
+      if (el._formaLetters) return el._formaLetters;
+      const text = el.textContent || '';
+      const joined = /[\u0590-\u08FF\u0900-\u0DFF\u0E00-\u0EFF\u1000-\u109F\uFB1D-\uFDFF\uFE70-\uFEFF]/.test(text);
+      let seg = null;
+      try { seg = new Intl.Segmenter(state.lang || undefined, {granularity: 'grapheme'}); } catch { try { seg = new Intl.Segmenter(undefined, {granularity: 'grapheme'}); } catch {} }
+      const graphemes = s => seg ? Array.from(seg.segment(s), x => x.segment) : Array.from(s);
+      const letters = [], words = [];
+      el.textContent = '';
+      for (const part of text.split(/(\s+)/)) {
+        if (!part) continue;
+        if (/^\s+$/.test(part)) { el.append(document.createTextNode(part)); continue; }
+        const word = document.createElement('span');
+        word.className = 'forma-word';
+        word.style.cssText = 'display:inline-block;white-space:nowrap';
+        if (joined) { word.textContent = part; letters.push(word); }
+        else for (const g of graphemes(part)) {
+          const l = document.createElement('span');
+          l.className = 'forma-letter';
+          l.style.display = 'inline-block';
+          l.textContent = g;
+          word.append(l);
+          letters.push(l);
+        }
+        el.append(word);
+        words.push(word);
+      }
+      el.setAttribute('aria-label', text.trim());
+      return (el._formaLetters = {letters, words});
+    },
+    syncVideo(video, t, offset = 0) {
+      if (!video) return;
+      video.muted = true; video.playsInline = true;
+      const end = (video.duration || Infinity) - .05;
+      const target = Math.max(0, Math.min(end, t - offset));
+      // Past its end a clip holds its last frame. play() on an ended clip restarts it from 0, the next frame seeks it
+      // back to the end, and a scene longer than its clip flickers between the two (round 9). Paused there too.
+      if (window.FORMA.playing && t >= offset && t - offset < end) {
+        // Lab polish (like the KITE engine on concepts.toggle.studio): a clip plays by itself. Its speed is measured over the
+        // first frames of a scene and then fixed for the whole scene; a held frame pauses at once; a seek happens only on a
+        // real jump (a scene start, replay or switch). Nothing nudges the clip frame by frame, so nothing can shake.
+        const st = video._lab || (video._lab = {now: null, target: null, rate: 0, lock: 0, n: 0, held: false});
+        const now = performance.now() / 1000, dt = st.now === null ? 1 : now - st.now;
+        if (dt > .3) { st.n = 0; st.lock = 0; st.rate = 0; st.held = false; st.now = now; st.target = target; }
+        else if (dt > .008) {
+          const r = (target - st.target) / dt;
+          if (Math.abs(r) > 6) { st.n = 0; st.lock = 0; st.held = false; }                    // a jump: new scene
+          else { st.held = Math.abs(r) < .01; if (!st.held) { st.rate = st.n ? st.rate + (r - st.rate) * .4 : r; st.n++; } }
+          st.now = now; st.target = target;
+        }
+        const drift = target - video.currentTime;
+        if (st.held || video.readyState < 2 || st.n < 1) {
+          st.lock = 0;
+          if (!video.paused) video.pause();
+          if (Math.abs(drift) > .04 && !video.seeking) video.currentTime = target;   // never re-seek a clip still seeking/loading
+        } else {
+          // first 8 frames of a scene: play at the running estimate (and keep the frame exact); then fix the speed
+          const clampR = r => Math.max(.0625, Math.min(4, r));
+          if (!st.lock && st.n >= 8) st.lock = clampR(Math.round(st.rate * 50) / 50);
+          const rate = st.lock || clampR(st.rate);
+          if (Math.abs(drift) > (st.lock ? .35 : .06) && !video.seeking) video.currentTime = target;
+          if (Math.abs(video.playbackRate - rate) > .001) video.playbackRate = rate;
+          if (video.paused) video.play().catch(() => {});
+        }
+      } else {
+        // Paused (seeking, frame-by-frame review and export): every frame asks for its own moment of the clip.
+        // A coarser threshold skips every other video frame at 30 fps and makes exported clips stutter.
+        if (!video.paused) video.pause();
+        if (Math.abs(video.currentTime - target) > (window.FORMA.playing ? .04 : .001) && !(window.FORMA.playing && video.seeking)) video.currentTime = target;
+      }
+      const sc = screenOf.get(video);
+      if (sc && (sc.mode === 'live' || sc.overlay)) drawScreen(sc, target);
+    },
+    // Pins an element to four points, e.g. the corners of a screen in a picture, with a perspective transform.
+    // The element is absolutely positioned at left:0; top:0 of the same container the points are measured in (CSS px).
+    // quad: {tl:[x,y], tr:[x,y], br:[x,y], bl:[x,y]}. Call it again whenever the points move (it is cheap).
+    pin(el, quad) {
+      if (!el || !quad) return;
+      const w = el.offsetWidth || 1, h = el.offsetHeight || 1;
+      const adj = m => [m[4]*m[8]-m[5]*m[7], m[2]*m[7]-m[1]*m[8], m[1]*m[5]-m[2]*m[4], m[5]*m[6]-m[3]*m[8], m[0]*m[8]-m[2]*m[6], m[2]*m[3]-m[0]*m[5], m[3]*m[7]-m[4]*m[6], m[1]*m[6]-m[0]*m[7], m[0]*m[4]-m[1]*m[3]];
+      const mul = (a, b) => { const c = [0,0,0,0,0,0,0,0,0]; for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) for (let k = 0; k < 3; k++) c[3*i+j] += a[3*i+k] * b[3*k+j]; return c; };
+      const mulv = (m, v) => [m[0]*v[0]+m[1]*v[1]+m[2]*v[2], m[3]*v[0]+m[4]*v[1]+m[5]*v[2], m[6]*v[0]+m[7]*v[1]+m[8]*v[2]];
+      const basis = p => { const m = [p[0][0], p[1][0], p[2][0], p[0][1], p[1][1], p[2][1], 1, 1, 1]; const v = mulv(adj(m), [p[3][0], p[3][1], 1]); return mul(m, [v[0],0,0, 0,v[1],0, 0,0,v[2]]); };
+      const t = mul(basis([quad.tl, quad.tr, quad.bl, quad.br]), adj(basis([[0,0], [w,0], [0,h], [w,h]])));
+      const n = t.map(x => x / t[8]);
+      el.style.position = 'absolute'; el.style.left = '0px'; el.style.top = '0px';
+      el.style.transformOrigin = '0 0';
+      el.style.transform = 'matrix3d(' + [n[0], n[3], 0, n[6], n[1], n[4], 0, n[7], 0, 0, 1, 0, n[2], n[5], 0, n[8]].join(',') + ')';
+    },
+    // Finds the four corners of a flat key-coloured surface (pure green by default) in a loaded <img> — a screen,
+    // a sign or a sheet the image model was asked to leave in #00FF00 — and returns them as a quad in the CSS px
+    // of the img's offsetParent, ready for FORMA.pin. Honours object-fit (cover, contain, fill) and object-position.
+    // Returns null when no such surface is found. Call it inside FORMA.setup, after the layout of the format is set.
+    findSurface(img, {grow = 1.5} = {}) {
+      if (!img || !img.naturalWidth) return null;
+      const nw = img.naturalWidth, nh = img.naturalHeight;
+      const k = Math.min(1, 900 / Math.max(nw, nh));
+      const cw = Math.max(1, Math.round(nw * k)), ch = Math.max(1, Math.round(nh * k));
+      let d;
+      try {
+        const c = document.createElement('canvas'); c.width = cw; c.height = ch;
+        const x = c.getContext('2d', {willReadFrequently: true}); x.drawImage(img, 0, 0, cw, ch);
+        d = x.getImageData(0, 0, cw, ch).data;
+      } catch (e) { console.error('FORMA.findSurface: cannot read the image', e); return null; }
+      let tl = null, tr = null, br = null, bl = null, count = 0;
+      for (let y = 0; y < ch; y++) for (let x = 0; x < cw; x++) {
+        const i = (y * cw + x) * 4, r = d[i], g = d[i + 1], b = d[i + 2];
+        if (g < 120 || g - Math.max(r, b) < 70) continue;
+        count++;
+        if (!tl || x + y < tl[0] + tl[1]) tl = [x, y];
+        if (!br || x + y > br[0] + br[1]) br = [x, y];
+        if (!tr || x - y > tr[0] - tr[1]) tr = [x, y];
+        if (!bl || x - y < bl[0] - bl[1]) bl = [x, y];
+      }
+      if (count < cw * ch * 0.002) return null;
+      const bw = img.clientWidth, bh = img.clientHeight;
+      const fit = getComputedStyle(img).objectFit;
+      let sx = bw / nw, sy = bh / nh;
+      if (fit === 'cover') sx = sy = Math.max(bw / nw, bh / nh);
+      else if (fit === 'contain' || fit === 'scale-down') sx = sy = Math.min(bw / nw, bh / nh);
+      const pos = getComputedStyle(img).objectPosition.split(' ');
+      const frac = (v, free) => v.endsWith('%') ? parseFloat(v) / 100 * free : v.endsWith('px') ? parseFloat(v) : free / 2;
+      const ox = frac(pos[0] || '50%', bw - nw * sx), oy = frac(pos[1] || pos[0] || '50%', bh - nh * sy);
+      const map = p => [img.offsetLeft + ox + (p[0] + 0.5) / k * sx, img.offsetTop + oy + (p[1] + 0.5) / k * sy];
+      const q = {tl: map(tl), tr: map(tr), br: map(br), bl: map(bl)};
+      const cx = (q.tl[0] + q.tr[0] + q.br[0] + q.bl[0]) / 4, cy = (q.tl[1] + q.tr[1] + q.br[1] + q.bl[1]) / 4;
+      for (const key of ['tl', 'tr', 'br', 'bl']) {
+        const [px, py] = q[key], len = Math.hypot(px - cx, py - cy) || 1;
+        q[key] = [px + (px - cx) / len * grow, py + (py - cy) / len * grow];
+      }
+      return q;
+    },
+    random(seed = 1) {
+      let s = seed >>> 0 || 1;
+      return () => ((s = Math.imul(s ^ s >>> 15, 1 | s), s ^= s + Math.imul(s ^ s >>> 7, 61 | s), (s ^ s >>> 14) >>> 0) / 4294967296);
+    },
+  };
+})(function resolveRuntime(params, data = {}) {
+  const q = typeof params === 'string'
+    ? new URLSearchParams(params)
+    : params && typeof params.get === 'function'
+      ? params
+      : {get: k => (params && Object.prototype.hasOwnProperty.call(params, k) ? String(params[k]) : null)};
+
+  const fallbackFormats = {
+    '1x1':   {id:'1x1',   label:'1:1',    name:'Post',            w:1080, h:1080, safe:{top:.05,  bottom:.05,  left:.05, right:.05}},
+    '4x5':   {id:'4x5',   label:'4:5',    name:'Feed',            w:1080, h:1350, safe:{top:.05,  bottom:.06,  left:.05, right:.05}},
+    '9x16':  {id:'9x16',  label:'9:16',   name:'Reels / Stories', w:1080, h:1920, safe:{top:.13,  bottom:.20,  left:.06, right:.12}},
+    '16x9':  {id:'16x9',  label:'16:9',   name:'Pre-roll / YouTube', w:1920, h:1080, safe:{top:.06, bottom:.10, left:.05, right:.05}},
+    '5x4':   {id:'5x4',   label:'5:4',    name:'Landscape post',  w:1350, h:1080, safe:{top:.05,  bottom:.05,  left:.05, right:.05}},
+    '191x1': {id:'191x1', label:'1.91:1', name:'Link / Display',  w:1200, h:628,  safe:{top:.06,  bottom:.06,  left:.04, right:.04}},
+  };
+
+  const rawFormats = Array.isArray(data.formats) && data.formats.length ? data.formats : [fallbackFormats['1x1']];
+  const list = rawFormats.map(f => (typeof f === 'string' ? fallbackFormats[f] || fallbackFormats['1x1'] : f));
+  const reqF = q.get('f');
+  const fmt = list.find(f => f.id === reqF) || list[0];
+  const short = Math.min(fmt.w, fmt.h), long = Math.max(fmt.w, fmt.h);
+  const ratio = fmt.w / fmt.h;
+  const orientation = ratio > 1.05 ? 'landscape' : ratio < .95 ? 'portrait' : 'square';
+  const safe = {
+    top: Math.round(fmt.safe.top * fmt.h),
+    bottom: Math.round(fmt.safe.bottom * fmt.h),
+    left: Math.round(fmt.safe.left * fmt.w),
+    right: Math.round(fmt.safe.right * fmt.w),
+  };
+
+  const sc = data.scenario || null;
+  const stage = data.stage || 'final';
+  const kind = data.kind || sc?.kind || 'multi';
+
+  const rawLangs = Array.isArray(data.langs) && data.langs.length
+    ? data.langs
+    : Array.isArray(sc?.languages) && sc.languages.length
+      ? sc.languages
+      : ['en'];
+  const langs = rawLangs.map(l => (typeof l === 'string' ? l : l.code));
+  const reqL = q.get('l');
+  const lang = langs.includes(reqL) ? reqL : langs[0];
+  const dir = /^(ar|he|fa|ur)(-|$)/i.test(lang) ? 'rtl' : 'ltr';
+
+  const rawLines = sc?.lines || {};
+  const neverHide = {hook: true, offer: true, cta: true};
+  const isHidden = key => {
+    const ln = rawLines[key];
+    if (!ln) return true;
+    if (neverHide[ln.role]) return false;
+    return Array.isArray(ln.hideIn) && ln.hideIn.includes(fmt.id);
+  };
+
+  const copy = {};
+  const lines = {};
+  for (const [key, ln] of Object.entries(rawLines)) {
+    lines[key] = {role: ln.role, scene: ln.scene};
+    if (!isHidden(key)) {
+      copy[key] = ln.text?.[lang] ?? ln.text?.[langs[0]] ?? '';
+    }
+  }
+
+  const scenes = (sc?.scenes || []).map(s => ({
+    id: s.id,
+    beat: s.beat,
+    lines: (s.lines || []).filter(k => !isHidden(k)),
+  }));
+
+  let scene = null;
+  if (stage === 'preview') {
+    const reqScene = q.get('scene');
+    scene = scenes.some(s => s.id === reqScene) ? reqScene : (scenes[0]?.id || null);
+  } else {
+    const reqScene = q.get('scene');
+    if (reqScene && scenes.some(s => s.id === reqScene)) scene = reqScene;
+  }
+
+  const cutKeys = sc?.cuts ? Object.keys(sc.cuts).map(Number).filter(n => !Number.isNaN(n)) : [];
+  const lengths = (Array.isArray(data.lengths) && data.lengths.length ? data.lengths : cutKeys).map(Number);
+
+  let length = 0;
+  let cut = null;
+  let loop = null;
+
+  if (stage !== 'preview' && kind !== 'poster') {
+    const availLengths = lengths.length ? lengths : [Number(data.duration) || (kind === 'single' ? 6 : 8)];
+    const reqD = Number(q.get('d'));
+    length = availLengths.includes(reqD) ? reqD : availLengths[0];
+
+    if (kind === 'single') {
+      const repeats = Math.max(1, Math.round(length / 4));
+      const period = length / repeats;
+      loop = {period, repeats};
+    } else if (kind === 'multi') {
+      const rawCut = sc?.cuts?.[String(length)] || sc?.cuts?.[String(availLengths[0])] || null;
+      if (rawCut && Array.isArray(rawCut.scenes)) {
+        cut = {
+          length,
+          scenes: rawCut.scenes.map(w => ({
+            id: w.id,
+            start: w.start,
+            end: w.end,
+            lines: (w.lines || []).filter(k => !isHidden(k)),
+          })),
+        };
+      }
+    }
+  }
+
+  return {
+    format: fmt.id,
+    label: fmt.label,
+    width: fmt.w,
+    height: fmt.h,
+    short,
+    long,
+    ratio,
+    orientation,
+    safe,
+    formats: list.map(f => f.id),
+    kind,
+    stage,
+    lang,
+    langs,
+    dir,
+    copy,
+    lines,
+    scenes,
+    cut,
+    loop,
+    length,
+    duration: length,
+    scene,
+  };
+},{"stage":"final","kind":"multi","formats":[{"id":"9x16","label":"9:16","name":"Reels / Stories","w":1080,"h":1920,"safe":{"top":0.13,"bottom":0.2,"left":0.06,"right":0.12}},{"id":"4x5","label":"4:5","name":"Feed","w":1080,"h":1350,"safe":{"top":0.05,"bottom":0.06,"left":0.05,"right":0.05}},{"id":"1x1","label":"1:1","name":"Post","w":1080,"h":1080,"safe":{"top":0.05,"bottom":0.05,"left":0.05,"right":0.05}},{"id":"16x9","label":"16:9","name":"Pre-roll / YouTube","w":1920,"h":1080,"safe":{"top":0.06,"bottom":0.1,"left":0.05,"right":0.05}},{"id":"5x4","label":"5:4","name":"Landscape post","w":1350,"h":1080,"safe":{"top":0.05,"bottom":0.05,"left":0.05,"right":0.05}},{"id":"191x1","label":"1.91:1","name":"Link / Display","w":1200,"h":628,"safe":{"top":0.06,"bottom":0.06,"left":0.04,"right":0.04}}],"langs":["en","de","fr","it","es"],"lengths":[12,6],"scenario":{"cuts":{"6":{"note":"Hook, then the turn. PROOF (minutes and 24-hour IBAN) does not read in 6 s, so it is dropped. The full answer is too long for the time, so the short answer a1s ('Open.') closes with the CTA. Needs: 2.54 s + 3.20 s = 5.74 s.","scenes":[{"id":"s1","end":2.6,"lines":["h1"],"start":0},{"id":"s3","end":6,"lines":["a1s","cta"],"start":2.6}]},"12":{"note":"Full story. Reading time checked against the slowest language (German): s1 needs 2.54 s, s2 4.73 s, s3 3.97 s. All three fit with transitions between reads.","scenes":[{"id":"s1","end":2.8,"lines":["h1"],"start":0},{"id":"s2","end":7.6,"lines":["p1","p2"],"start":2.8},{"id":"s3","end":12,"lines":["a1","cta"],"start":7.6}]}},"idea":"Every founder wants to start the day they decide; with Finom the account opens online in minutes and the local IBAN follows within 24 hours, so day one really is day one.","kind":"multi","lines":{"a1":{"role":"answer","text":{"de":"Ab heute geöffnet.","en":"Open for business.","es":"Abiertos desde hoy.","fr":"Ouvert dès aujourd’hui.","it":"Aperti da oggi."},"scene":"s3","hideIn":[],"maxChars":20},"h1":{"role":"hook","text":{"de":"Heute gründen, heute los.","en":"Start your business today.","es":"Empieza tu negocio hoy.","fr":"Lancez-vous aujourd’hui.","it":"La tua attività, da oggi."},"scene":"s1","hideIn":[],"maxChars":22},"p1":{"role":"proof","text":{"de":"Konto in Minuten eröffnet.","en":"Account open in minutes.","es":"Cuenta abierta en minutos.","fr":"Compte ouvert en minutes.","it":"Conto aperto in minuti."},"scene":"s2","hideIn":[],"maxChars":26},"p2":{"role":"proof","text":{"de":"Lokale IBAN, 24 Stunden.","en":"Local IBAN, 24 hours.","es":"IBAN local, 24 horas.","fr":"IBAN local, 24 heures.","it":"IBAN locale, 24 ore."},"scene":"s2","hideIn":[],"maxChars":24},"a1s":{"role":"answer","text":{"de":"Geöffnet.","en":"Open.","es":"Abiertos.","fr":"Ouvert.","it":"Aperti."},"scene":"s3","hideIn":[],"maxChars":10},"cta":{"role":"cta","text":{"de":"Tag eins starten","en":"Start day one","es":"Empieza el día uno","fr":"Lancer le jour J","it":"Inizia il giorno uno"},"scene":"s3","hideIn":[],"maxChars":20}},"notes":"Facts used come only from the brand guide: account opening fully online in a few minutes, and a local IBAN in 24 hours (finom.co names the German IBAN; the client brief says 'local IBAN', and the guide lists local IBANs in DE/FR/IT/ES/NL). The audience is companies in formation and new freelancers. Never say 'bank'. The film has no offer line because the brief leaves the offer open and the idea is the start itself. The 3% cashback is left out so the story stays one thought. If you ever add it, it must read 'up to 3%' (depends on the plan). The answer works like a shop sign that says 'open', and every language has its own natural form: 'Ab heute geöffnet', 'Ouvert dès aujourd’hui', 'Aperti da oggi', 'Abiertos desde hoy'. French uses 'Jour J', the idiomatic word for the big day. Finom AI is not part of this idea. Hooks from safe to bold: ALT 1 (safe) → film hook h1 → ALT 2 (bold). ALT HOOKS: [{\"en\":\"Start your business today.\",\"de\":\"Heute gründen, heute los.\",\"fr\":\"Lancez-vous aujourd’hui.\",\"it\":\"La tua attività, da oggi.\",\"es\":\"Empieza tu negocio hoy.\"},{\"en\":\"Day one. Zero waiting.\",\"de\":\"Tag eins. Null Warten.\",\"fr\":\"Jour J. Zéro attente.\",\"it\":\"Giorno uno. Zero attese.\",\"es\":\"Día uno. Cero esperas.\"}] ALT CTAS: [{\"en\":\"Open your account\",\"de\":\"Konto eröffnen\",\"fr\":\"Ouvrir un compte\",\"it\":\"Apri il conto\",\"es\":\"Abre tu cuenta\"},{\"en\":\"Start day one\",\"de\":\"Tag eins starten\",\"fr\":\"Lancer le jour J\",\"it\":\"Inizia il giorno uno\",\"es\":\"Empieza el día uno\"}]","theme":"A business is born the moment you decide, and its first day shouldn't be spent waiting for an account.","scenes":[{"id":"s1","beat":"HOOK","lines":["h1"],"story":"The viewer feels the thrill of the first morning of their own business: the decision is made, the energy is high, and everything wants to start right now; no product yet, only the impatience to begin."},{"id":"s2","beat":"PROOF","lines":["p1","p2"],"story":"The viewer understands that nothing stands between the decision and the start: the account opens online in minutes, the local IBAN follows within 24 hours; momentum instead of waiting; the product is the starting gun."},{"id":"s3","beat":"ANSWER + CTA","lines":["a1","a1s","cta"],"story":"The viewer gets the payoff in words: the business is open from day one, and Finom is how to make it so; pride and optimism; the product is the open door, with the brand and the invitation to begin."}],"version":2,"languages":["en","de","fr","it","es"]}})</script><script>(function(){var F=window.FORMA;if(!F||!F.syncVideo||F._labArb)return;var o=F.syncVideo;F._labArb=1;
+F.syncVideo=function(v,t,off){if(!v)return;off=off||0;var q=v._labQ||(v._labQ=[]);q.push([t,off]);if(q.length>1)return;
+queueMicrotask(function(){var c=v._labQ;v._labQ=[];var p=v._labP||(v._labP={}),pick=c[c.length-1];
+if(c.length>1)for(var i=0;i<c.length;i++){var k=c[i][1].toFixed(3),g=c[i][0]-c[i][1];if(p[k]!==undefined&&Math.abs(p[k]-g)>1e-6)pick=c[i];}
+for(var j=0;j<c.length;j++)p[c[j][1].toFixed(3)]=c[j][0]-c[j][1];o.call(F,v,pick[0],pick[1]);});};})();</script><script type="importmap">{"imports":{"three":"../lib/three/build/three.module.js","three/addons/":"../lib/three/examples/jsm/"}}</script><script src="../lib/gsap.js"></script><script src="../lib/lottie.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Finom — The One Is a Door</title>
+<style>
+@font-face{font-family:"GravityX";src:url("assets/fonts/GravityXCompressed-900.woff2") format("woff2");font-weight:900;font-style:normal;font-display:block}
+@font-face{font-family:"Poppins";src:url("assets/fonts/Poppins-600.woff2") format("woff2");font-weight:600;font-style:normal;font-display:block}
+html,body{margin:0;padding:0;width:100vw;height:100vh;background:#000;overflow:hidden}
+#frame{position:relative;width:100vw;height:100vh;overflow:hidden;background:#000}
+#world{position:absolute;left:0;top:0;width:100%;height:100%;z-index:1}
+#gl{position:absolute;left:0;top:0;display:block}
+.stmt{position:absolute;margin:0;font-family:"GravityX",sans-serif;font-weight:900;text-transform:uppercase;
+  line-height:.92;letter-spacing:0;word-spacing:.03em;text-align:center;text-wrap:balance;white-space:normal;
+  hyphens:none;overflow-wrap:normal;word-break:normal;font-kerning:normal;font-feature-settings:"kern" 1;z-index:3}
+.side .stmt{text-align:start}
+#hook,#p1{color:#fff}
+#p2{color:#FE42B4}
+#ans{color:#000;text-align:start}
+.ln{display:block;overflow:hidden;padding:.2em .14em;margin:-.2em -.14em}
+.in{display:block;white-space:nowrap}
+.w{display:inline-block;transform-origin:50% 60%}
+#plate{position:absolute;background:#FE42B4;transform-origin:0 50%;z-index:2}
+.pill{position:absolute;display:flex;align-items:center;justify-content:center;box-sizing:border-box;
+  font-family:"Poppins",sans-serif;font-weight:600;border-radius:999px;white-space:nowrap;letter-spacing:0;word-spacing:.03em}
+#cta{background:#000;color:#fff}
+#ctaEnd{background:#FE42B4;color:#000}
+.pill svg{margin-inline-start:.55em;width:.9em;height:.9em;flex:none}
+.logo{position:absolute;display:block;height:auto}
+#logoPink{z-index:4}
+#s3grp{position:absolute;inset:0;z-index:5;pointer-events:none}
+#pinkfield{position:absolute;inset:0;opacity:0;overflow:hidden;background:linear-gradient(180deg,#FE42B4 0%,#FE42B4 70%,#F23BAC 100%)}
+#pinkcore{position:absolute;inset:0;background:radial-gradient(70% 42% at 50% 34%, rgba(255,214,238,.85) 0%, rgba(255,150,212,.45) 38%, rgba(254,66,180,0) 72%)}
+#end{position:absolute;inset:0;z-index:6;background:#000}
+.hidden{display:none!important}
+</style>
+<script type="application/json" id="forma-motion">{"scenes":{
+"s1":{"in":"Hard cut from black. The pink hairline around the closed white '1' flickers on over 3 frames, the halo breathes up to full; the hook stamps word by word (scale 1.08→1).","hold":"Held breath: the edge light pulses once, camera creeps forward 2%.","out":"Hook masks out upward as the '1' starts to swing on its right-edge hinge."},
+"s2":{"in":"After a 4° crack (wind-up), the extruded '1' swings on its right hinge 4→112° over 1.1 s (back.out 1.3), its thickness and pink-washed inner face turning to camera; the flood spot, volumetric shafts and spill ramp with the opening; line one masks in white where the hook was, line two masks in pink below it at the same size.","hold":"Slow push-in 3% toward the doorway, halo breathes.","out":"Camera dolly through the doorway: scale 1→Z centred on the opening (0.5 s, power2.in) into flat pink."},
+"s3":{"in":"Inside the light. The answer masks in large in black, the black CTA pill pops (back.out 1.4).","hold":"Light core drifts down 2%; the pill arrow nudges right once.","out":"Whip pan to the black end card: pink wordmark centred, pink CTA pill, held still to the end."}},
+"cut6":"s1 (0–2.6 s), then the door flies open straight into full pink with 'OPEN.' and the CTA, whip to the end card.",
+"recurring":"The giant white Gravity '1' door and its pink light; the CTA pill carries across the whip."}</script>
+<script type="importmap">{"imports":{"three":"assets/three.module.js"}}</script>
+</head>
+<body>
+<div id="frame">
+  <div id="world"><canvas id="gl"></canvas></div>
+  <div id="plate" class="hidden"></div>
+  <h1 id="hook" class="stmt hidden"></h1>
+  <h1 id="p1" class="stmt hidden"></h1>
+  <h2 id="p2" class="stmt hidden"></h2>
+  <img crossorigin="anonymous" id="logoPink" class="logo" src="assets/finom-wordmark-pink.svg" alt="finom">
+  <div id="s3grp" class="hidden">
+    <div id="pinkfield"><div id="pinkcore"></div></div>
+    <h1 id="ans" class="stmt hidden"></h1>
+    <div id="cta" class="pill hidden"><span class="ctaT"></span><svg viewBox="0 0 24 24" fill="none" stroke="#FE42B4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></div>
+    <img crossorigin="anonymous" id="logoBlack" class="logo" src="assets/finom-wordmark.svg" alt="finom" style="opacity:0">
+  </div>
+  <div id="end" class="hidden">
+    <img crossorigin="anonymous" id="endLogo" class="logo" src="assets/finom-wordmark-pink.svg" alt="finom">
+    <div id="ctaEnd" class="pill hidden"><span class="ctaT"></span><svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></div>
+  </div>
+</div>
+<script type="module">
+import * as THREE from 'three';
+
+const F = window.FORMA;
+const W = F.width, H = F.height, S = Math.min(W, H);
+const safe = Object.assign({top:0,bottom:0,left:0,right:0}, F.safe || {});
+const $ = id => document.getElementById(id);
+const PINK = 0xFE42B4;
+const FMT = F.format || '9x16';
+const ORI = F.orientation || (W > H ? 'landscape' : (W < H ? 'portrait' : 'square'));
+const SIDE = ORI === 'landscape';
+const RTL = F.dir === 'rtl';
+const LANG = F.lang || 'en';
+
+/* all translations, used only to size each role for the longest language */
+const ALL = {
+  h1:{en:"Day one starts now.",de:"Tag eins beginnt jetzt.",fr:"Jour J : aujourd’hui.",it:"Giorno uno: adesso.",es:"Día uno: ahora."},
+  p1:{en:"Account open in minutes.",de:"Konto in Minuten eröffnet.",fr:"Compte ouvert en minutes.",it:"Conto aperto in minuti.",es:"Cuenta abierta en minutos."},
+  p2:{en:"Local IBAN, 24 hours.",de:"Lokale IBAN, 24 Stunden.",fr:"IBAN local, 24 heures.",it:"IBAN locale, 24 ore.",es:"IBAN local, 24 horas."},
+  a1:{en:"Open for business.",de:"Ab heute geöffnet.",fr:"Ouvert dès aujourd’hui.",it:"Aperti da oggi.",es:"Abiertos desde hoy."},
+  a1s:{en:"Open.",de:"Geöffnet.",fr:"Ouvert.",it:"Aperti.",es:"Abiertos."},
+  cta:{en:"Get started",de:"Jetzt starten",fr:"Commencer",it:"Inizia ora",es:"Empieza ya"}
+};
+const FALLBACK_CUTS = {
+  12:{length:12,scenes:[{id:'s1',start:0,end:2.8,lines:['h1']},{id:'s2',start:2.8,end:7.6,lines:['p1','p2']},{id:'s3',start:7.6,end:12,lines:['a1','cta']}]},
+  6:{length:6,scenes:[{id:'s1',start:0,end:2.6,lines:['h1']},{id:'s3',start:2.6,end:6,lines:['a1s','cta']}]}
+};
+const CUT = (F.cut && F.cut.scenes && F.cut.scenes.length) ? F.cut : FALLBACK_CUTS[(F.length || 12) <= 6 ? 6 : 12];
+const LEN = +(CUT.length || F.length || 12);
+
+const copy = k => (F.copy && F.copy[k] != null) ? String(F.copy[k]) : (ALL[k] ? (ALL[k][LANG] || ALL[k].en) : '');
+const norm = s => String(s).trim()
+  .replace(/\s+([:;!?»])/g, '\u00A0$1')
+  .replace(/(\d)\s+(?=\S)/g, '$1\u00A0')
+  .replace(/ (\S)(?=[\s\u00A0]|$)/g, '\u00A0$1');
+const variants = k => { const v = new Set(); if (ALL[k]) Object.values(ALL[k]).forEach(x => v.add(x)); const c = copy(k); if (c) v.add(c); return [...v]; };
+
+/* ---------- format parameters ---------- */
+const PFT = {
+  '9x16':{hook:.15,hl:3,hookH:.32,p1:.11,door:.24,s1Gap:.035,s1Base:.06,mid:.46},
+  '4x5':{hook:.13,hl:2,hookH:.26,p1:.10,door:.30,s1Gap:.035,s1Base:.05,mid:.46},
+  '1x1':{hook:.115,hl:2,hookH:.26,p1:.09,door:.30,s1Gap:.03,s1Base:.045,mid:.46},
+  '16x9':{hook:.14,p1:.105,mid:.71},
+  '5x4':{hook:.125,p1:.09,mid:.655,d0:[.12,.80],d1:[.22,.77]},
+  '191x1':{hook:.14,p1:.105,mid:.66,d0:[.12,.80],d1:[.23,.78]}
+};
+const PF = PFT[FMT] || (SIDE ? PFT['16x9'] : PFT['1x1']);
+
+let mL, mR, topY, botPad;
+if (!SIDE){
+  const m = Math.max(safe.left, safe.right, Math.round(0.06*W));
+  mL = mR = m; topY = Math.max(safe.top, Math.round(0.055*H)); botPad = Math.max(safe.bottom, Math.round(0.045*H));
+} else {
+  mL = Math.max(safe.left, Math.round(0.05*W)); mR = Math.max(safe.right, Math.round(0.05*W));
+  topY = Math.max(safe.top, Math.round(0.07*H)); botPad = Math.max(safe.bottom, Math.round(0.07*H));
+}
+const fullW = W - mL - mR;
+const colW = SIDE ? Math.round(0.45*W) - mL : fullW;
+let CAP = 0.72;
+
+/* ---------- helpers ---------- */
+function capRatio(){
+  const c = document.createElement('canvas'); c.width = 10; c.height = 10;
+  const x = c.getContext('2d'); x.font = '900 1000px GravityX';
+  const m = x.measureText('H'); return (m.actualBoundingBoxAscent || 720) / 1000;
+}
+function countLines(el, fs){
+  const r = document.createRange(); r.selectNodeContents(el);
+  const tops = [];
+  for (const rc of r.getClientRects()){ if (rc.width < 0.5) continue; if (!tops.some(t => Math.abs(t - rc.top) < fs*0.4)) tops.push(rc.top); }
+  return Math.max(1, tops.length);
+}
+function fitText(el, text, maxFs, minFs, maxW, maxLines, maxH, byLines){
+  el.textContent = norm(text);
+  el.style.width = maxW + 'px';
+  let lo = minFs, hi = maxFs, best = minFs;
+  for (let i = 0; i < 18; i++){
+    const mid = (lo + hi) / 2;
+    el.style.fontSize = mid + 'px';
+    const lh = 0.92 * mid;
+    let ok;
+    if (byLines){
+      /* landscape: count the real lines, so a slightly tall line box never forces a one-line, tiny setting */
+      const n = countLines(el, mid);
+      ok = el.scrollWidth <= maxW + 0.5 && n <= maxLines && (maxH == null || n * lh * 1.08 <= maxH);
+    } else {
+      ok = el.scrollWidth <= maxW + 0.5 && el.scrollHeight <= lh * maxLines + 2 && (maxH == null || el.scrollHeight <= maxH);
+    }
+    if (ok){ best = mid; lo = mid; } else hi = mid;
+  }
+  el.style.fontSize = best + 'px';
+  return best;
+}
+function fitAll(el, key, maxFs, minFs, maxW, maxLines, maxH, byLines){
+  let fs = Infinity;
+  for (const tx of variants(key)) fs = Math.min(fs, fitText(el, tx, maxFs, minFs, maxW, maxLines, maxH, byLines));
+  el.textContent = norm(copy(key));
+  el.style.width = maxW + 'px';
+  el.style.fontSize = fs + 'px';
+  return fs;
+}
+function buildLines(el){
+  const text = el.textContent;
+  const words = text.split(' ').filter(w => w.length);
+  el.innerHTML = '';
+  const spans = words.map((w, i) => {
+    const s = document.createElement('span'); s.textContent = w; el.appendChild(s);
+    if (i < words.length - 1) el.appendChild(document.createTextNode(' '));
+    return s;
+  });
+  const groups = []; let last = null;
+  spans.forEach((s, i) => { const t = s.offsetTop; if (last === null || Math.abs(t - last) > 2){ groups.push([]); last = t; } groups[groups.length-1].push(words[i]); });
+  el.innerHTML = '';
+  const lines = [], ins = [], ws = [];
+  groups.forEach(g => {
+    const ln = document.createElement('div'); ln.className = 'ln';
+    const inn = document.createElement('div'); inn.className = 'in';
+    g.forEach((w, j) => { const sp = document.createElement('span'); sp.className = 'w'; sp.textContent = w; inn.appendChild(sp); ws.push(sp); if (j < g.length - 1) inn.appendChild(document.createTextNode(' ')); });
+    ln.appendChild(inn); el.appendChild(ln); lines.push(ln); ins.push(inn);
+  });
+  return {lines, ins, words: ws};
+}
+function textWidth(node){ const r = document.createRange(); r.selectNodeContents(node); return r.getBoundingClientRect().width; }
+function placeLogo(el){
+  const w = Math.round(0.17*S), h = Math.round(w*1150/3782);
+  const top = H - botPad - h;
+  el.style.width = w + 'px'; el.style.left = mL + 'px'; el.style.top = top + 'px';
+  return {top, h, w};
+}
+function rdp(pts, eps){
+  if (pts.length < 3) return pts.slice();
+  const a = pts[0], b = pts[pts.length-1];
+  const dx = b[0]-a[0], dy = b[1]-a[1], L = Math.hypot(dx,dy) || 1e-9;
+  let dmax = 0, idx = 0;
+  for (let i = 1; i < pts.length-1; i++){
+    const d = Math.abs(dy*pts[i][0] - dx*pts[i][1] + b[0]*a[1] - b[1]*a[0]) / L;
+    if (d > dmax){ dmax = d; idx = i; }
+  }
+  if (dmax > eps){ const l = rdp(pts.slice(0, idx+1), eps), r = rdp(pts.slice(idx), eps); return l.slice(0,-1).concat(r); }
+  return [a, b];
+}
+function segHit(p1,p2,p3,p4){
+  const d = (p2[0]-p1[0])*(p4[1]-p3[1]) - (p2[1]-p1[1])*(p4[0]-p3[0]);
+  if (Math.abs(d) < 1e-9) return false;
+  const u = ((p3[0]-p1[0])*(p4[1]-p3[1]) - (p3[1]-p1[1])*(p4[0]-p3[0])) / d;
+  const v = ((p3[0]-p1[0])*(p2[1]-p1[1]) - (p3[1]-p1[1])*(p2[0]-p1[0])) / d;
+  return u > 0.0001 && u < 1 && v >= 0 && v <= 1;
+}
+function traceOne(){
+  const cw = 900, ch = 1400, fs = 1000;
+  const c = document.createElement('canvas'); c.width = cw; c.height = ch;
+  const x = c.getContext('2d', {willReadFrequently:true});
+  x.font = `900 ${fs}px GravityX`; x.fillStyle = '#fff'; x.textBaseline = 'alphabetic';
+  x.fillText('1', 250, 1200);
+  const d = x.getImageData(0,0,cw,ch).data;
+  const rows = new Array(ch).fill(null);
+  let yTop = -1, yBot = -1, minL = 1e9, maxR = -1e9;
+  for (let y = 0; y < ch; y++){
+    let l = -1, r = -1;
+    for (let xx = 0; xx < cw; xx++){ if (d[(y*cw+xx)*4+3] > 127){ if (l < 0) l = xx; r = xx; } }
+    if (l >= 0){ rows[y] = {l, r: r+1}; if (yTop < 0) yTop = y; yBot = y; minL = Math.min(minL,l); maxR = Math.max(maxR,r+1); }
+  }
+  return {rows, yTop, yBot, minL, maxR};
+}
+function erodeRows(g, rpx){
+  const out = new Array(g.rows.length).fill(null);
+  const R = Math.ceil(rpx);
+  for (let y = g.yTop; y <= g.yBot; y++){
+    let l = -1e9, r = 1e9, ok = true;
+    for (let dy = -R; dy <= R; dy++){
+      const row = g.rows[y+dy];
+      const k = Math.sqrt(Math.max(0, rpx*rpx - dy*dy));
+      if (!row){ if (k > 0.5){ ok = false; break; } continue; }
+      l = Math.max(l, row.l + k); r = Math.min(r, row.r - k);
+    }
+    if (ok && r - l > 1) out[y] = {l, r};
+  }
+  return out;
+}
+function outline(rows, toU, extendBottom){
+  let top = -1, bot = -1;
+  for (let y = 0; y < rows.length; y++) if (rows[y]){ if (top < 0) top = y; bot = y; }
+  const left = [], right = [];
+  for (let y = top; y <= bot; y++) if (rows[y]) left.push([rows[y].l, y === bot ? y+1 : y]);
+  for (let y = bot; y >= top; y--) if (rows[y]) right.push([rows[y].r, y === bot ? y+1 : y]);
+  const L = rdp(left, 0.7), Rr = rdp(right, 0.7);
+  const pts = L.concat(Rr).map(p => toU(p[0], p[1]));
+  if (extendBottom){ pts[L.length-1].y -= extendBottom; pts[L.length].y -= extendBottom; }
+  return pts;
+}
+
+/* ---------- 3D world: the numeral door ---------- */
+const OPEN_DEG = 112;   /* swings past square so the leaf stands beside its doorway, inner face and thickness toward camera */
+const CRACK_DEG = 4;
+async function buildWorld(){
+  const canvas = $('gl');
+  const renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:true, preserveDrawingBuffer:false});
+  renderer.setPixelRatio(Math.min(1, Number(new URLSearchParams(location.search).get('pr')) || 1));
+  renderer.setSize(W, H, false);
+  canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.NoToneMapping;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.setClearColor(0x000000, 1);
+  const aniso = renderer.capabilities.getMaxAnisotropy();
+  const scene = new THREE.Scene();
+
+  const g = traceOne();
+  const scale = 10 / (g.yBot + 1 - g.yTop);
+  const pcx = (g.minL + g.maxR) / 2;
+  const toU = (px, py) => new THREE.Vector2((px - pcx)*scale, (g.yBot + 1 - py)*scale);
+  const rowAt = (rows, yU) => { const py = Math.round(g.yBot + 1 - yU/scale); const r = rows[Math.min(Math.max(py,0),rows.length-1)]; return r ? {l:(r.l-pcx)*scale, r:(r.r-pcx)*scale} : null; };
+
+  const GAP = 0.075, BEV = 0.025, DEPTH = 0.30;
+  const leafRows = erodeRows(g, (GAP + BEV)/scale);
+  const holePts = outline(g.rows, toU, 0.45);
+  const leafPts = outline(leafRows, toU, 0);
+  let hx = -1e9; for (const p of leafPts) hx = Math.max(hx, p.x); hx += BEV;
+  let holeMinX = 1e9, holeMaxX = -1e9; for (const p of holePts){ holeMinX = Math.min(holeMinX,p.x); holeMaxX = Math.max(holeMaxX,p.x); }
+  const cx = (holeMinX + holeMaxX)/2;
+
+  const wallShape = new THREE.Shape();
+  wallShape.moveTo(-70,-3); wallShape.lineTo(70,-3); wallShape.lineTo(70,45); wallShape.lineTo(-70,45); wallShape.lineTo(-70,-3);
+  wallShape.holes.push(new THREE.Path(holePts));
+  const wallGeo = new THREE.ExtrudeGeometry(wallShape, {depth:0.5, bevelEnabled:false, curveSegments:1});
+  const wall = new THREE.Mesh(wallGeo, new THREE.MeshStandardMaterial({color:0x0b0b0b, roughness:0.85, metalness:0, side:THREE.DoubleSide, shadowSide:THREE.DoubleSide}));
+  wall.position.z = -0.5; wall.castShadow = true; scene.add(wall);
+
+  const gc = document.createElement('canvas'); gc.width = 512; gc.height = 1024;
+  const gx = gc.getContext('2d');
+  gx.fillStyle = '#FE42B4'; gx.fillRect(0,0,512,1024);
+  const rg = gx.createRadialGradient(256, 430, 10, 256, 470, 520);
+  rg.addColorStop(0, '#FFE6F5'); rg.addColorStop(0.22, '#FFB0DD'); rg.addColorStop(0.55, '#FF6CC6'); rg.addColorStop(1, '#FE42B4');
+  gx.fillStyle = rg; gx.fillRect(0,0,512,1024);
+  const glowTex = new THREE.CanvasTexture(gc); glowTex.colorSpace = THREE.SRGBColorSpace; glowTex.anisotropy = aniso; glowTex.generateMipmaps = true; glowTex.minFilter = THREE.LinearMipmapLinearFilter;
+  const glow = new THREE.Mesh(new THREE.PlaneGeometry(9, 17), new THREE.MeshBasicMaterial({map:glowTex, toneMapped:false}));
+  glow.position.set(cx, 6.5, -0.95); scene.add(glow);
+
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(220, 220), new THREE.MeshLambertMaterial({color:0xffffff}));
+  floor.rotation.x = -Math.PI/2; floor.position.set(0, 0, 40); floor.receiveShadow = true; scene.add(floor);
+
+  const leafGeo = new THREE.ExtrudeGeometry(new THREE.Shape(leafPts), {depth:DEPTH, bevelEnabled:true, bevelThickness:BEV, bevelSize:BEV, bevelSegments:3, curveSegments:4});
+  leafGeo.computeVertexNormals();
+  const leaf = new THREE.Mesh(leafGeo, new THREE.MeshStandardMaterial({color:0xffffff, roughness:0.5, metalness:0, emissive:0xffffff, emissiveIntensity:0.13}));
+  leaf.castShadow = true;
+  const HZ = 0.2;
+  const pivot = new THREE.Group(); pivot.position.set(hx, 0, HZ);
+  leaf.position.set(-hx, 0, -DEPTH - BEV);
+  pivot.add(leaf); scene.add(pivot);
+
+  const LX = cx + 1.2, LY = 12, LZ = -5;
+  const spot = new THREE.SpotLight(PINK, 900, 0, 0.5, 0.45, 2);
+  spot.position.set(LX, LY, LZ);
+  spot.castShadow = true;
+  spot.shadow.mapSize.set(2048, 2048);
+  spot.shadow.camera.near = 3; spot.shadow.camera.far = 45;
+  spot.shadow.bias = -0.0004; spot.shadow.normalBias = 0.02; spot.shadow.focus = 1;
+  spot.shadow.radius = 3;
+  scene.add(spot); scene.add(spot.target);
+
+  const fill = new THREE.DirectionalLight(0xffffff, 2.4);
+  fill.position.set(cx + 14, -0.4, 14); fill.target.position.set(cx, 5, 0);
+  scene.add(fill); scene.add(fill.target);
+  const hemi = new THREE.HemisphereLight(0x000000, PINK, 0.08); scene.add(hemi);
+
+  /* the flood: light from inside the business pours out through the open doorway, across the floor */
+  const SO = new THREE.Vector3(cx, 8, -9);
+  const flood = new THREE.SpotLight(PINK, 0, 0, 0.9, 0.5, 2);
+  flood.position.copy(SO); flood.target.position.set(cx, 0, 6);
+  flood.castShadow = true;
+  flood.shadow.mapSize.set(2048, 2048);
+  flood.shadow.camera.near = 4; flood.shadow.camera.far = 60;
+  flood.shadow.bias = -0.0004; flood.shadow.normalBias = 0.02; flood.shadow.radius = 4;
+  scene.add(flood); scene.add(flood.target);
+  /* spill that washes the inner face of the swung leaf pink */
+  const wash = new THREE.PointLight(PINK, 0, 12, 2);
+  wash.position.set(cx + 0.2, 7, 0.9); scene.add(wash);
+
+  /* volumetric shafts: the doorway's own outline projected out toward the viewer, soft at the silhouettes */
+  const shaftMat = op => new THREE.ShaderMaterial({
+    uniforms:{uCol:{value:new THREE.Vector3(254/255, 66/255, 180/255)}, uOp:{value:0}, uTop:{value:10.6}, uBase:{value:op}},
+    vertexShader:`attribute float aT; varying float vT; varying vec3 vN; varying vec3 vV; varying float vY;
+      void main(){ vT = aT; vec4 wp = modelMatrix * vec4(position, 1.0); vY = wp.y; vec4 mv = viewMatrix * wp;
+        vN = normalize(normalMatrix * normal); vV = normalize(-mv.xyz); gl_Position = projectionMatrix * mv; }`,
+    fragmentShader:`uniform vec3 uCol; uniform float uOp; uniform float uTop; varying float vT; varying vec3 vN; varying vec3 vV; varying float vY;
+      void main(){ float f = abs(dot(normalize(vN), normalize(vV)));
+        float a = uOp * pow(1.0 - vT, 2.2) * pow(f, 1.6) * (1.0 - smoothstep(uTop, uTop + 2.5, vY));
+        gl_FragColor = vec4(uCol, a); }`,
+    transparent:true, depthWrite:false, blending:THREE.AdditiveBlending, side:THREE.DoubleSide, toneMapped:false
+  });
+  function makeShaft(O, zFar, op){
+    const n = holePts.length, pos = [], tt = [], idx = [];
+    const K = (zFar - O.z) / (0.03 - O.z);
+    for (let i = 0; i < n; i++){
+      const p = holePts[i], py = Math.max(p.y, 0);
+      pos.push(p.x, py, 0.03); tt.push(0);
+      pos.push(O.x + (p.x - O.x)*K, O.y + (py - O.y)*K, zFar); tt.push(1);
+    }
+    for (let i = 0; i < n; i++){ const j = (i+1) % n; const a = 2*i, b = 2*i+1, c = 2*j, d = 2*j+1; idx.push(a, c, b, b, c, d); }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+    geo.setAttribute('aT', new THREE.Float32BufferAttribute(tt, 1));
+    geo.setIndex(idx); geo.computeVertexNormals();
+    const m = new THREE.Mesh(geo, shaftMat(op)); m.renderOrder = 2; m.frustumCulled = false;
+    scene.add(m); return m;
+  }
+  const shafts = [makeShaft(SO, 16, 0.55), makeShaft(new THREE.Vector3(cx, 6, -16), 18, 0.32)];
+  function setFlood(k){
+    flood.intensity = 1700*k; wash.intensity = 14*k;
+    shafts.forEach(s => { s.material.uniforms.uOp.value = s.material.uniforms.uBase.value * k; s.visible = k > 0.001; });
+  }
+
+  const hc = document.createElement('canvas'); hc.width = hc.height = 256;
+  const hxx = hc.getContext('2d');
+  const hg = hxx.createRadialGradient(128,128,0,128,128,128);
+  hg.addColorStop(0,'rgba(254,66,180,0.9)'); hg.addColorStop(0.35,'rgba(254,66,180,0.35)'); hg.addColorStop(1,'rgba(254,66,180,0)');
+  hxx.fillStyle = hg; hxx.fillRect(0,0,256,256);
+  const hazeTex = new THREE.CanvasTexture(hc); hazeTex.colorSpace = THREE.SRGBColorSpace; hazeTex.anisotropy = aniso; hazeTex.generateMipmaps = true; hazeTex.minFilter = THREE.LinearMipmapLinearFilter;
+  const haze = new THREE.Sprite(new THREE.SpriteMaterial({map:hazeTex, blending:THREE.AdditiveBlending, depthWrite:false, transparent:true, opacity:0.2, toneMapped:false}));
+  haze.position.set(cx - 0.4, 5.2, 0.6); haze.scale.set(11, 17, 1); scene.add(haze);
+
+  const camera = new THREE.PerspectiveCamera(36, W/H, 1, 160);
+  const dir = new THREE.Vector3(-0.32, 0.24, 1).normalize();
+  const C = new THREE.Vector3(cx, 5, 0);
+  camera.position.copy(C).addScaledVector(dir, 30);
+  camera.lookAt(C); camera.updateMatrixWorld();
+  const fwd = new THREE.Vector3(0,0,-1).applyQuaternion(camera.quaternion);
+  const up = new THREE.Vector3(0,1,0).applyQuaternion(camera.quaternion);
+  const right = new THREE.Vector3(1,0,0).applyQuaternion(camera.quaternion);
+  const proj = v => { const p = v.clone().project(camera); return {x:(p.x+1)/2*W, y:(1-p.y)/2*H}; };
+  const tanH = Math.tan(THREE.MathUtils.degToRad(camera.fov/2));
+
+  function fitPose(doorTop, doorBase, midX){
+    camera.position.copy(C).addScaledVector(dir, 30);
+    const hD = doorBase - doorTop, midD = (doorBase + doorTop)/2;
+    for (let i = 0; i < 40; i++){
+      camera.updateMatrixWorld();
+      const t = proj(new THREE.Vector3(cx,10,0)), b = proj(new THREE.Vector3(cx,0,0));
+      const dist = camera.position.distanceTo(C);
+      const newDist = dist * (b.y - t.y) / hD;
+      camera.position.addScaledVector(fwd, dist - newDist);
+      camera.updateMatrixWorld();
+      const t2 = proj(new THREE.Vector3(cx,10,0)), b2 = proj(new THREE.Vector3(cx,0,0));
+      const k = 2*newDist*tanH/H;
+      camera.position.addScaledVector(up, -((t2.y+b2.y)/2 - midD)*k);
+      camera.position.addScaledVector(right, ((t2.x+b2.x)/2 - midX)*k);
+    }
+    camera.updateMatrixWorld();
+    return camera.position.clone();
+  }
+  const P = [null, null];
+  function setCam(pose, push){
+    camera.position.lerpVectors(P[0], P[1], pose);
+    const d = camera.position.distanceTo(C);
+    camera.position.addScaledVector(fwd, d*push);
+    camera.updateMatrixWorld();
+  }
+
+  const ray = new THREE.Raycaster(); const plane = new THREE.Plane(new THREE.Vector3(0,1,0), 0);
+  const floorAt = (sx, sy) => { ray.setFromCamera(new THREE.Vector2(sx/W*2-1, -(sy/H*2-1)), camera); const p = new THREE.Vector3(); return ray.ray.intersectPlane(plane, p) ? p : null; };
+
+  function aimSpot(poolEndY, sx){
+    const farP = floorAt(sx, poolEndY);
+    const zFar = farP ? Math.max(6, Math.min(farP.z, 30)) : 14;
+    const phiN = 0.17, phiF = Math.atan((zFar - LZ)/LY);
+    const alpha = (phiF - phiN)/2, phiC = phiN + alpha;
+    spot.angle = alpha;
+    spot.target.position.set(LX, 0, LZ + LY*Math.tan(phiC));
+    spot.target.updateMatrixWorld();
+  }
+
+  const theta = THREE.MathUtils.degToRad(OPEN_DEG);
+  const litRange = (z) => {
+    const t = (z - LZ)/(-LZ);
+    const yh = LY*(1 - 1/t);
+    if (yh < 0.05 || yh > 9.9) return null;
+    const row = rowAt(g.rows, yh); if (!row) return null;
+    const lrow = rowAt(leafRows, yh);
+    let lo = 1e9, hi = -1e9;
+    for (let i = 0; i <= 80; i++){
+      const x0 = row.l + (row.r - row.l)*i/80;
+      const xf = LX + t*(x0 - LX);
+      let blocked = false;
+      if (lrow){
+        const Lw = hx - (lrow.l - BEV);
+        const tip = [hx - Lw*Math.cos(theta), HZ + Lw*Math.sin(theta)];
+        blocked = segHit([x0,0],[xf,z],[hx,HZ],tip);
+      }
+      if (!blocked){ lo = Math.min(lo, xf); hi = Math.max(hi, xf); }
+    }
+    return hi > lo ? [lo, hi] : null;
+  };
+  const litScreen = (sy) => {
+    const p = floorAt(W/2, sy); if (!p) return null;
+    const r = litRange(p.z); if (!r) return null;
+    const a = proj(new THREE.Vector3(r[0],0,p.z)), b = proj(new THREE.Vector3(r[1],0,p.z));
+    return {l:Math.min(a.x,b.x), r:Math.max(a.x,b.x)};
+  };
+  function zoomFor(pose, push){
+    setCam(pose, push);
+    const r = rowAt(g.rows, 4.5) || {l:cx-0.6, r:cx+0.6};
+    const sx = (r.l + r.r)/2;
+    const a = proj(new THREE.Vector3(r.l,4.5,0)), b = proj(new THREE.Vector3(r.r,4.5,0));
+    const tp = proj(new THREE.Vector3(sx,9.2,0)), bt = proj(new THREE.Vector3(sx,0.6,0));
+    const O = {x:(a.x+b.x)/2, y:(tp.y+bt.y)/2};
+    const ws = Math.max(4, Math.abs(b.x-a.x)), hs = Math.max(4, Math.abs(bt.y-tp.y));
+    const Z = Math.min(60, Math.max(9, 1.15*2*Math.max(O.x, W-O.x)/ws, 1.15*2*Math.max(O.y, H-O.y)/hs));
+    return {O, Z};
+  }
+  return {renderer, scene, camera, pivot, spot, hemi, haze, P, setFlood, fitPose, setCam, aimSpot, litScreen, proj, cx, zoomFor,
+    baseScreen: () => proj(new THREE.Vector3(cx,0,0.3))};
+}
+
+/* ---------- state & render ---------- */
+const st = {open:0, pose:0, push:0, edge:1, halo:0.14, hemi:0.08, zoom:1};
+let WG = null, tl = null, ready = false, flickerOn = false;
+const world = $('world');
+function flick(t){
+  if (!flickerOn) return 1;
+  return t < 1/30 ? 0.3 : t < 2/30 ? 1 : t < 3/30 ? 0.4 : 1;
+}
+function apply(t){
+  WG.pivot.rotation.y = THREE.MathUtils.degToRad(st.open);
+  WG.setCam(st.pose, st.push);
+  WG.spot.intensity = 900 * st.edge * flick(t);
+  WG.hemi.intensity = st.hemi;
+  WG.haze.material.opacity = st.halo;
+  WG.setFlood(Math.pow(Math.min(1, Math.max(0, st.open / OPEN_DEG)), 0.6));
+  world.style.transform = st.zoom > 1.0001 ? `scale(${st.zoom})` : 'none';
+  WG.renderer.render(WG.scene, WG.camera);
+}
+window.renderFrame = function(t){
+  if (!ready) return;
+  t = Math.max(0, Math.min(LEN, +t || 0));
+  tl.time(t, false);
+  apply(t);
+};
+
+function makePlan(){
+  let sc = (CUT.scenes || []).map(s => ({id:s.id, start:+s.start, end:+s.end,
+    lines:(s.lines || []).filter(k => copy(k).trim() !== '')}));
+  if (sc.length === 1 && sc[0].id === 's3' && sc[0].lines.includes('h1')){
+    const s = sc[0], mid = s.start + Math.min(2.6, (s.end - s.start)*0.42);
+    sc = [{id:'s1', start:s.start, end:mid, lines:['h1']}, {id:'s3', start:mid, end:s.end, lines:s.lines.filter(k => k !== 'h1')}];
+  }
+  return sc;
+}
+
+/* ---------- setup ---------- */
+F.setup(async () => {
+  await Promise.all([document.fonts.load('900 100px GravityX'), document.fonts.load('600 40px Poppins')]).catch(e => console.error(e));
+  await Promise.all(['logoPink','logoBlack','endLogo'].map(id => $(id).decode().catch(e => console.error(e))));
+  if (!document.fonts.check('900 40px GravityX', variants('h1').join(' '))) console.warn('GravityX glyph coverage check failed');
+  CAP = capRatio();
+  $('frame').classList.add(SIDE ? 'side' : 'stack');
+
+  const plan = makePlan();
+  const used = new Set(); plan.forEach(s => s.lines.forEach(k => used.add(k)));
+  const has = id => plan.some(s => s.id === id);
+
+  const lg = placeLogo($('logoPink')); placeLogo($('logoBlack'));
+
+  /* hook */
+  let hookBottom = topY, hookL = null, hookFs = PF.hook*S/CAP;
+  if (used.has('h1')){
+    const el = $('hook'); el.classList.remove('hidden');
+    el.style.left = mL + 'px'; el.style.top = topY + 'px';
+    const fsMax = PF.hook*S/CAP;
+    hookFs = fitAll(el, 'h1', fsMax, fsMax*0.4, colW, SIDE ? 3 : (PF.hl || 2), SIDE ? (lg.top - 0.1*H - topY) : PF.hookH*H);
+    hookL = buildLines(el);
+    hookBottom = topY + el.offsetHeight;
+  }
+  /* proof: both lines as statements on the dark wall, one shared size (white, then pink) */
+  let p1Bottom = hookBottom, p1L = null, p2L = null;
+  const pKeys = ['p1','p2'].filter(k => used.has(k));
+  if (pKeys.length){
+    const gapP = (SIDE ? 0.035 : 0.02)*H;
+    const availP = SIDE ? (lg.top - 0.08*H - topY) : (lg.top - topY - (PF.door + PF.s1Gap + PF.s1Base)*H);
+    const each = (availP - (pKeys.length - 1)*gapP) / pKeys.length;
+    /* landscape: the proof lines are set at the hook's own size (never below a 7% cap of the frame height) */
+    const fsMax = SIDE ? hookFs : PF.p1*S/CAP;
+    const fsMin = SIDE ? Math.min(fsMax, 0.07*H/CAP) : fsMax*0.35;
+    let fs = Infinity;
+    pKeys.forEach(k => { const el = $(k); el.classList.remove('hidden'); el.style.left = mL + 'px'; fs = Math.min(fs, fitAll(el, k, fsMax, fsMin, colW, SIDE ? 3 : 2, each, SIDE)); });
+    let y = topY;
+    pKeys.forEach(k => {
+      const el = $(k);
+      el.textContent = norm(copy(k)); el.style.width = colW + 'px'; el.style.fontSize = fs + 'px'; el.style.top = y + 'px';
+      const L = buildLines(el); if (k === 'p1') p1L = L; else p2L = L;
+      y += el.offsetHeight + gapP;
+    });
+    p1Bottom = y - gapP;
+  }
+
+  /* world + camera poses */
+  WG = await buildWorld();
+  if (!SIDE){
+    WG.P[0] = WG.fitPose(hookBottom + PF.s1Gap*H, lg.top - PF.s1Base*H, PF.mid*W);
+    WG.P[1] = WG.fitPose(p1Bottom + PF.s1Gap*H, lg.top - PF.s1Base*H, PF.mid*W);
+  } else {
+    const d0 = PF.d0 || [0.10, 0.80], d1 = PF.d1 || [0.14, 0.76];
+    WG.P[0] = WG.fitPose(d0[0]*H, d0[1]*H, PF.mid*W);
+    WG.P[1] = WG.fitPose(d1[0]*H, d1[1]*H, (PF.mid + 0.015)*W);
+  }
+  WG.setCam(1, 0);
+  WG.aimSpot(SIDE ? H - botPad*0.6 : lg.top + lg.h*0.3, SIDE ? (PF.mid + 0.015)*W : W/2);
+
+  /* zoom through the doorway */
+  const s3i = plan.findIndex(s => s.id === 's3');
+  const prevS3 = s3i > 0 ? plan[s3i-1].id : null;
+  const zm = prevS3 === 's2' ? WG.zoomFor(1, 0.03) : WG.zoomFor(0, prevS3 === 's1' ? 0.02 : 0);
+  world.style.transformOrigin = `${zm.O.x}px ${zm.O.y}px`;
+
+  /* scene 3 layout: answer + CTA on pink, then the end card */
+  const ansKey = used.has('a1') ? 'a1' : (used.has('a1s') ? 'a1s' : null);
+  const hasCta = used.has('cta');
+  let ansL = null;
+  if (has('s3')){
+    $('s3grp').classList.remove('hidden'); $('end').classList.remove('hidden');
+    const cfs = Math.round(FMT === '191x1' ? Math.max(0.042*S, 0.065*H) : 0.042*S), ph = Math.round(cfs*(FMT === '191x1' ? 2.3 : 2.6));
+    [$('cta'), $('ctaEnd')].forEach(p => {
+      p.style.fontSize = cfs + 'px'; p.style.height = ph + 'px'; p.style.padding = `0 ${Math.round(cfs*1.15)}px`;
+      p.querySelector('.ctaT').textContent = copy('cta');
+      if (hasCta) p.classList.remove('hidden');
+    });
+    const ctaH = hasCta ? ph : 0;
+    const cta = $('cta');
+    const ansW = W - mL - mR;
+    if (ansKey){
+      const el = $('ans'); el.classList.remove('hidden'); el.style.left = mL + 'px';
+      const fsMax = (ansKey === 'a1s' ? 0.42 : 0.26)*S/CAP;
+      const availH = (lg.top - 0.06*H) - (topY + 0.06*H) - ctaH - 0.04*H;
+      fitAll(el, ansKey, fsMax, fsMax*0.3, ansW, ansKey === 'a1s' ? 1 : 4, availH);
+      ansL = buildLines(el);
+      const h = el.offsetHeight;
+      const blockH = h + (hasCta ? 0.035*H + ctaH : 0);
+      const top = Math.max(topY + 0.04*H, 0.47*H - blockH/2);
+      el.style.top = top + 'px';
+      if (hasCta){ cta.style.left = (mL + Math.round(0.02*ansL.ins[0].offsetHeight)) + 'px'; cta.style.top = Math.round(top + h + 0.035*H) + 'px'; }
+    } else if (hasCta){ cta.style.left = mL + 'px'; cta.style.top = Math.round(0.45*H) + 'px'; }
+    /* end card */
+    const e = $('endLogo');
+    const ew = Math.round(Math.min(0.4*S, 0.42*W)), eh = ew*1150/3782;
+    const gap = Math.max(eh*0.9, 0.05*S);
+    const total = eh + (hasCta ? gap + ph : 0);
+    const cy = (safe.top + (H - safe.bottom))/2;
+    const etop = Math.round(cy - total/2);
+    e.style.width = ew + 'px'; e.style.left = Math.round((W - ew)/2) + 'px'; e.style.top = etop + 'px';
+    if (hasCta){ const c = $('ctaEnd'); c.style.top = Math.round(etop + eh + gap) + 'px'; c.style.left = Math.round((W - c.offsetWidth)/2) + 'px'; }
+  }
+
+  /* ---------- timeline ---------- */
+  tl = gsap.timeline({paused:true});
+  tl.set({}, {}, LEN);
+  const FT = (tg, from, to, pos) => tl.fromTo(tg, from, Object.assign({immediateRender:false}, to), Math.max(0, pos));
+  const dirX = RTL ? -1 : 1;
+
+  if (hookL) gsap.set(hookL.ins, {yPercent:130, opacity:0});
+  if (p1L) gsap.set(p1L.ins, {yPercent:130, opacity:0});
+  if (p2L) gsap.set(p2L.ins, {yPercent:130, opacity:0});
+  if (ansL) gsap.set(ansL.ins, {yPercent:130, opacity:0});
+  gsap.set('#cta', {scale:0.92, opacity:0, transformOrigin:'0% 50%'});
+  gsap.set('#end', {x:W*dirX});
+  gsap.set('#s3grp', {x:0});
+
+  const SCENES = {};
+  SCENES.s1 = (tl, win, lines, idx) => {
+    const t0 = win.start, d = win.end - win.start;
+    if (idx === 0 && t0 < 0.05) flickerOn = true;
+    if (hookL && lines.includes('h1')){
+      if (t0 < 0.05){
+        gsap.set(hookL.ins, {yPercent:0, opacity:1});
+        FT(hookL.words, {scale:1.08}, {scale:1, duration:0.14, ease:'power1.out', stagger:0.07}, t0);
+      } else {
+        FT(hookL.ins, {yPercent:130}, {yPercent:0, duration:0.6, ease:'expo.out', stagger:0.07}, t0);
+        FT(hookL.ins, {opacity:0}, {opacity:1, duration:0.12, ease:'none', stagger:0.07}, t0);
+      }
+      if (idx < plan.length - 1)
+        FT(hookL.ins, {yPercent:0, opacity:1}, {yPercent:-130, opacity:0, duration:0.3, ease:'power2.in', stagger:0.04}, win.end - 0.25);
+    }
+    FT(st, {halo:0.14}, {halo:0.2, duration:0.6, ease:'power2.out'}, t0);
+    FT(st, {edge:1}, {edge:1.12, duration:0.35, ease:'sine.inOut', yoyo:true, repeat:1}, t0 + Math.min(1.1, d*0.4));
+    FT(st, {push:0}, {push:0.02, duration:d, ease:'none'}, t0);
+    /* wind-up: the door cracks before it swings */
+    if (idx < plan.length - 1) FT(st, {open:0}, {open:CRACK_DEG, duration:0.35, ease:'power2.in'}, win.end - 0.4);
+  };
+  SCENES.s2 = (tl, win, lines, idx) => {
+    const t0 = win.start, d = win.end - win.start;
+    const pushPrev = (idx > 0 && plan[idx-1].id === 's1') ? 0.02 : 0;
+    const from = (idx > 0 && plan[idx-1].id === 's1') ? CRACK_DEG : 0;
+    FT(st, {open:from}, {open:OPEN_DEG, duration:1.1, ease:'back.out(1.3)'}, t0 - 0.05);
+    FT(st, {pose:0}, {pose:1, duration:1.0, ease:'power2.inOut'}, t0 - 0.05);
+    FT(st, {push:pushPrev}, {push:0, duration:0.9, ease:'power2.inOut'}, t0);
+    FT(st, {push:0}, {push:0.03, duration:Math.max(0.5, d - 1.2), ease:'none'}, t0 + 0.9);
+    FT(st, {hemi:0.08}, {hemi:0.35, duration:0.8, ease:'power2.out'}, t0 - 0.05);
+    FT(st, {halo:0.2}, {halo:0.5, duration:0.8, ease:'power2.out'}, t0 - 0.05);
+    FT(st, {halo:0.5}, {halo:0.42, duration:Math.min(1.2, d*0.25), ease:'sine.inOut', yoyo:true, repeat:1}, t0 + 1.4);
+    const last = idx === plan.length - 1;
+    const outT = win.end - 0.3;
+    if (p1L && lines.includes('p1')){
+      FT(p1L.ins, {yPercent:130}, {yPercent:0, duration:0.6, ease:'expo.out', stagger:0.07}, t0 + 0.05);
+      FT(p1L.ins, {opacity:0}, {opacity:1, duration:0.12, ease:'none', stagger:0.07}, t0 + 0.05);
+      if (!last) FT(p1L.ins, {yPercent:0, opacity:1}, {yPercent:-130, opacity:0, duration:0.3, ease:'power2.in', stagger:0.04}, outT);
+    }
+    if (p2L && lines.includes('p2')){
+      const t2 = t0 + (p1L && lines.includes('p1') ? 0.75 : 0.1);
+      FT(p2L.ins, {yPercent:130}, {yPercent:0, duration:0.6, ease:'expo.out', stagger:0.07}, t2);
+      FT(p2L.ins, {opacity:0}, {opacity:1, duration:0.12, ease:'none', stagger:0.07}, t2);
+      if (!last) FT(p2L.ins, {yPercent:0, opacity:1}, {yPercent:-130, opacity:0, duration:0.3, ease:'power2.in', stagger:0.04}, outT);
+    }
+  };
+  SCENES.s3 = (tl, win, lines, idx) => {
+    const t0 = win.start;
+    const prev = idx > 0 ? plan[idx-1].id : null;
+    let zStart, zDur;
+    if (prev === 's2'){ zStart = t0 - 0.3; zDur = 0.5; }
+    else {
+      const o = prev ? t0 - 0.1 : t0 + 0.6;
+      FT(st, {open:prev === 's1' ? CRACK_DEG : 0}, {open:OPEN_DEG, duration:0.75, ease:'back.out(1.3)'}, o);
+      FT(st, {hemi:0.08}, {hemi:0.35, duration:0.45, ease:'power2.out'}, o);
+      FT(st, {halo:0.2}, {halo:0.5, duration:0.45, ease:'power2.out'}, o);
+      zStart = o + 0.55; zDur = 0.45;
+    }
+    FT(st, {zoom:1}, {zoom:zm.Z, duration:zDur, ease:'power2.in'}, zStart);
+    const pinkT = zStart + zDur - 0.15;
+    FT('#pinkfield', {opacity:0}, {opacity:1, duration:0.15, ease:'none'}, pinkT);
+    FT('#logoPink', {opacity:1}, {opacity:0, duration:0.15, ease:'none'}, pinkT);
+    FT('#logoBlack', {opacity:0}, {opacity:1, duration:0.15, ease:'none'}, pinkT);
+    const aT = zStart + zDur + 0.05;
+    const whipT = Math.max(aT + 1.2, win.end - 1.4);
+    FT('#pinkcore', {yPercent:0}, {yPercent:2, duration:Math.max(0.5, whipT - pinkT), ease:'none'}, pinkT);
+    let ctaT = aT;
+    if (ansL && (lines.includes('a1') || lines.includes('a1s'))){
+      FT(ansL.ins, {yPercent:130}, {yPercent:0, duration:0.6, ease:'expo.out', stagger:0.07}, aT);
+      FT(ansL.ins, {opacity:0}, {opacity:1, duration:0.12, ease:'none', stagger:0.07}, aT);
+      ctaT = aT + 0.2 + (ansL.ins.length - 1)*0.07;
+    }
+    if (hasCta){
+      FT('#cta', {scale:0.92}, {scale:1, duration:0.4, ease:'back.out(1.4)'}, ctaT);
+      FT('#cta', {opacity:0}, {opacity:1, duration:0.12, ease:'none'}, ctaT);
+      FT('#cta svg', {x:0}, {x:6*S/1080*dirX, duration:0.22, ease:'power2.out', yoyo:true, repeat:1}, Math.min(ctaT + 1.0, whipT - 0.5));
+    }
+    const blur = Math.round(14*S/1080);
+    FT('#s3grp', {x:0}, {x:-W*dirX, duration:0.2, ease:'power3.inOut'}, whipT);
+    FT('#end', {x:W*dirX}, {x:0, duration:0.2, ease:'power3.inOut'}, whipT);
+    FT(['#s3grp','#end'], {filter:'blur(0px)'}, {filter:`blur(${blur}px)`, duration:0.1, ease:'power1.in', yoyo:true, repeat:1}, whipT);
+  };
+
+  plan.forEach((s, i) => { if (SCENES[s.id]) SCENES[s.id](tl, s, s.lines, i); });
+
+  ready = true;
+  window.renderFrame(0);
+});
+</script>
+<script>(function controllerV2() {
+  const F = window.FORMA, isStatic = F.stage === 'preview' || F.kind === 'poster';
+  if (isStatic) {
+    const send = () => {
+      try {
+        parent.postMessage({type:'forma:time', t:0, duration:0, playing:false, timeline:false, static:true, format:F.format, lang:F.lang, scene:F.scene}, '*');
+      } catch {}
+    };
+    const draw = () => { try { window.renderFrame?.(0); } catch (e) { console.error(e); } send(); };
+    addEventListener('message', e => {
+      if (e.source !== parent || !e.data) return;
+      if (e.data.type === 'forma:hello') send();
+    });
+    const loaded = document.readyState === 'complete' ? Promise.resolve() : new Promise(r => addEventListener('load', r, {once:true}));
+    Promise.all([loaded, document.fonts.ready])
+      .then(async () => { for (const fn of F._setups) await fn(); await F._screensReady?.(); })
+      .catch(e => console.error(e))
+      .then(() => { F.playing = false; draw(); });
+    return;
+  }
+
+  const D = F.length, params = new URLSearchParams(location.search);
+  let t = Math.max(0, Math.min(D, Number(params.get('t')) || 0)), playing = !params.has('paused'), last = null, started = false;
+  const send = () => {
+    try {
+      parent.postMessage({type:'forma:time', t, duration:D, playing, timeline:typeof window.renderFrame === 'function', format:F.format, lang:F.lang, length:D}, '*');
+    } catch {}
+  };
+  const draw = () => { try { window.renderFrame?.(t); } catch (e) { console.error(e); } send(); };
+  function tick(now) {
+    if (!playing) return;
+    if (last !== null) t = Math.min(D, t + (now - last) / 1000);
+    last = now;
+    draw();
+    if (t >= D) { playing = F.playing = false; send(); return; }
+    requestAnimationFrame(tick);
+  }
+  function play() { if (!started) return; if (t >= D) t = 0; playing = F.playing = true; last = null; requestAnimationFrame(tick); }
+  function pause() { playing = F.playing = false; draw(); }
+  addEventListener('message', e => {
+    if (e.source !== parent || !e.data) return;
+    const m = e.data;
+    if (m.type === 'forma:play') play();
+    if (m.type === 'forma:pause') pause();
+    if (m.type === 'forma:seek') { t = Math.max(0, Math.min(D, Number(m.t) || 0)); if (!playing) draw(); }
+    if (m.type === 'forma:hello') send();
+  });
+  const loaded = document.readyState === 'complete' ? Promise.resolve() : new Promise(r => addEventListener('load', r, {once:true}));
+  Promise.all([loaded, document.fonts.ready])
+    .then(async () => { for (const fn of F._setups) await fn(); await F._screensReady?.(); })
+    .catch(e => console.error(e))
+    .then(() => { started = true; F.playing = playing; draw(); if (playing) play(); });
+})()</script></body>
+</html>
