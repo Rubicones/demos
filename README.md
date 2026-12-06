@@ -6,7 +6,8 @@ Showcase pages with demo ads for brands we pitch. Plain static files, no build s
 |---|---|
 | `/tilvo/` | `tilvo/` |
 | `/finom/` | `finom/` |
-| `/` | redirects to toggle.studio |
+| `/` | redirects to concepts.toggle.studio |
+| anything else | `404.html`, which sends the visitor on to concepts.toggle.studio |
 
 Each folder is the demo exactly as exported: `index.html` with the page, `p/` the rendered videos (one per film × format,
 some per language), `films/` the films' own pages, loaded as transparent text layers over the videos, `posters/`,
