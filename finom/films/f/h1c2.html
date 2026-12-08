@@ -3,13 +3,14 @@
 <head><script>(function(){var q=new URLSearchParams((location.search||'')+'&'+location.hash.slice(1)),m=q.get('mode');if(!m)return;
 var C={"plate":["#world"],"off":["#world"]};window.__labMode=m;
 if(location.protocol==='file:'){Object.defineProperty(HTMLImageElement.prototype,'crossOrigin',{set:function(){},get:function(){return null},configurable:true});Object.defineProperty(HTMLMediaElement.prototype,'crossOrigin',{set:function(){},get:function(){return null},configurable:true});var sa=Element.prototype.setAttribute;Element.prototype.setAttribute=function(n,v){if(String(n).toLowerCase()==='crossorigin')return;return sa.call(this,n,v)};var unc=function(){[].forEach.call(document.querySelectorAll('[crossorigin]'),function(e){e.removeAttribute('crossorigin')})};document.addEventListener('DOMContentLoaded',unc);new MutationObserver(unc).observe(document.documentElement,{childList:true,subtree:true});}var st=document.createElement('style');
-st.textContent='.lab-off{opacity:0!important}'+(m==='layer'?'html,body,#stage,#frame{background:transparent!important}':'');document.head.appendChild(st);
+st.textContent='.lab-off{opacity:0!important}'+(m==='layer'&&!C.opaque?['html','body','#stage','#frame'].concat(C.clear||[]).join(',')+'{background:transparent!important}':'');document.head.appendChild(st);
 function isPlate(el){return C.plate.some(function(s){return el.matches(s)})}
 function mark(){if(m==='plate'){var p=document.querySelector(C.plate[0]);if(!p)return;var par=p.parentElement;
   [].forEach.call(par.children,function(ch){if(!isPlate(ch)&&ch.tagName!=='SCRIPT'&&ch.tagName!=='STYLE')ch.classList.add('lab-off')});
   (C.plateOff||[]).forEach(function(s){[].forEach.call(document.querySelectorAll(s),function(e){e.classList.add('lab-off')})});}
  else{C.off.forEach(function(s){[].forEach.call(document.querySelectorAll(s),function(e){e.classList.add('lab-off')})});}}
 document.addEventListener('DOMContentLoaded',function(){mark();new MutationObserver(mark).observe(document.body,{childList:true,subtree:true});
+ if(m==='layer'&&C.under){var P=document.querySelector(C.under[0]),E=document.querySelector(C.under[1]);if(P&&E){var sync=function(){var s=P.style;if(s.visibility==='hidden'){E.style.clipPath='none';E.style.visibility='visible';return;}var cp=s.clipPath||'';var mm=cp.match(/polygon((.*))/);if(!mm){E.style.visibility='hidden';return;}E.style.visibility='visible';var W=E.clientWidth,H=E.clientHeight;var d='M0 0H'+W+'V'+H+'H0Z M'+mm[1].split(',').map(function(q){return q.trim().replace(/px/g,'');}).join(' L')+' Z';E.style.clipPath='path(evenodd, "'+d+'")';};new MutationObserver(sync).observe(P,{attributes:true,attributeFilter:['style']});sync();}}
  if(m==='layer'){var t=setInterval(function(){if(window.FORMA){window.FORMA.syncVideo=function(v){if(v&&!v.paused)v.pause()};}},50);setTimeout(function(){clearInterval(t)},20000);
   var d=Object.getOwnPropertyDescriptor(HTMLMediaElement.prototype,'play');HTMLMediaElement.prototype.play=function(){return Promise.resolve()};}});})();</script><script>try{Object.defineProperty(window,'devicePixelRatio',{get:()=>1,configurable:true})}catch(e){}</script><script>(function(){try{var q=new URLSearchParams((location.search||'')+'&'+location.hash.slice(1));var pr=Number(q.get('pr'))||1;var tier=pr<=.6?'.half':pr<.95?'.m':'';var LAYER=/(^|[&#?])mode=layer/.test(location.search+'&'+location.hash);
 var B=null;try{B=parent.__labBlobs||null}catch(e){}
@@ -553,14 +554,14 @@ html,body{margin:0;padding:0;width:100vw;height:100vh;background:#000;overflow:h
 .logo{position:absolute;display:block;height:auto}
 #logoPink{z-index:4}
 #s3grp{position:absolute;inset:0;z-index:5;pointer-events:none}
-#pinkfield{position:absolute;inset:0;opacity:0;overflow:hidden;background:linear-gradient(180deg,#FE42B4 0%,#FE42B4 70%,#F23BAC 100%)}
-#pinkcore{position:absolute;inset:0;background:radial-gradient(70% 42% at 50% 34%, rgba(255,214,238,.85) 0%, rgba(255,150,212,.45) 38%, rgba(254,66,180,0) 72%)}
+#pinkfield{position:absolute;inset:0;opacity:0;overflow:hidden;background:#FE42B4}
+#pinkcore{position:absolute;inset:-4% 0;background:linear-gradient(180deg,rgba(255,255,255,.07) 0%,rgba(255,255,255,0) 48%,rgba(0,0,0,.035) 100%)}
 #end{position:absolute;inset:0;z-index:6;background:#000}
 .hidden{display:none!important}
 </style>
 <script type="application/json" id="forma-motion">{"scenes":{
 "s1":{"in":"Hard cut from black. The pink hairline around the closed white '1' flickers on over 3 frames, the halo breathes up to full; the hook stamps word by word (scale 1.08→1).","hold":"Held breath: the edge light pulses once, camera creeps forward 2%.","out":"Hook masks out upward as the '1' starts to swing on its right-edge hinge."},
-"s2":{"in":"After a 4° crack (wind-up), the extruded '1' swings on its right hinge 4→112° over 1.1 s (back.out 1.3), its thickness and pink-washed inner face turning to camera; the flood spot, volumetric shafts and spill ramp with the opening; line one masks in white where the hook was, line two masks in pink below it at the same size.","hold":"Slow push-in 3% toward the doorway, halo breathes.","out":"Camera dolly through the doorway: scale 1→Z centred on the opening (0.5 s, power2.in) into flat pink."},
+"s2":{"in":"After a 4° crack (wind-up), the extruded '1' swings on its right hinge 4→112° over 1.1 s (back.out 1.3), its thickness and softly pink-lit matte inner face turning to camera; one soft, even satin-magenta light spreads across the near-black floor with the opening (no haze, no bloom); line one masks in white where the hook was, line two masks in pink below it at the same size.","hold":"Slow push-in 3% toward the doorway, halo breathes.","out":"Camera dolly through the doorway: scale 1→Z centred on the opening (0.5 s, power2.in) into flat pink."},
 "s3":{"in":"Inside the light. The answer masks in large in black, the black CTA pill pops (back.out 1.4).","hold":"Light core drifts down 2%; the pill arrow nudges right once.","out":"Whip pan to the black end card: pink wordmark centred, pink CTA pill, held still to the end."}},
 "cut6":"s1 (0–2.6 s), then the door flies open straight into full pink with 'OPEN.' and the CTA, whip to the end card.",
 "recurring":"The giant white Gravity '1' door and its pink light; the CTA pill carries across the whip."}</script>
@@ -811,14 +812,15 @@ async function buildWorld(){
   wallShape.moveTo(-70,-3); wallShape.lineTo(70,-3); wallShape.lineTo(70,45); wallShape.lineTo(-70,45); wallShape.lineTo(-70,-3);
   wallShape.holes.push(new THREE.Path(holePts));
   const wallGeo = new THREE.ExtrudeGeometry(wallShape, {depth:0.5, bevelEnabled:false, curveSegments:1});
-  const wall = new THREE.Mesh(wallGeo, new THREE.MeshStandardMaterial({color:0x0b0b0b, roughness:0.85, metalness:0, side:THREE.DoubleSide, shadowSide:THREE.DoubleSide}));
+  const wall = new THREE.Mesh(wallGeo, new THREE.MeshStandardMaterial({color:0x070707, roughness:0.95, metalness:0, side:THREE.DoubleSide, shadowSide:THREE.DoubleSide}));
   wall.position.z = -0.5; wall.castShadow = true; scene.add(wall);
 
   const gc = document.createElement('canvas'); gc.width = 512; gc.height = 1024;
   const gx = gc.getContext('2d');
+  /* the room behind the door: an even satin magenta, only a faint vertical sheen (no hot core) */
   gx.fillStyle = '#FE42B4'; gx.fillRect(0,0,512,1024);
-  const rg = gx.createRadialGradient(256, 430, 10, 256, 470, 520);
-  rg.addColorStop(0, '#FFE6F5'); rg.addColorStop(0.22, '#FFB0DD'); rg.addColorStop(0.55, '#FF6CC6'); rg.addColorStop(1, '#FE42B4');
+  const rg = gx.createLinearGradient(0, 0, 0, 1024);
+  rg.addColorStop(0, 'rgba(255,255,255,0.08)'); rg.addColorStop(0.5, 'rgba(255,255,255,0)'); rg.addColorStop(1, 'rgba(0,0,0,0.04)');
   gx.fillStyle = rg; gx.fillRect(0,0,512,1024);
   const glowTex = new THREE.CanvasTexture(gc); glowTex.colorSpace = THREE.SRGBColorSpace; glowTex.anisotropy = aniso; glowTex.generateMipmaps = true; glowTex.minFilter = THREE.LinearMipmapLinearFilter;
   const glow = new THREE.Mesh(new THREE.PlaneGeometry(9, 17), new THREE.MeshBasicMaterial({map:glowTex, toneMapped:false}));
@@ -829,7 +831,7 @@ async function buildWorld(){
 
   const leafGeo = new THREE.ExtrudeGeometry(new THREE.Shape(leafPts), {depth:DEPTH, bevelEnabled:true, bevelThickness:BEV, bevelSize:BEV, bevelSegments:3, curveSegments:4});
   leafGeo.computeVertexNormals();
-  const leaf = new THREE.Mesh(leafGeo, new THREE.MeshStandardMaterial({color:0xffffff, roughness:0.5, metalness:0, emissive:0xffffff, emissiveIntensity:0.13}));
+  const leaf = new THREE.Mesh(leafGeo, new THREE.MeshStandardMaterial({color:0xf4f4f4, roughness:0.88, metalness:0, emissive:0xffffff, emissiveIntensity:0.06}));
   leaf.castShadow = true;
   const HZ = 0.2;
   const pivot = new THREE.Group(); pivot.position.set(hx, 0, HZ);
@@ -837,7 +839,7 @@ async function buildWorld(){
   pivot.add(leaf); scene.add(pivot);
 
   const LX = cx + 1.2, LY = 12, LZ = -5;
-  const spot = new THREE.SpotLight(PINK, 900, 0, 0.5, 0.45, 2);
+  const spot = new THREE.SpotLight(PINK, 600, 0, 0.5, 0.85, 2);
   spot.position.set(LX, LY, LZ);
   spot.castShadow = true;
   spot.shadow.mapSize.set(2048, 2048);
@@ -846,14 +848,15 @@ async function buildWorld(){
   spot.shadow.radius = 3;
   scene.add(spot); scene.add(spot.target);
 
-  const fill = new THREE.DirectionalLight(0xffffff, 2.4);
+  /* one soft diffuse white key on the matte leaf; a faint neutral hemisphere, so the black stays neutral (no pink tint) */
+  const fill = new THREE.DirectionalLight(0xffffff, 2.2);
   fill.position.set(cx + 14, -0.4, 14); fill.target.position.set(cx, 5, 0);
   scene.add(fill); scene.add(fill.target);
-  const hemi = new THREE.HemisphereLight(0x000000, PINK, 0.08); scene.add(hemi);
+  const hemi = new THREE.HemisphereLight(0xffffff, 0x0a0a0a, 0.08); scene.add(hemi);
 
   /* the flood: light from inside the business pours out through the open doorway, across the floor */
   const SO = new THREE.Vector3(cx, 8, -9);
-  const flood = new THREE.SpotLight(PINK, 0, 0, 0.9, 0.5, 2);
+  const flood = new THREE.SpotLight(PINK, 0, 0, 0.95, 1.0, 2);
   flood.position.copy(SO); flood.target.position.set(cx, 0, 6);
   flood.castShadow = true;
   flood.shadow.mapSize.set(2048, 2048);
@@ -892,9 +895,10 @@ async function buildWorld(){
     const m = new THREE.Mesh(geo, shaftMat(op)); m.renderOrder = 2; m.frustumCulled = false;
     scene.add(m); return m;
   }
-  const shafts = [makeShaft(SO, 16, 0.55), makeShaft(new THREE.Vector3(cx, 6, -16), 18, 0.32)];
+  /* clean light only: no volumetric shafts or fog (makeShaft kept unused) */
+  const shafts = [];
   function setFlood(k){
-    flood.intensity = 1700*k; wash.intensity = 14*k;
+    flood.intensity = 420*k; wash.intensity = 5*k;
     shafts.forEach(s => { s.material.uniforms.uOp.value = s.material.uniforms.uBase.value * k; s.visible = k > 0.001; });
   }
 
@@ -905,7 +909,7 @@ async function buildWorld(){
   hxx.fillStyle = hg; hxx.fillRect(0,0,256,256);
   const hazeTex = new THREE.CanvasTexture(hc); hazeTex.colorSpace = THREE.SRGBColorSpace; hazeTex.anisotropy = aniso; hazeTex.generateMipmaps = true; hazeTex.minFilter = THREE.LinearMipmapLinearFilter;
   const haze = new THREE.Sprite(new THREE.SpriteMaterial({map:hazeTex, blending:THREE.AdditiveBlending, depthWrite:false, transparent:true, opacity:0.2, toneMapped:false}));
-  haze.position.set(cx - 0.4, 5.2, 0.6); haze.scale.set(11, 17, 1); scene.add(haze);
+  haze.position.set(cx - 0.4, 5.2, 0.6); haze.scale.set(11, 17, 1); haze.visible = false; /* no glow blob */
 
   const camera = new THREE.PerspectiveCamera(36, W/H, 1, 160);
   const dir = new THREE.Vector3(-0.32, 0.24, 1).normalize();
@@ -1010,10 +1014,12 @@ function flick(t){
 function apply(t){
   WG.pivot.rotation.y = THREE.MathUtils.degToRad(st.open);
   WG.setCam(st.pose, st.push);
-  WG.spot.intensity = 900 * st.edge * flick(t);
+  const kOpen = Math.pow(Math.min(1, Math.max(0, st.open / OPEN_DEG)), 0.6);
+  /* the edge-leak spot hands over to the single soft flood as the door opens, so only one wedge of light lies on the floor */
+  WG.spot.intensity = 600 * st.edge * flick(t) * (1 - 0.85*kOpen);
   WG.hemi.intensity = st.hemi;
   WG.haze.material.opacity = st.halo;
-  WG.setFlood(Math.pow(Math.min(1, Math.max(0, st.open / OPEN_DEG)), 0.6));
+  WG.setFlood(kOpen);
   world.style.transform = st.zoom > 1.0001 ? `scale(${st.zoom})` : 'none';
   WG.renderer.render(WG.scene, WG.camera);
 }
@@ -1210,8 +1216,9 @@ F.setup(async () => {
       zStart = o + 0.55; zDur = 0.45;
     }
     FT(st, {zoom:1}, {zoom:zm.Z, duration:zDur, ease:'power2.in'}, zStart);
-    const pinkT = zStart + zDur - 0.15;
-    FT('#pinkfield', {opacity:0}, {opacity:1, duration:0.15, ease:'none'}, pinkT);
+    /* the even satin pink takes over earlier in the dolly, so the scaled door edges never show as vertical bars */
+    const pinkT = zStart + zDur*0.4;
+    FT('#pinkfield', {opacity:0}, {opacity:1, duration:zDur*0.45, ease:'power1.in'}, pinkT);
     FT('#logoPink', {opacity:1}, {opacity:0, duration:0.15, ease:'none'}, pinkT);
     FT('#logoBlack', {opacity:0}, {opacity:1, duration:0.15, ease:'none'}, pinkT);
     const aT = zStart + zDur + 0.05;

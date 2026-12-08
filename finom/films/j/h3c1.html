@@ -4,13 +4,14 @@
 window.__ezMask=function(d,a,b,len,n){n=n||24;var s=[],f=function(t){return t*t*t*(t*(t*6-15)+10)};if(a>0)for(var i=0;i<=n;i++){var t=i/n;s.push('rgba(0,0,0,'+f(t).toFixed(4)+') '+(a*t).toFixed(1)+'px');}else s.push('#000 0px');if(b<len)for(var j=0;j<=n;j++){var t2=j/n;s.push('rgba(0,0,0,'+(1-f(t2)).toFixed(4)+') '+(b+(len-b)*t2).toFixed(1)+'px');}else s.push('#000 '+len+'px');return 'linear-gradient('+d+','+s.join(',')+')';};</script><script>(function(){var q=new URLSearchParams((location.search||'')+'&'+location.hash.slice(1)),m=q.get('mode');if(!m)return;
 var C={"plate":["#layers"],"off":["#layers"]};window.__labMode=m;
 if(location.protocol==='file:'){Object.defineProperty(HTMLImageElement.prototype,'crossOrigin',{set:function(){},get:function(){return null},configurable:true});Object.defineProperty(HTMLMediaElement.prototype,'crossOrigin',{set:function(){},get:function(){return null},configurable:true});var sa=Element.prototype.setAttribute;Element.prototype.setAttribute=function(n,v){if(String(n).toLowerCase()==='crossorigin')return;return sa.call(this,n,v)};var unc=function(){[].forEach.call(document.querySelectorAll('[crossorigin]'),function(e){e.removeAttribute('crossorigin')})};document.addEventListener('DOMContentLoaded',unc);new MutationObserver(unc).observe(document.documentElement,{childList:true,subtree:true});}var st=document.createElement('style');
-st.textContent='.lab-off{opacity:0!important}'+(m==='layer'?'html,body,#stage,#frame{background:transparent!important}':'');document.head.appendChild(st);
+st.textContent='.lab-off{opacity:0!important}'+(m==='layer'&&!C.opaque?['html','body','#stage','#frame'].concat(C.clear||[]).join(',')+'{background:transparent!important}':'');document.head.appendChild(st);
 function isPlate(el){return C.plate.some(function(s){return el.matches(s)})}
 function mark(){if(m==='plate'){var p=document.querySelector(C.plate[0]);if(!p)return;var par=p.parentElement;
   [].forEach.call(par.children,function(ch){if(!isPlate(ch)&&ch.tagName!=='SCRIPT'&&ch.tagName!=='STYLE')ch.classList.add('lab-off')});
   (C.plateOff||[]).forEach(function(s){[].forEach.call(document.querySelectorAll(s),function(e){e.classList.add('lab-off')})});}
  else{C.off.forEach(function(s){[].forEach.call(document.querySelectorAll(s),function(e){e.classList.add('lab-off')})});}}
 document.addEventListener('DOMContentLoaded',function(){mark();new MutationObserver(mark).observe(document.body,{childList:true,subtree:true});
+ if(m==='layer'&&C.under){var P=document.querySelector(C.under[0]),E=document.querySelector(C.under[1]);if(P&&E){var sync=function(){var s=P.style;if(s.visibility==='hidden'){E.style.clipPath='none';E.style.visibility='visible';return;}var cp=s.clipPath||'';var mm=cp.match(/polygon((.*))/);if(!mm){E.style.visibility='hidden';return;}E.style.visibility='visible';var W=E.clientWidth,H=E.clientHeight;var d='M0 0H'+W+'V'+H+'H0Z M'+mm[1].split(',').map(function(q){return q.trim().replace(/px/g,'');}).join(' L')+' Z';E.style.clipPath='path(evenodd, "'+d+'")';};new MutationObserver(sync).observe(P,{attributes:true,attributeFilter:['style']});sync();}}
  if(m==='layer'){var t=setInterval(function(){if(window.FORMA){window.FORMA.syncVideo=function(v){if(v&&!v.paused)v.pause()};}},50);setTimeout(function(){clearInterval(t)},20000);
   var d=Object.getOwnPropertyDescriptor(HTMLMediaElement.prototype,'play');HTMLMediaElement.prototype.play=function(){return Promise.resolve()};}});})();</script><script>try{Object.defineProperty(window,'devicePixelRatio',{get:()=>1,configurable:true})}catch(e){}</script><script>(function(){try{var q=new URLSearchParams((location.search||'')+'&'+location.hash.slice(1));var pr=Number(q.get('pr'))||1;var tier=pr<=.6?'.half':pr<.95?'.m':'';var LAYER=/(^|[&#?])mode=layer/.test(location.search+'&'+location.hash);
 var B=null;try{B=parent.__labBlobs||null}catch(e){}
@@ -531,13 +532,11 @@ for(var j=0;j<c.length;j++)p[c[j][1].toFixed(3)]=c[j][0]-c[j][1];o.call(F,v,pick
 @font-face{font-family:"Poppins";src:url("assets/fonts/Poppins-500.woff2") format("woff2");font-weight:500;font-display:block}
 @font-face{font-family:"Poppins";src:url("assets/fonts/Poppins-600.woff2") format("woff2");font-weight:600;font-display:block}
 *{margin:0;padding:0;box-sizing:border-box}
-html,body{width:100vw;height:100vh;overflow:hidden;background:#070205}
-#stage{position:relative;width:100vw;height:100vh;overflow:hidden;background:#070205}
+html,body{width:100vw;height:100vh;overflow:hidden;background:#000}
+#stage{position:relative;width:100vw;height:100vh;overflow:hidden;background:#000}
 #layers{position:absolute;inset:0;z-index:1;overflow:hidden}
 .layer{position:absolute;overflow:hidden;will-change:transform}
 .layer video{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;display:block}
-.fade{position:absolute;pointer-events:none}
-#shade{position:absolute;inset:0;z-index:2;pointer-events:none}
 .logo{position:absolute;display:block;height:auto;z-index:3}
 .hl,.kicker{position:absolute;z-index:4;font-family:"Gravity XC","Arial Narrow",sans-serif;font-weight:900;text-transform:uppercase;color:#fff;
   line-height:.95;letter-spacing:0;white-space:normal;overflow-wrap:normal;word-break:keep-all;hyphens:none;text-wrap:balance;text-align:start}
@@ -546,7 +545,8 @@ html,body{width:100vw;height:100vh;overflow:hidden;background:#070205}
 .ln{display:block;overflow:hidden;padding-block:.2em;margin-block:-.2em;padding-inline:.06em;margin-inline:-.06em;white-space:nowrap}
 .li{display:block}
 .bubble{position:absolute;z-index:5;background:#FE42B4;color:#fff;font-family:"Poppins",sans-serif;font-weight:500;
-  border-radius:999px;white-space:nowrap;line-height:1}
+  border-radius:999px;white-space:nowrap;line-height:1;transform-origin:0% 50%}
+[dir="rtl"] .bubble{transform-origin:100% 50%}
 #end{position:absolute;inset:0;z-index:6;background:#000}
 #endLogo{z-index:7}
 .pill{position:absolute;z-index:8;background:#FE42B4;color:#000;font-family:"Poppins",sans-serif;font-weight:600;
@@ -559,7 +559,6 @@ html,body{width:100vw;height:100vh;overflow:hidden;background:#070205}
 <body>
 <div id="stage">
   <div id="layers"></div>
-  <div id="shade"></div>
   <img crossorigin="anonymous" class="logo" id="logo" src="assets/finom-wordmark-white.svg" alt="finom">
   <div class="hl" id="hl1"></div>
   <div class="hl" id="hl2"></div>
@@ -574,10 +573,10 @@ html,body{width:100vw;height:100vh;overflow:hidden;background:#070205}
 
 <script type="application/json" id="forma-motion">
 {"scenes":{
- "s1":{"in":"studio-metal-9x16.mp4 at its own speed: the black metal card edge-on in the magenta pool, the hand kept hidden. Headline in place from frame 0; the pink full stop lands.","hold":"Slow 4% push while the card turns on its base.","out":"Camera push (expo.in) into the light and hard cut to the cards clip, which settles from 1.14 to 1."},
- "s2":{"in":"studio-cards clip settles after the push cut; 'UP TO 3% / CASHBACK' rises line by line.","hold":"Slow orbit of the clip; the pink bubble pops in on the front card's corner and holds.","out":"Full-bleed #FE42B4 wipe."},
- "s4":{"in":"Pink wipe reveals the cards re-entering low and rising toward the lens. In the 6 s cut the metal card turns under 'CARDS ON THE TABLE.' then push-cuts to the cards and 'YOUR MOVE.' rises.","hold":"Answer holds; the CTA pill slides up 24 px with a soft overshoot; arrow nudges once.","out":"Pink wipe to pure black: pink wordmark small and centred, the CTA pill beneath it, still for the final second."}},
- "recurring":"The magenta studio pool on the reflective black floor, Finom's own cards as the hero, white Gravity statements flush-left with a pink full stop, the white wordmark top-left, the pink CTA pill that carries into the end card."}
+ "s1":{"in":"fin2-metal (vertical in 9:16/4:5, -wide elsewhere) full-bleed on its own pure black ground, playing 1:1 with the film clock from 0. Headline in place from frame 0; the pink full stop pops in place.","hold":"Slow 4% push on the metal card while it turns.","out":"Camera push (expo.in) into the card and hard cut to the cards clip."},
+ "s2":{"in":"fin2-cards full-bleed from the start of the scene (video time = scene time); 'UP TO 3% / CASHBACK' rises line by line beside/above the cards, never over them.","hold":"The clip's own motion; the pink 'Depending on plan.' bubble pops in under the headline and holds.","out":"Full-bleed #FE42B4 wipe."},
+ "s4":{"in":"Pink wipe reveals the same cards clip continuing without restart. In the 6 s cut the metal clip plays under 'CARDS ON THE TABLE.' then push-cuts to the cards clip from 0 and 'YOUR MOVE.' rises.","hold":"Answer holds; the CTA pill slides up 24 px with a soft overshoot; arrow nudges once.","out":"Pink wipe to pure black: pink wordmark small and centred, the CTA pill beneath it, still for the final second."}},
+ "recurring":"Finom's own clean 3D cards on pure black, white Gravity statements flush-left with a pink full stop, the white wordmark top-left, the pink CTA pill that carries into the end card."}
 </script>
 
 <script>
@@ -587,25 +586,27 @@ window.renderFrame = function(){};
 const W = F.width, H = F.height, S = F.short;
 const safe = F.safe || {top:0,bottom:0,left:0,right:0};
 const RTL = F.dir === 'rtl';
-const BG = '#070205';
 const $ = id => document.getElementById(id);
 
 const CUT = (F.cut && F.cut.scenes && F.cut.scenes.length) ? F.cut :
   {length: F.length || 6, scenes:[{id:'s4', start:0, end:F.length||6, lines:['h1','a1s','cta']}]};
 const L = CUT.length || F.length;
 
+// clean studio clips; ext = the object's extent over the clip (clip pixels, with a margin)
 const CLIPS = {
-  metal9: {src:'assets/studio-metal-9x16.mp4', poster:'assets/studio-metal-9x16.jpg', w:1080, h:1920, sub:{x:330,y:560,w:450,h:860}, anchor:[600,600]},
-  cards9: {src:'assets/studio-cards-9x16.mp4', poster:'assets/studio-cards-9x16.jpg', w:1080, h:1920, sub:{x:110,y:770,w:790,h:740}, anchor:[880,780]},
-  cards16:{src:'assets/studio-cards-16x9.mp4', poster:'assets/studio-cards-16x9.jpg', w:1920, h:1080, sub:{x:530,y:150,w:850,h:740}, anchor:[1130,190]}
+  metalV:{src:'assets/fin2-metal.mp4',      poster:'assets/fin2-metal.jpg',      w:1080, h:1920, ext:{l:145, r:955,  t:685, b:1540}},
+  cardsV:{src:'assets/fin2-cards.mp4',      poster:'assets/fin2-cards.jpg',      w:1080, h:1920, ext:{l:98,  r:972,  t:725, b:1665}},
+  metalW:{src:'assets/fin2-metal-wide.mp4', poster:'assets/fin2-metal-wide.jpg', w:1920, h:1080, ext:{l:703, r:1263, t:310, b:895}},
+  cardsW:{src:'assets/fin2-cards-wide.mp4', poster:'assets/fin2-cards-wide.jpg', w:1920, h:1080, ext:{l:680, r:1235, t:372, b:950}}
 };
+// zoom = scale over object-fit: cover; cx/cy = where the object's centre sits; top = where its top sits (portrait)
 const LAYS = {
-  '9x16': {mode:'portrait', cards:'cards9', fixed:{s1:.155, s2:.07, s4:.2, s4m:.155}, lim:{s1:.43, s2:.425, s4:.56}},
-  '4x5':  {mode:'portrait', cards:'cards9', hero:{metal9:{cx:.62,cy:.78,h:.56}, cards9:{cx:.5,cy:.72,h:.56}}, s4dy:.1, lim:{s1:.44, s2:.42, s4:.55}},
-  '1x1':  {mode:'side', col:.44, fit:true, cards:'cards9', hero:{metal9:{cx:.72,cy:.55,h:.85}, cards9:{cx:.76,cy:.56,h:.58}}, s4dy:.05},
-  '5x4':  {mode:'side', col:.45, fit:true, cards:'cards9', hero:{metal9:{cx:.73,cy:.55,h:.85}, cards9:{cx:.75,cy:.56,h:.62}}, s4dy:.05},
-  '16x9': {mode:'side', col:.41, cards:'cards16', hero:{metal9:{cx:.72,cy:.52,h:.85}, cards16:{cx:.71,cy:.52,h:.9}}, s4dy:.05},
-  '191x1':{mode:'side', col:.42, cards:'cards16', hero:{metal9:{cx:.73,cy:.5,h:1.0}, cards16:{cx:.73,cy:.5,h:1.0}}, s4dy:.05}
+  '9x16': {mode:'portrait', clips:'V', zoom:1.15, cx:.5, top:.45, lim:{s1:.43, s2:.425, s4:.56}},
+  '4x5':  {mode:'portrait', clips:'V', zoom:1,    cx:.5, top:.37, lim:{s1:.44, s2:.42, s4:.55}},
+  '1x1':  {mode:'side', col:.44, clips:'W', zoom:1,    cx:.70, cy:.54},
+  '5x4':  {mode:'side', col:.45, clips:'W', zoom:1.15, cx:.71, cy:.52},
+  '16x9': {mode:'side', col:.41, clips:'W', zoom:1.3,  cx:.68, cy:.5},
+  '191x1':{mode:'side', col:.42, clips:'W', zoom:1.4,  cx:.70, cy:.5}
 };
 const lay = LAYS[F.format] || (F.orientation==='portrait' ? LAYS['4x5'] :
   F.orientation==='landscape' ? (W/H > 1.5 ? LAYS['16x9'] : LAYS['5x4']) : LAYS['1x1']);
@@ -618,108 +619,45 @@ const bot0 = Math.max(safe.bottom, Math.round(H*0.05));
 const logoW = Math.round(S*0.19), logoH = logoW*1150/3782;
 const colW = M==='portrait' ? W - padX - padR : Math.round(lay.col*W) - padX;
 const WIDE = M==='side' && W > H*1.1;               // 16:9, 5:4, 1.91:1
-const colT = WIDE ? Math.round(W*0.355) - padX : colW; // s2/s4 type column: the left third
-const fadeW = Math.round(S*0.2);
-// conservative extent of the cards over the whole clip (clip pixels)
-const EXT = {cards16:{l:320, r:1720, cy:580}, cards9:{l:80, r:940, cy:1150, t:720, b:1680}, metal9:{l:330, r:900, cy:990, t:560, b:1420}};
+const colT0 = WIDE ? Math.round(W*0.355) - padX : colW; // s2/s4 type column
 const hlTop = Math.round(top0 + logoH + S*0.075);
 const xFor = w => RTL ? W - padX - w : padX;
-const rise = Math.round(S*0.08);
+const gapV = Math.round(S*0.035), gapH = Math.round(S*0.035);
 
 const logo = $('logo');
 logo.style.width = logoW+'px';
 logo.style.left = (RTL ? W - padX - logoW : padX)+'px';
 logo.style.top = top0+'px';
 
-// shade
-const shade = $('shade');
-if (M==='portrait'){
-  shade.style.background = __ez('to bottom','rgba(5,1,4,.74)','rgba(5,1,4,0)',0,60);
-} else {
-  const e = Math.round(padX + colW + W*0.14);
-  shade.style.background = __ez(`to ${RTL?'left':'right'}`,'rgba(5,1,4,.88)','rgba(5,1,4,0)',Math.round((padX+colW)*0.3),Math.round(e+W*0.12),'px');
+// ---------- picture layers: full-bleed, cover, nothing laid over the picture ----------
+function place(kind, opt){
+  opt = opt || {};
+  const c = CLIPS[kind + lay.clips], e = c.ext;
+  const k = Math.max(W/c.w, H/c.h) * (opt.zoom || lay.zoom);
+  const vw = c.w*k, vh = c.h*k;
+  const ocx = (e.l+e.r)/2*k, ocy = (e.t+e.b)/2*k;
+  let left = (RTL ? 1-lay.cx : lay.cx)*W - ocx;
+  let top = opt.topPx != null ? opt.topPx - e.t*k : (lay.top != null ? lay.top*H - e.t*k : lay.cy*H - ocy);
+  left = Math.min(0, Math.max(W - vw, left));
+  top = Math.min(0, Math.max(H - vh, top));
+  return {c, k, left, top, w:vw, h:vh, ox:ocx, oy:ocy,
+    box:{l:left + e.l*k, r:left + e.r*k, t:top + e.t*k, b:top + e.b*k}};
 }
-
-// ---------- picture layers ----------
-function place(clipKey, role, zone){
-  const c = CLIPS[clipKey];
-  let k, left, top;
-  if (zone && lay.fit && EXT[clipKey]){
-    // 1:1 and 5:4: the whole card(s) fit inside the zone right of the type, with a margin and headroom for the drift
-    const e = EXT[clipKey];
-    const g = clipKey==='metal9' ? 1.12 : 1.08;
-    const aL = RTL ? padX : zone.left + fadeW*0.6;
-    const aR = RTL ? zone.left + zone.width - fadeW*0.6 : W - padR;
-    const aT = top0 + (role==='s2' ? S*0.12 : 0), aB = H - bot0;
-    k = Math.min((aR - aL)/((e.r - e.l)*g), (aB - aT)/((e.b - e.t)*g));
-    left = (aL + aR)/2 - (e.l + e.r)/2*k;
-    top = (aT + aB)/2 - (e.t + e.b)/2*k;
-  } else if (zone && EXT[clipKey] && lay.hero){
-    const e = EXT[clipKey], hs = lay.hero[clipKey];
-    const heroK = hs.h*H/c.sub.h;
-    k = Math.max(H/c.h*1.06, Math.min(heroK, (zone.width - fadeW*0.5)*1.1/(e.r - e.l)));
-    left = RTL ? zone.left + zone.width - fadeW*0.5 - e.r*k : zone.left + fadeW*0.5 - e.l*k;
-    top = hs.cy*H - e.cy*k;
-    const wh = c.h*k;
-    if (wh >= H) top = Math.min(0, Math.max(H-wh, top));
-    if (role==='s4') top += (lay.s4dy||0)*H;
-  } else if (lay.fixed){
-    k = W/c.w; left = 0; top = (lay.fixed[role] || 0)*H;
-  } else {
-    const hs = lay.hero[clipKey];
-    k = hs.h*H/c.sub.h;
-    const scx = (c.sub.x + c.sub.w/2)*k, scy = (c.sub.y + c.sub.h/2)*k;
-    const cx = (RTL ? 1-hs.cx : hs.cx)*W;
-    left = cx - scx; top = hs.cy*H - scy;
-    const ww = c.w*k, wh = c.h*k;
-    if (ww >= W) left = Math.min(0, Math.max(W-ww, left));
-    if (wh >= H) top = Math.min(0, Math.max(H-wh, top));
-    if (role==='s4') top += (lay.s4dy||0)*H;
-  }
-  return {c, k, left, top, w:c.w*k, h:c.h*k, ox:(c.sub.x+c.sub.w/2)*k, oy:(c.sub.y+c.sub.h/2)*k};
-}
+const availOf = p => p ? Math.round(RTL ? (W - padX) - (p.box.r + gapH) : p.box.l - gapH - padX) : Infinity;
 const layersEl = $('layers');
 const videos = [];
-function makeLayer(clipKey, role, riseAllow, zone){
-  const p = place(clipKey, role, zone);
+function makeLayer(p){
   const wrap = document.createElement('div');
   wrap.className = 'layer';
-  const zx = zone ? zone.left : 0;
-  Object.assign(wrap.style, {left:(p.left - zx)+'px', top:p.top+'px', width:p.w+'px', height:p.h+'px', transformOrigin:`${p.ox}px ${p.oy}px`});
+  Object.assign(wrap.style, {left:p.left+'px', top:p.top+'px', width:p.w+'px', height:p.h+'px', transformOrigin:`${p.ox}px ${p.oy}px`});
   const v = document.createElement('video');
   v.muted = true; v.playsInline = true; v.preload = 'auto';
   v.setAttribute('muted',''); v.setAttribute('playsinline','');
   v.poster = p.c.poster; v.src = p.c.src;
   wrap.appendChild(v);
-  const fade = (side) => {
-    const f = document.createElement('div'); f.className = 'fade';
-    const t = 'rgba(7,2,5,0)';
-    if (side==='top'){ const s = Math.max(120, p.h*0.22); Object.assign(f.style,{left:0,right:0,top:0,height:s+'px',background:__ez('to bottom',BG,t)}); }
-    if (side==='bottom'){ const s = Math.max(120, p.h*0.24); Object.assign(f.style,{left:0,right:0,bottom:0,height:s+'px',background:__ez('to top',BG,t)}); }
-    if (side==='left'){ const s = Math.max(120, p.w*0.26); Object.assign(f.style,{top:0,bottom:0,left:0,width:s+'px',background:__ez('to right',BG,t)}); }
-    if (side==='right'){ const s = Math.max(120, p.w*0.26); Object.assign(f.style,{top:0,bottom:0,right:0,width:s+'px',background:__ez('to left',BG,t)}); }
-    wrap.appendChild(f);
-  };
-  if (p.top > 1 || p.top + (riseAllow||0) > 1) fade('top');
-  const zL = zone ? zone.left : 0, zR = zone ? zone.left + zone.width : W;
-  if (p.left > zL + 1) fade('left');
-  if (p.left + p.w < zR - 1) fade('right');
-  if (p.top + p.h < H - 1) fade('bottom');
-  let vis = wrap;
-  if (zone){
-    const z = document.createElement('div');
-    Object.assign(z.style, {position:'absolute', top:0, bottom:0, left:zone.left+'px', width:zone.width+'px', overflow:'hidden'});
-    z.appendChild(wrap);
-    const f = document.createElement('div'); f.className = 'fade';
-    Object.assign(f.style, {top:0, bottom:0, width:fadeW+'px', zIndex:1,
-      [RTL ? 'right' : 'left']:0,
-      background:__ez(`to ${RTL?'left':'right'}`,BG,'rgba(7,2,5,0)')});
-    z.appendChild(f);
-    layersEl.appendChild(z);
-    vis = z;
-  } else layersEl.appendChild(wrap);
+  layersEl.appendChild(wrap);
   videos.push(v);
-  return {wrap, v, p, vis};
+  return {wrap, v, p, vis:wrap};
 }
 
 // ---------- type helpers ----------
@@ -735,7 +673,7 @@ function fitBox(el, w, h, max, min){
   return best;
 }
 function prep(text){
-  return text.trim().replace(/ ([%€!?:;»])/g,'\u00A0$1').replace(/(\d) (\d)/g,'$1\u00A0$2');
+  return text.trim().replace(/ ([%€!?:;»])/g,' $1').replace(/(\d) (\d)/g,'$1 $2');
 }
 function buildHeadline(el, text, w, h, max, min, withDot){
   el.innerHTML = '';
@@ -794,24 +732,46 @@ F.setup(async ()=>{
   const hl1=$('hl1'), hl2=$('hl2'), hlA=$('hlA'), kicker=$('kicker'), bubble=$('bubble'), pill=$('pill'), endEl=$('end'), endLogo=$('endLogo'), wipe=$('wipe'), arrow=$('arrow');
   const sideLim = H - bot0 - Math.round(S*0.02);
 
-  // s1 headline
+  const pM = place('metal'), pC = place('cards');
+
+  // s1 headline: above (portrait) or beside (side) the metal card, never on it
   if (linesOf('s1').includes('h1')){
-    const lim = M==='portrait' ? H*lay.lim.s1 : sideLim;
+    const col1 = M==='portrait' ? colW : Math.min(colW, availOf(pM));
+    const lim = M==='portrait' ? Math.min(H*lay.lim.s1, pM.box.t - gapV) : sideLim;
     hl1.style.top = hlTop+'px';
-    T.h1 = buildHeadline(hl1, copyOf('h1'), colW, lim-hlTop, S*0.34, S*0.08, true);
-    hl1.style.left = xFor(colW)+'px';
+    T.h1 = buildHeadline(hl1, copyOf('h1'), col1, lim-hlTop, S*0.34, S*0.08, true);
+    hl1.style.left = xFor(col1)+'px';
   }
-  // s2 headline + bubble
+  // s2 headline + legal bubble under it, both clear of the cards
   const l2 = linesOf('s2');
-  if (l2.includes('p1')){
-    const lim = M==='portrait' ? H*lay.lim.s2 : sideLim;
-    hl2.style.top = hlTop+'px';
-    T.p1 = buildHeadline(hl2, copyOf('p1'), colT, lim-hlTop, S*0.34, S*0.08, true);
-    hl2.style.left = xFor(colT)+'px';
+  const col2 = M==='portrait' ? colW : Math.min(colT0, availOf(pC));
+  let bh = 0;
+  const gapB = Math.round(S*0.03);
+  if (l2.includes('l1') && winOf('s2')){
+    bubble.textContent = copyOf('l1');
+    let fs = Math.max(22, Math.round(S*0.032));
+    const setB = ()=>{ bubble.style.fontSize = fs+'px'; bubble.style.padding = `${Math.round(fs*0.72)}px ${Math.round(fs*1.05)}px`; };
+    setB();
+    while (bubble.offsetWidth > col2 && fs > 16){ fs--; setB(); }
+    bh = bubble.offsetHeight;
+    T.l1 = true;
   }
-  // (s2 bubble is placed after the picture layers, below)
+  if (l2.includes('p1')){
+    const lim = (M==='portrait' ? Math.min(H*lay.lim.s2, pC.box.t - gapV) : sideLim) - (bh ? bh + gapB : 0);
+    hl2.style.top = hlTop+'px';
+    T.p1 = buildHeadline(hl2, copyOf('p1'), col2, lim-hlTop, S*0.34, S*0.08, true);
+    hl2.style.left = xFor(col2)+'px';
+  }
+  if (T.l1){
+    const bw = bubble.offsetWidth;
+    bubble.style.left = (RTL ? W - padX - bw : padX)+'px';
+    bubble.style.top = (T.p1 ? hlTop + hl2.offsetHeight + gapB : hlTop)+'px';
+  }
+
   // s4
   const l4 = linesOf('s4');
+  const hasK4 = l4.includes('h1');
+  const col4 = M==='portrait' ? colW : Math.min(colT0, availOf(pC), hasK4 ? availOf(pM) : Infinity);
   let pillH = 0, pillW = 0, endPillH = 0, endPillW = 0, endPillStyle = null;
   const END_K = F.format==='191x1' ? 1.5 : 1;   // 1.91:1 end card: CTA text ≈ 6.7% of the frame height
   if (l4.includes('cta')){
@@ -820,7 +780,7 @@ F.setup(async ()=>{
     const padOf = f => `${Math.round(f*0.78)}px ${Math.round(f*1.15)}px`;
     const setP = ()=>{ pill.style.fontSize = fs+'px'; pill.style.padding = padOf(fs); };
     setP();
-    while (pill.offsetWidth > Math.min(colW, W - 2*padX) && fs > 14){ fs--; setP(); }
+    while (pill.offsetWidth > Math.min(col4, W - 2*padX) && fs > 14){ fs--; setP(); }
     pillH = pill.offsetHeight; pillW = pill.offsetWidth;
     endPillH = pillH; endPillW = pillW;
     if (END_K !== 1){
@@ -832,22 +792,34 @@ F.setup(async ()=>{
     }
     T.cta = true;
   }
+  let pC4 = pC;
   if (winOf('s4')){
     let y = hlTop;
-    if (l4.includes('h1')){
+    if (hasK4){
       kicker.style.top = y+'px';
-      T.k = buildHeadline(kicker, copyOf('h1'), colT, S*0.1, S*0.095, S*0.045, false);
-      kicker.style.left = xFor(colT)+'px';
+      T.k = buildHeadline(kicker, copyOf('h1'), col4, S*0.1, S*0.095, S*0.045, false);
+      kicker.style.left = xFor(col4)+'px';
       y += kicker.offsetHeight + Math.round(S*0.035);
     }
     const ansKey = l4.includes('a1') ? 'a1' : (l4.includes('a1s') ? 'a1s' : null);
     const pillGap = Math.round(S*0.05);
-    const bottom = M==='portrait' ? H*lay.lim.s4 : H - bot0;
+    if (M==='portrait'){
+      // the cards sit low enough under the answer and the CTA (lowered, and zoomed only if cover needs it)
+      const need = y + (ansKey ? Math.round(S*(hasK4 ? 0.12 : 0.18)) : 0) + (T.cta ? pillGap + pillH : 0) + gapV;
+      if (pC.box.t < need){
+        pC4 = place('cards', {topPx: need});
+        if (pC4.box.t < need - 1){
+          const base = Math.max(W/pC.c.w, H/pC.c.h);
+          pC4 = place('cards', {topPx: need, zoom: Math.min(1.32, Math.max(lay.zoom, need/(pC.c.ext.t*base)))});
+        }
+      }
+    }
+    const bottom = M==='portrait' ? Math.min(H*lay.lim.s4, pC4.box.t - gapV) : H - bot0;
     if (ansKey){
       const limit = bottom - (T.cta ? pillH + pillGap : 0);
       hlA.style.top = y+'px';
-      T.a = buildHeadline(hlA, copyOf(ansKey), colT, limit - y, S*0.42, S*0.08, true);
-      hlA.style.left = xFor(colT)+'px';
+      T.a = buildHeadline(hlA, copyOf(ansKey), col4, limit - y, S*0.42, S*0.08, true);
+      hlA.style.left = xFor(col4)+'px';
       y += hlA.offsetHeight;
     }
     if (T.cta){
@@ -856,34 +828,12 @@ F.setup(async ()=>{
     }
   }
 
-  // wide formats: the cards picture lives in its own zone right of the type, so no letter touches a card
-  const zoneFor = els => {
-    if (!WIDE && !lay.fit) return null;
-    let r = -Infinity, l = Infinity;
-    els.forEach(el=>{
-      if (!el) return;
-      const parts = el.classList.contains('pill') ? [el] : [...el.querySelectorAll('.w')];
-      parts.forEach(s=>{ const b = s.getBoundingClientRect(); if (b.width>0){ r = Math.max(r,b.right); l = Math.min(l,b.left); } });
-    });
-    const gap = Math.round(S*0.04);
-    if (!RTL){
-      const zl = Math.round(Math.max(W*0.3, (isFinite(r) ? r : padX + colT) + gap));
-      return {left: zl, width: W - zl};
-    }
-    const zr = Math.round(Math.min(W*0.7, (isFinite(l) ? l : W - padX - colT) - gap));
-    return {left: 0, width: zr};
-  };
-  const zoneS2 = zoneFor([T.p1 ? hl2 : null]);
-  const zoneS4 = zoneFor([T.k ? kicker : null, T.a ? hlA : null, T.cta ? pill : null]);
-
   // layers needed by the cut
-  const zoneS1 = lay.fit && T.h1 ? zoneFor([hl1]) : null;
-  const zoneS4m = lay.fit && T.k ? zoneFor([kicker]) : null;
-  if (winOf('s1')) layers.s1 = makeLayer('metal9','s1',0,zoneS1);
-  if (winOf('s2')) layers.s2 = makeLayer(lay.cards,'s2',0,zoneS2);
+  if (winOf('s1')) layers.s1 = makeLayer(pM);
+  if (winOf('s2')) layers.s2 = makeLayer(pC);
   if (winOf('s4')){
-    layers.s4 = makeLayer(lay.cards,'s4',rise,zoneS4);
-    if (linesOf('s4').includes('h1')) layers.s4m = makeLayer('metal9','s4m',0,zoneS4m);
+    layers.s4 = makeLayer(pC4);
+    if (hasK4) layers.s4m = makeLayer(place('metal'));
   }
   await Promise.all(videos.map(v=>new Promise(res=>{
     if (v.readyState >= 2) return res();
@@ -891,33 +841,6 @@ F.setup(async ()=>{
     v.addEventListener('error', ()=>{ console.error('Video failed to load: '+v.src); res(); }, {once:true});
   })));
 
-  if (l2.includes('l1') && layers.s2){
-    bubble.textContent = copyOf('l1');
-    const fs = Math.max(22, Math.round(S*0.032));
-    bubble.style.fontSize = fs+'px';
-    bubble.style.padding = `${Math.round(fs*0.72)}px ${Math.round(fs*1.05)}px`;
-    const p = layers.s2.p, a = p.c.anchor;
-    const ax = p.left + (RTL ? p.c.w - a[0] : a[0])*p.k, ay = p.top + a[1]*p.k;
-    const bw = bubble.offsetWidth, bh = bubble.offsetHeight;
-    let bx = RTL ? Math.max(padR, ax - bw*0.38) : Math.min(W - padR - bw, ax - bw*0.62);
-    const z2 = zoneS2;
-    if (z2 && !RTL) bx = Math.max(z2.left + S*0.03, bx);
-    else if (z2 && RTL) bx = Math.min(z2.left + z2.width - S*0.03 - bw, bx);
-    else if (M==='side' && !RTL) bx = Math.max(padX + colW + S*0.03, bx);
-    else if (M==='side' && RTL) bx = Math.min(W - padX - colW - S*0.03 - bw, bx);
-    let by = Math.max(top0, Math.min(H - bot0 - bh, ay - bh*0.5));
-    if (lay.fit && z2){
-      // 1:1 / 5:4: the bubble sits just above the cards, beside them, never on the pink card or over the type
-      const e = EXT[lay.cards];
-      const cTop = p.top + e.t*p.k, cL = p.left + e.l*p.k, cR = p.left + e.r*p.k;
-      const zL = z2.left + S*0.03, zR = z2.left + z2.width - S*0.03;
-      bx = RTL ? Math.max(Math.max(padX, zL), Math.min(zR - bw, cL))
-               : Math.min(Math.min(W - padR, zR) - bw, Math.max(zL, cR - bw));
-      by = Math.max(top0, cTop - bh - S*0.02);
-    }
-    bubble.style.left = bx+'px'; bubble.style.top = by+'px';
-    T.l1 = true;
-  }
   // end card geometry
   const eLogoW = Math.round(S*0.24*END_K), eLogoH = eLogoW*1150/3782;
   const eGap = Math.round(S*0.06*END_K);
@@ -948,6 +871,7 @@ F.setup(async ()=>{
     tl.fromTo(inners,{yPercent:0,autoAlpha:1},{yPercent:-105,autoAlpha:0,duration:dur,ease:'power2.in',stagger:0.03,immediateRender:false},t);
   }
 
+  const s2win = winOf('s2');
   const SCENES = {};
   SCENES.s1 = (tl, win, lines) => {
     const d = win.end - win.start, q = d < 1.6 ? d/1.6 : 1, last = win.end >= L - 0.001, first = win.start < 0.001;
@@ -977,9 +901,7 @@ F.setup(async ()=>{
     at(win.start, Lr.vis, {autoAlpha:1});
     if (!last) tl.set(Lr.vis, {autoAlpha:0}, win.end);
     segs.push({v:Lr.v, from:win.start, to:win.end, clip0:0});
-    if (!first) tl.fromTo(Lr.wrap,{scale:1.14},{scale:1,duration:inD,ease:'expo.out',immediateRender:false},win.start);
-    gsap.set(Lr.wrap,{scale: first ? 1 : 1.14});
-    tl.fromTo(Lr.wrap,{scale:1},{scale:1.04,duration:Math.max(0.01, d - inD - (last?0:outD)),ease:'none',immediateRender:false},win.start+inD);
+    gsap.set(Lr.wrap,{scale:1});
     let te = win.start + inD*0.5;
     if (lines.includes('p1') && T.p1){
       at(win.start, hl2, {autoAlpha:1});
@@ -1015,15 +937,10 @@ F.setup(async ()=>{
     const Lr = layers.s4;
     at(cS, Lr.vis, {autoAlpha:1});
     if (eS !== null) tl.set(Lr.vis, {autoAlpha:0}, eS);
-    segs.push({v:Lr.v, from:cS, to:(eS ?? win.end), clip0: intro ? 0 : 1.0});
-    if (intro){
-      gsap.set(Lr.wrap,{scale:1.14,y:0});
-      tl.fromTo(Lr.wrap,{scale:1.14,y:0},{scale:1.02,y:0,duration:0.7,ease:'expo.out',immediateRender:false},cS);
-    } else if (!first){
-      gsap.set(Lr.wrap,{scale:1,y:rise});
-      tl.fromTo(Lr.wrap,{scale:1,y:rise},{scale:1.02,y:0,duration:0.8,ease:'expo.out',immediateRender:false},cS);
-    } else gsap.set(Lr.wrap,{scale:1.02,y:0});
-    tl.fromTo(Lr.wrap,{scale:1.02},{scale:1.08,duration:Math.max(0.01,(eS ?? win.end)-(cS+0.8)),ease:'none',immediateRender:false},cS+0.8);
+    // the cards clip continues from the cashback scene without a restart (video time = time since it first appeared)
+    const clip0 = (!intro && s2win && s2win.start < cS) ? cS - s2win.start : 0;
+    segs.push({v:Lr.v, from:cS, to:(eS ?? win.end), clip0});
+    gsap.set(Lr.wrap,{scale:1,y:0});
 
     if (!first) tl.fromTo(wipe,{scaleX:1,transformOrigin:oEnd},{scaleX:0,transformOrigin:oEnd,duration:0.35,ease:'power2.inOut',immediateRender:false},win.start);
 
